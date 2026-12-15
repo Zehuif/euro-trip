@@ -37,7 +37,7 @@ components/<nombre>/    Piezas reutilizables: .html (marcado), .css (estilos), .
   city-tabs             Pestañas de ciudades (Comer y Guía)
 
 pages/<id>/             Una carpeta por página del menú: <id>.html, <id>.css, <id>.js
-  inicio  itinerario  mapa  comer  guia  transporte  reservas  pases  presupuesto  antes
+  inicio  itinerario  mapa  comer  guia  transporte  reservas  pases  presupuesto  antes  gastos
 
 js/
   main.js               Punto de entrada: carga el HTML y arranca cada módulo
@@ -46,7 +46,14 @@ js/
   lib/                  Utilidades sin estado (DOM, formato, fechas, geografía, Leaflet, localStorage)
   services/             APIs externas (Wikipedia, recorridos a pie)
   features/             Tema, clima, modo sin internet, impresión
+
+google-sheets/          Código de Apps Script e instrucciones para conectar Gastos con Sheets y Drive
 ```
+
+
+## Gastos
+
+`pages/gastos/` guarda en cada teléfono y sincroniza con una planilla de Google: `cuentas.js` (reparto y deudas), `guardado.js` (localStorage), `fotos.js` (boletas, IndexedDB), `sincro.js` (subida y bajada) y `gastos.js` (pantallas). Personas y grupos iniciales: `js/data/travelers.js`. Para conectarla: [google-sheets/INSTRUCCIONES.md](google-sheets/INSTRUCCIONES.md). La dirección y la clave de la planilla no van en el repositorio, que es público.
 
 ## Cambios frecuentes
 

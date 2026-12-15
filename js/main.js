@@ -22,6 +22,7 @@ import { initTransporte } from '../pages/transporte/transporte.js';
 import { initReservas } from '../pages/reservas/reservas.js';
 import { initPases } from '../pages/pases/pases.js';
 import { initPresupuesto } from '../pages/presupuesto/presupuesto.js';
+import { initGastos } from '../pages/gastos/gastos.js';
 
 if(!location.hash){ try { history.scrollRestoration = 'manual'; } catch(e){} }
 
@@ -32,6 +33,7 @@ async function boot(){
   initAppBar(); initTabBar(); initFooter(); initInfoDialog(); initPrintDialog(); initActions();
   initMapa();            // antes que Inicio e Itinerario, que abren días en el mapa
   initItinerario(); initInicio(); initComer(); initGuia(); initTransporte(); initReservas(); initPases(); initPresupuesto();
+  initGastos();          // antes que el router: lee el enlace de conexión a la planilla
 
   paintWeather(); loadForecast();
   initOffline();

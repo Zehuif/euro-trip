@@ -47,7 +47,6 @@ export const TICKETS = [
 ];
 export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco por|Viaducto circular)/;
 const FLY = ['Google Flights','https://www.google.com/travel/flights'];
-const IT_TRAIN = [['Trenitalia','https://www.trenitalia.com'],['Italo','https://www.italotreno.com']];
 const EXPRES = ['Bus Exprés Aeropuerto (EMT)','https://www.emtmadrid.es'];
 export const BUY = {
  'Aeropuerto Barajas → Sol':[EXPRES],
@@ -58,9 +57,7 @@ export const BUY = {
  'París → Zúrich → Kilchberg → Lucerna':[['TGV Lyria','https://www.tgv-lyria.com'],['SBB (trenes en Suiza)','https://www.sbb.ch']],
  'Lucerna ⇄ Engelberg y Titlis':[['Titlis','https://www.titlis.ch'],['SBB','https://www.sbb.ch']],
  'Lucerna → Chur':[['SBB','https://www.sbb.ch']],
- 'Chur → Tirano → Milán':[['Bernina Express (RhB)','https://www.rhb.ch'],['Trenord','https://www.trenord.it']],
- 'Milán → Venecia':IT_TRAIN, 'Venecia → Florencia':IT_TRAIN, 'Florencia → Roma':IT_TRAIN,
- 'Florencia ⇄ Pisa y Lucca':[['Trenitalia','https://www.trenitalia.com']],
+ 'Chur → Tirano → Milán':[['Bernina Express (RhB)','https://www.rhb.ch']],
  'Roma → Atenas':[['Leonardo Express (Trenitalia)','https://www.trenitalia.com/it/regionale/collegamenti-regionale/leonardo-express.html'],['Metro de Atenas','https://www.stasy.gr']],
  'Atenas → Lisboa':[['Metro de Atenas','https://www.stasy.gr'],['Metro de Lisboa','https://www.metrolisboa.pt']],
  'Lisboa → Madrid':[['TAP (gestionar la reserva)','https://www.flytap.com'],['Metro de Lisboa','https://www.metrolisboa.pt'],EXPRES],

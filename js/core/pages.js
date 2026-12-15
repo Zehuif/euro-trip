@@ -22,7 +22,9 @@ export const PAGES = [
   {id:'presupuesto', label:'Presupuesto', title:'Presupuesto',
    icon:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>'},
   {id:'antes', label:'Antes de viajar', title:'Antes de viajar',
-   icon:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>'}
+   icon:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>'},
+  {id:'gastos', label:'Gastos', title:'Gastos', tab:true,
+   icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'}
 ];
 
 export const MORE_ICON = '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';

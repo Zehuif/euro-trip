@@ -21,7 +21,8 @@ function renderTiles(){
     ['guia', 'Transporte, barrios y consejos', 's2'],
     ['reservas', `${nMust} entradas obligatorias, ${nDone} compradas`, 's3'],
     ['presupuesto', (b => `Total ${eur(b.total)}; reservado ${eur(b.booked)}`)(computeBudget()), 's3'],
-    ['antes', 'Documentos, seguro, clima y maletas', 's1']
+    ['antes', 'Documentos, seguro, clima y maletas', 's1'],
+    ['gastos', 'Anotar gastos y ver quién debe a quién', 's2']
   ];
   $('tiles').innerHTML = T.map(([id, desc, c]) => { const p = pageById(id);
     return `<a class="tile" href="#/${id}" style="--c:var(--${c});--soft:var(--${c}-soft)"><span class="ti">${iconSVG(p.icon)}</span><b>${p.title}</b><small>${desc}</small></a>`;

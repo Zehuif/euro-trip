@@ -1,0 +1,18 @@
+<section id="gastos">
+  <div class="wrap g-wrap">
+    <h2>Gastos</h2>
+    <div id="gMe"></div>
+    <div id="gMain">
+      <div class="g-tabs" role="group" aria-label="Secciones de gastos">
+        <button type="button" data-view="new">Anotar</button>
+        <button type="button" data-view="list">Gastos</button>
+        <button type="button" data-view="bal">Cuentas</button>
+        <button type="button" data-view="cfg">Ajustes</button>
+      </div>
+      <div id="gView"></div>
+    </div>
+  </div>
+  <input type="file" id="gFile" accept="image/*" multiple hidden>
+  <dialog id="gDlg" class="g-dlg" aria-label="Detalle del gasto"></dialog>
+  <div class="g-toast" id="gToast" role="status"></div>
+</section>
