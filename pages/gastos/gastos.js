@@ -4,7 +4,7 @@ import { $, openDialog } from '../../js/lib/dom.js';
 import { NOW, iso } from '../../js/lib/dates.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { TRIP_START } from '../../js/data/travelers.js';
-import { CUR, CUR_NAME, CUR_SYM, CATS, catOf, fmt, toCents, centsInput, splitEq, sharesOf, debtShares, toEUR, debts, totals } from './cuentas.js';
+import { CUR, CUR_NAME, CUR_SYM, CATS, catOf, fmt, toCents, centsInput, splitEq, sharesOf, debtShares, needsUsd, toEUR, debts, totals } from './cuentas.js';
 import { S, save, uid, put, remove, touchCfg, reset, onLocalChange, all, expenses, pays, people, groups, person, pname, groupOf, gname, membersOf, presentOn } from './guardado.js';
 import { shrink, putPhoto, dropPhoto } from './fotos.js';
 import { sync, queueSync, onSync, connected, connect, disconnect, pendingCount, busy, encodeLink, loadPhoto } from './sincro.js';
@@ -61,8 +61,13 @@ function renderMe(){
 
 /* ---------- Anotar ---------- */
 let F;
+// Con tarjeta la deuda queda en dólares, que es lo que se le cobra a quien pagó
+const payWith = (pay, cur) => ({pay, dcur:pay === 'card' ? 'USD' : cur});
+const TIPS = [5, 10, 12.5, 15];
+const bill = () => toCents(F.total) || (F.mode === 'each' ? sumOwn() : 0);
+const tipCents = () => F.pct ? Math.round(bill() * F.pct / 100) : toCents(F.tip) || 0;
 const blank = () => ({id:null, date:today(), place:'', cat:'rest', cur:'EUR', dcur:'EUR', total:'', usd:'', payer:S.me, people:presentOn(today(), TRIP_START), auto:true,
-  mode:'eq', by:'per', own:{}, xmode:'prop', note:'', paid:false, photos:[], more:false});
+  mode:'eq', by:'per', own:{}, xmode:'prop', note:'', paid:false, photos:[], more:false, tip:'', pct:0, tmode:'prop', ...payWith(S.pay || 'cash', 'EUR')});
 const isEmpty = () => !F.id && !F.total && !F.place.trim() && !F.photos.length && !Object.keys(F.own).length && !F.note;
 const keep = () => writeJSON(DRAFT, isEmpty() ? null : F);   // al abrir la cámara, el teléfono puede recargar la página
 // Las claves de F.own son personas (by 'per') o grupos (by 'fam')
@@ -72,29 +77,30 @@ const sumOwn = () => ownKeys().reduce((a, k) => a + (toCents(F.own[k]) || 0), 0)
 
 // Arma el gasto a partir del formulario
 function draft(){
-  const old = S.items[F.id], order = people().map(p => p.id).filter(p => F.people.includes(p)), total = toCents(F.total) || 0, rates = S.cfg.rates;
-  const it = {date:F.date, place:F.place.trim(), cat:F.cat, cur:F.cur, dcur:F.dcur, payer:F.payer, mode:F.mode, people:order, total, note:F.note.trim(), photos:[...F.photos],
+  const old = S.items[F.id], order = people().map(p => p.id).filter(p => F.people.includes(p)), total = bill(), tip = tipCents(), rates = S.cfg.rates;
+  const it = {date:F.date, place:F.place.trim(), cat:F.cat, cur:F.cur, dcur:F.dcur, payer:F.payer, mode:F.mode, people:order, total:total + tip, pay:F.pay, note:F.note.trim(), photos:[...F.photos],
     rate:old?.cur === F.cur ? old.rate : rates[F.cur]};
+  if(tip){ it.tip = tip; it.tmode = F.tmode; }
   if(F.mode === 'fam') it.fams = Object.fromEntries(order.map(p => [p, groupOf(p)]));
   if(F.mode === 'each'){
     it.shares = F.by === 'fam'
       ? Object.assign({}, ...ownKeys().map(g => splitEq(toCents(F.own[g]) || 0, inGroup(g))))
       : Object.fromEntries(order.map(p => [p, toCents(F.own[p]) || 0]));
-    it.total = total || sumOwn(); it.extra = Math.max(0, it.total - sumOwn()); it.xmode = F.xmode;
+    it.extra = Math.max(0, total - sumOwn()); it.xmode = F.xmode;
   }
   if(F.dcur !== F.cur){
-    if(F.dcur === 'USD' && toCents(F.usd)) it.usd = toCents(F.usd);
     it.xr = old?.cur === F.cur && old.dcur === F.dcur && old.xr ? old.xr : rates[F.cur] / rates[F.dcur];
   }
+  if(F.pay === 'card' && F.cur !== 'USD' && toCents(F.usd)) it.usd = toCents(F.usd);
   if(F.paid) it.paid = true;
   return it;
 }
 function problem(it, strict){
-  const typed = [F.total, F.dcur === 'USD' && F.cur !== 'USD' ? F.usd : '', ...(F.mode === 'each' ? ownKeys().map(k => F.own[k]) : [])];
+  const typed = [F.total, F.pct ? '' : F.tip, F.pay === 'card' && F.cur !== 'USD' ? F.usd : '', ...(F.mode === 'each' ? ownKeys().map(k => F.own[k]) : [])];
   if(typed.some(v => Number.isNaN(toCents(v)))) return 'Hay un monto mal escrito. Usen solo números, por ejemplo 12,50.';
   if(F.mode === 'each' && toCents(F.total) && sumOwn() > toCents(F.total)) return `Los consumos suman ${fmt(sumOwn(), F.cur)}, más que el total de ${fmt(toCents(F.total), F.cur)}.`;
   if(!strict) return '';
-  if(!it.total) return F.mode === 'each' ? 'Falta cuánto consumió cada uno.' : 'Falta el monto total.';
+  if(!bill()) return F.mode === 'each' ? 'Falta cuánto consumió cada uno.' : 'Falta el monto total.';
   if(!it.place) return 'Falta el lugar o qué compraron.';
   if(!it.people.length) return 'Marquen al menos a una persona.';
   if(F.mode === 'each' && !sumOwn()) return 'Falta cuánto consumió cada uno.';
@@ -109,7 +115,7 @@ function renderNew(){
   $('gView').innerHTML = `
   ${old ? `<div class="g-note">Corrigiendo un gasto que anotó <b>${esc(pname(old.by))}</b>. <button type="button" class="g-link" data-do="cancel">Cancelar</button></div>` : ''}
   <div class="g-card">
-    <label class="g-l" for="gTotal">Total de la cuenta</label>
+    <label class="g-l" for="gTotal">Total de la cuenta <small>sin la propina que agreguen aparte</small></label>
     <input id="gTotal" class="g-big" inputmode="decimal" autocomplete="off" placeholder="0,00" data-f="total" value="${esc(F.total)}">
     ${seg('cur', [['EUR', '€ Euro'], ['CHF', 'CHF Franco'], ['USD', 'US$ Dólar']], F.cur)}
     <label class="g-l" for="gPlace">Lugar o qué compraron</label>
@@ -122,6 +128,11 @@ function renderNew(){
   <div class="g-card">
     <h3>¿Quién pagó?</h3>
     <div class="g-chips">${payers.map(p => `<button type="button" class="g-chip one" data-payer="${esc(p)}" ${pressed(F.payer === p)}>${esc(pname(p))}${p === S.me ? ' (yo)' : ''}</button>`).join('')}</div>
+    <h3 class="g-mt">¿Cómo pagó?</h3>
+    ${seg('paywith', [['cash', '💶 Efectivo'], ['card', '💳 Tarjeta']], F.pay)}
+    ${F.pay === 'card' && F.cur !== 'USD' ? `<label class="g-l" for="gUsd">Cobrado en la tarjeta, en US$</label><input id="gUsd" inputmode="decimal" autocomplete="off" placeholder="0,00" data-f="usd" value="${esc(F.usd)}">
+    <p class="g-hint">Es el monto en dólares que muestra la app del banco. Si todavía no aparece, guarden igual y agréguenlo después con «Corregir».</p>` : ''}
+    <p class="g-rate" id="gRate"></p>
   </div>
   <div class="g-card">
     <h3>¿Para quiénes es? <small>${F.people.length} de ${people().length}</small></h3>
@@ -133,6 +144,10 @@ function renderNew(){
     <h3 class="g-mt">¿Cómo se divide?</h3>
     ${seg('mode', [['eq', 'Igual por persona'], ['fam', 'Igual por grupo'], ['each', 'Cada uno lo suyo']], F.mode)}
     ${F.mode === 'each' ? renderOwn() : ''}
+    <h3 class="g-mt">Propina o servicio <small>opcional</small></h3>
+    <div class="g-tip"><div class="g-chips">${TIPS.map(n => `<button type="button" class="g-chip one" data-pct="${n}" ${pressed(F.pct === n)}>${isDec(n)} %</button>`).join('')}</div>
+      <input id="gTip" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Monto de la propina" data-f="tip" value="${esc(F.tip)}"></div>
+    <div id="gTipHow" ${F.mode === 'eq' ? 'hidden' : ''}><span class="g-l">La propina se reparte</span>${seg('tmode', [['prop', 'Proporcional al consumo'], ['eq', 'Todos por igual']], F.tmode)}</div>
     <div id="gSum" aria-live="polite"></div>
   </div>
   <div class="g-card">
@@ -142,8 +157,6 @@ function renderNew(){
     <details class="g-more" ${F.more ? 'open' : ''}><summary>Más opciones</summary>
       <label class="g-l" for="gNote">Nota</label><input id="gNote" autocomplete="off" data-f="note" value="${esc(F.note)}">
       <span class="g-l">La deuda queda en</span>${seg('dcur', CUR.map(c => [c, CUR_SYM[c] + ' ' + CUR_NAME[c]]), F.dcur)}
-      ${F.dcur === 'USD' && F.cur !== 'USD' ? `<label class="g-l" for="gUsd">Cobrado en la tarjeta, en US$</label><input id="gUsd" inputmode="decimal" autocomplete="off" placeholder="0,00" data-f="usd" value="${esc(F.usd)}">` : ''}
-      <p class="g-hint" id="gRate"></p>
       <label class="g-check"><input type="checkbox" id="gPaid" ${F.paid ? 'checked' : ''}><span><b>Ya está saldado</b><small>Cada uno ya pagó su parte: queda registrado, pero nadie debe nada.</small></span></label>
     </details>
   </div>
@@ -160,14 +173,16 @@ function renderOwn(){
 function renderSum(){
   const it = draft(), err = problem(it, false), ok = !err && it.total && it.people.length, sh = ok ? debtShares(it) : {};
   const gs = groups().filter(g => it.people.some(p => groupOf(p) === g.id));
-  $('gSum').innerHTML = !ok ? '' : `<div class="g-sum">${gs.map(g => { const m = it.people.filter(p => groupOf(p) === g.id), multi = membersOf(g.id).length > 1;
+  if(F.pct) $('gTip').value = centsInput(tipCents());
+  $('gTipHow').hidden = F.mode === 'eq' || !tipCents();
+  $('gSum').innerHTML = !ok ? '' : `<div class="g-sum">${it.tip ? `<p class="g-top">Cuenta ${fmt(it.total - it.tip, it.cur)} + propina ${fmt(it.tip, it.cur)} = <b>${fmt(it.total, it.cur)}</b>${F.mode === 'eq' ? '. La propina va igual para todos.' : ''}</p>` : ''}${gs.map(g => { const m = it.people.filter(p => groupOf(p) === g.id), multi = membersOf(g.id).length > 1;
     return `<div><b>${esc(g.name)}</b><b>${fmt(m.reduce((a, p) => a + sh[p], 0), it.dcur)}</b></div>${multi ? `<p>${m.map(p => `${esc(pname(p))} ${fmt(sh[p], it.dcur)}`).join(' · ')}</p>` : ''}`; }).join('')}
     <p class="g-to">${it.paid ? 'Ya está saldado: nadie debe nada.' : `Se lo deben a <b>${esc(pname(it.payer))}</b>, que pagó ${fmt(it.total, it.cur)}.`}</p></div>`;
   const ex = $('gExtra');
-  if(ex) ex.innerHTML = ok && it.extra && sumOwn() ? `<div class="g-warn"><b>Faltan ${fmt(it.extra, it.cur)}</b> para llegar al total. Si es servicio, propina o algo compartido, se reparte:
+  if(ex) ex.innerHTML = ok && it.extra && sumOwn() ? `<div class="g-warn"><b>Faltan ${fmt(it.extra, it.cur)}</b> para llegar al total. Si es un plato compartido o el servicio ya incluido, se reparte:
     ${seg('x', [['prop', 'Según lo que consumió'], ['eq', 'En partes iguales']], F.xmode)}</div>` : '';
-  $('gRate').textContent = F.dcur === F.cur ? '' : it.usd && it.total ? `Cambio real de la tarjeta: 1 ${CUR_SYM[F.cur]} = ${isDec((it.usd / it.total).toFixed(4))} US$.`
-    : `Se usa el cambio de Ajustes: 1 ${CUR_SYM[F.cur]} = ${isDec(it.xr.toFixed(4))} ${CUR_SYM[F.dcur]}.${F.dcur === 'USD' ? ' Si escriben el cobro de la tarjeta, se usa ese.' : ''}`;
+  $('gRate').textContent = F.dcur === F.cur ? '' : F.dcur === 'USD' && it.usd && it.total ? `Cambio real de la tarjeta: 1 ${CUR_SYM[F.cur]} = ${isDec((it.usd / it.total).toFixed(4))} US$ (${fmt(it.usd, 'USD')} por ${fmt(it.total, it.cur)}${it.tip ? ', con propina. Si la propina fue en efectivo, anótenla como otro gasto' : ''}).`
+    : `${F.pay === 'card' && F.dcur === 'USD' ? 'Por ahora, cambio aproximado' : 'Cambio de Ajustes'}: 1 ${CUR_SYM[F.cur]} = ${isDec(it.xr.toFixed(4))} ${CUR_SYM[F.dcur]}.`;
   $('gErr').textContent = err;
   document.querySelector('.g-save .g-btn').textContent = `${F.id ? 'Guardar cambios' : 'Guardar'}${it.total ? ' ' + fmt(it.total, it.cur) : ''} como ${pname(S.me)}`;
 }
@@ -181,6 +196,7 @@ function saveExpense(){
   const rec = {...it, id:F.id || uid(), by:old?.by || S.me, created:old?.created || now};
   if(old) rec.ed = {by:S.me, on:now};
   rec.photos.forEach(k => { if(!old?.photos?.includes(k) && !S.photoQueue.includes(k)) S.photoQueue.push(k); });
+  S.pay = rec.pay;   // la próxima vez parte con la misma forma de pago
   put(rec);
   F = blank(); keep();
   toast(old ? 'Cambios guardados' : `Guardado: ${rec.place}, ${fmt(rec.total, rec.cur)}`);
@@ -188,10 +204,10 @@ function saveExpense(){
 }
 function edit(id, copy){
   const it = S.items[id];
-  F = {...blank(), id:copy ? null : id, date:copy ? today() : it.date, place:it.place, cat:it.cat, cur:it.cur, dcur:it.dcur, total:centsInput(it.total), usd:copy ? '' : centsInput(it.usd),
+  F = {...blank(), id:copy ? null : id, date:copy ? today() : it.date, place:it.place, cat:it.cat, cur:it.cur, dcur:it.dcur, pay:it.pay || (it.usd ? 'card' : 'cash'), total:centsInput(it.total - (it.tip || 0)), tip:centsInput(it.tip), pct:0, tmode:it.tmode || 'prop', usd:copy ? '' : centsInput(it.usd),
     payer:it.payer, people:[...it.people], auto:false, mode:it.mode, xmode:it.xmode || 'prop', note:it.note, paid:!!it.paid, photos:copy ? [] : [...(it.photos || [])],
     own:it.mode === 'each' ? Object.fromEntries(Object.entries(it.shares).filter(x => x[1]).map(([k, v]) => [k, centsInput(v)])) : {}};
-  F.more = !!(F.note || F.paid || F.dcur !== F.cur);
+  F.more = !!(F.note || F.paid || F.dcur !== payWith(F.pay, F.cur).dcur);
   keep(); $('gDlg').close(); show('new');
 }
 async function addPhotos(files){
@@ -223,7 +239,7 @@ function renderItems(){
   $('gItems').innerHTML = items.length ? `<p class="g-count">${items.length} ${items.length === 1 ? 'gasto' : 'gastos'} · ${fmt(items.reduce((a, i) => a + toEUR(i), 0))} aprox.</p>` + items.map(i => {
     const head = i.date !== day ? `<h4 class="g-day">${dayLabel(day = i.date)}</h4>` : '';
     return head + `<button type="button" class="g-item" data-open="${esc(i.id)}"><span class="g-ic">${catOf(i.cat)[2]}</span><span class="g-mid"><b>${esc(i.place)}</b>
-      <small>Pagó ${esc(pname(i.payer))} · anotó ${esc(pname(i.by))}</small><small>${forWhom(i)}${i.photos?.length ? ' · 📷' : ''}${i.paid ? ' · saldado' : ''}${connected() && S.queue.includes(i.id) ? ' · <em>por subir</em>' : ''}</small></span>
+      <small>Pagó ${esc(pname(i.payer))} · anotó ${esc(pname(i.by))}</small><small>${forWhom(i)}${i.photos?.length ? ' · 📷' : ''}${i.paid ? ' · saldado' : ''}${needsUsd(i) ? ' · <em>falta el cobro en US$</em>' : ''}${connected() && S.queue.includes(i.id) ? ' · <em>por subir</em>' : ''}</small></span>
       <span class="g-amt">${fmt(i.total, i.cur)}${who && i.people.includes(who) ? `<small>${esc(pname(who))}: ${fmt(sharesOf(i)[who], i.cur)}</small>` : ''}</span></button>`;
   }).join('') : `<p class="g-empty">${expenses().length ? 'Ningún gasto coincide.' : 'Todavía no hay gastos. Anoten el primero en «Anotar».'}</p>`;
 }
@@ -236,7 +252,7 @@ function openItem(id){
   const i = S.items[id]; if(!i || i.del) return;
   const sh = debtShares(i);
   $('gDlg').innerHTML = `<button type="button" class="g-close" data-do="close" aria-label="Cerrar">✕</button><h3>${catOf(i.cat)[2]} ${esc(i.place)}</h3><p class="g-total">${fmt(i.total, i.cur)}${i.usd ? ` <small>${fmt(i.usd, 'USD')} en la tarjeta</small>` : ''}</p>
-    <dl><dt>Fecha</dt><dd>${dayLabel(i.date)}</dd><dt>Pagó</dt><dd>${esc(pname(i.payer))}</dd><dt>Anotó</dt><dd>${esc(pname(i.by))}, ${stamp(i.created)}</dd>
+    <dl><dt>Fecha</dt><dd>${dayLabel(i.date)}</dd><dt>Pagó</dt><dd>${esc(pname(i.payer))}${i.pay ? (i.pay === 'card' ? ', con tarjeta' : ', en efectivo') : ''}</dd>${i.usd ? `<dt>Cambio</dt><dd>1 ${CUR_SYM[i.cur]} = ${isDec((i.usd / i.total).toFixed(4))} US$</dd>` : needsUsd(i) ? '<dt>Cambio</dt><dd>Aproximado: falta el cobro en US$</dd>' : ''}${i.tip ? `<dt>Propina</dt><dd>${fmt(i.tip, i.cur)}, ${i.mode === 'eq' || i.tmode === 'eq' ? 'todos por igual' : 'proporcional'}</dd>` : ''}<dt>Anotó</dt><dd>${esc(pname(i.by))}, ${stamp(i.created)}</dd>
     ${i.ed ? `<dt>Corrigió</dt><dd>${esc(pname(i.ed.by))}, ${stamp(i.ed.on)}</dd>` : ''}${i.note ? `<dt>Nota</dt><dd>${esc(i.note)}</dd>` : ''}${i.paid ? '<dt>Estado</dt><dd>Ya saldado</dd>' : ''}</dl>
     <h4>Parte de cada uno</h4><div class="g-sum">${i.people.map(p => `<div><span>${fullName(p)}</span><b>${fmt(sh[p], i.dcur)}</b></div>`).join('')}</div>
     ${i.photos?.length ? `<div class="g-photos">${i.photos.map(k => `<button type="button" class="g-thumb big" data-photo="${esc(k)}" aria-label="Ver foto de la boleta">Cargando…</button>`).join('')}</div>` : ''}
@@ -266,7 +282,7 @@ function renderBal(){
   $('gView').innerHTML = `${seg('bal', [['fam', 'Por grupo'], ['per', 'Por persona']], mode)}
     <div class="g-strip">${[['', 'Todos'], ...keys.map(k => [k, ename(k)])].map(([k, n]) => `<button type="button" class="g-chip" data-sel="${esc(k)}" ${pressed(sel === k)}>${esc(n)}</button>`).join('')}</div>
     <div class="g-card"><h3>Quién le debe a quién</h3>
-      ${shown.length ? shown.map((d, n) => `<details class="g-debt"><summary><span><b>${esc(ename(d.from))}</b> le debe a <b>${esc(ename(d.to))}</b></span><b class="g-num">${fmt(d.amt, d.cur)}</b></summary>
+      ${ex.some(needsUsd) ? `<p class="g-warn">Montos en US$ aproximados: falta el cobro de la tarjeta en ${ex.filter(needsUsd).map(i => `<b>${esc(i.place)}</b>`).join(', ')}.</p>` : ''}${shown.length ? shown.map((d, n) => `<details class="g-debt"><summary><span><b>${esc(ename(d.from))}</b> le debe a <b>${esc(ename(d.to))}</b></span><b class="g-num">${fmt(d.amt, d.cur)}</b></summary>
         <div class="g-sum">${detail(d)}</div><button type="button" class="g-btn sec" data-pay="${n}">Ya se pagó</button></details>`).join('') + '<p class="g-hint">Toquen una línea para ver de qué gastos sale y marcarla como pagada. Cada moneda va aparte.</p><button type="button" class="g-btn sec wide" data-do="wa">Enviar por WhatsApp</button>'
       : `<p class="g-empty">${ex.length ? 'Están al día: nadie debe nada.' : 'Todavía no hay gastos.'}</p>`}</div>
     ${sel ? `<div class="g-card"><h3>Cuenta de ${esc(ename(sel))}</h3>${mine.length ? `<div class="g-sum">${mine.map(([i, m]) => { const sh = sharesOf(i); return `<div><span>${esc(i.place)} <small>${dayLabel(i.date)}</small></span><b>${fmt(m.reduce((a, p) => a + sh[p], 0), i.cur)}</b></div>`; }).join('')}
@@ -283,15 +299,15 @@ function markPaid(d){
 const balanceText = () => `Cuentas del viaje al ${dayLabel(today())}${sel ? ` · ${ename(sel)}` : ''}:\n` + shown.map(d => `• ${ename(d.from)} le debe ${fmt(d.amt, d.cur)} a ${ename(d.to)}`).join('\n');
 
 /* ---------- Ajustes ---------- */
-let opened = new Set(), connecting = false, formErr = '';
+let opened = new Set(), connecting = false, formErr = '', typed = ['', ''];
 function renderCfg(){
   const det = (id, title, body) => `<details class="g-card g-set" data-det="${id}" ${opened.has(id) ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
   $('gView').innerHTML = `<div class="g-card"><h3>Google Sheets</h3>${connected() ? `<p>${S.err ? `<span class="g-err">No se pudo sincronizar: ${esc(S.err)}.</span>` : `Conectado.${S.last ? ` Última sincronización: ${stamp(S.last)}.` : ''}`}${pendingCount() ? ` Por subir: ${S.queue.length} cambios y ${S.photoQueue.length} fotos.` : ''}</p>
       <button type="button" class="g-btn wide" data-do="invite">Invitar a los demás</button><p class="g-hint">El enlace conecta el teléfono que lo abre. Lleva la clave: envíenlo solo al grupo de la familia.</p>
       <div class="g-acts"><button type="button" class="g-btn sec" data-do="sync">Sincronizar ahora</button><button type="button" class="g-btn bad" data-do="off">Desconectar</button></div>`
     : `<p>Sin conectar, los gastos quedan solo en este teléfono. Peguen el enlace de conexión que les enviaron, o la dirección de Apps Script y su clave.</p>
-      <label class="g-l" for="gUrl">Enlace o dirección</label><input id="gUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…">
-      <label class="g-l" for="gKey">Clave <small>(no hace falta con el enlace)</small></label><input id="gKey" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label class="g-l" for="gUrl">Enlace o dirección</label><input id="gUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(typed[0])}">
+      <label class="g-l" for="gKey">Clave <small>(no hace falta con el enlace)</small></label><input id="gKey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(typed[1])}">
       <p class="g-err" id="gCErr" role="alert">${esc(formErr)}</p><button type="button" class="g-btn wide" data-do="connect" ${connecting ? 'disabled' : ''}>${connecting ? 'Conectando…' : 'Conectar'}</button>
       <p class="g-hint">¿Es la primera vez? Los pasos están en <a href="https://github.com/Zehuif/euro-trip/blob/main/google-sheets/INSTRUCCIONES.md" target="_blank" rel="noopener">las instrucciones</a>.</p>`}</div>
     ${det('people', 'Personas y grupos', `<p class="g-hint">«Desde» y «hasta» son los días en que cada persona está en el viaje: así «Todos» marca solo a quienes están ese día. Los cambios se comparten con los demás teléfonos.</p>
@@ -304,8 +320,8 @@ function renderCfg(){
     ${det('data', 'Borrar los datos de este teléfono', `<p class="g-hint">${connected() ? 'Los gastos que ya están en la planilla se vuelven a bajar.' : 'Sin planilla conectada, los gastos se pierden.'}</p><button type="button" class="g-btn bad wide" data-do="wipe">Borrar</button>`)}`;
 }
 async function doConnect(text, key){
-  connecting = true; formErr = ''; if(view === 'cfg') renderCfg();
-  try { await connect(text, key); toast('Conectado a Google Sheets'); } catch(e){ formErr = e.message; }
+  connecting = true; formErr = ''; typed = [text, key || '']; if(view === 'cfg') renderCfg();
+  try { await connect(text, key); typed = ['', '']; toast('Conectado a Google Sheets'); } catch(e){ formErr = e.message; }
   connecting = false; render();
   return !formErr;
 }
@@ -347,6 +363,9 @@ const TAP = {
   cat:v => { F.cat = v; return true; },
   cur:v => { if(F.dcur === F.cur) F.dcur = v; F.cur = v; return true; },
   dcur:v => { F.dcur = v; return true; },
+  paywith:v => { Object.assign(F, payWith(v, F.cur)); return true; },
+  pct:v => { F.pct = F.pct === +v ? 0 : +v; F.tip = ''; return true; },
+  tmode:v => { F.tmode = v; return true; },
   payer:v => { F.payer = v; return true; },
   set:v => { setPeople(v === 'all' ? presentOn(F.date, TRIP_START) : []); return true; },
   fam:v => { const m = membersOf(v), on = m.every(p => F.people.includes(p)); setPeople(on ? F.people.filter(p => !m.includes(p)) : [...F.people, ...m]); return true; },
@@ -375,6 +394,7 @@ const TAP = {
 
 function onInput(e){
   const d = e.target.dataset;
+  if(d.f === 'tip' && F.pct){ F.pct = 0; document.querySelectorAll('[data-pct]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
   if(d.f && d.f !== 'date'){ F[d.f] = e.target.value; keep(); renderSum(); }
   else if(d.own){ F.own[d.own] = e.target.value; keep(); renderSum(); }
   else if(e.target.id === 'gQ'){ q = e.target.value.trim(); renderItems(); }

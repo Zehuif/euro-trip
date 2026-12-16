@@ -40,8 +40,14 @@ export function splitProp(total, w){
 // Lo que le toca a cada persona, en la moneda de la cuenta.
 // mode: 'eq' = igual por persona · 'fam' = igual por grupo (y dentro de cada grupo, entre los que participan) · 'each' = cada uno lo suyo
 // 'each': shares = consumo de cada uno; extra = lo que falta para el total (servicio, propina, platos compartidos)
+// La propina (tip, incluida en total) se suma aparte: tmode 'prop' = según la parte de cada uno · 'eq' = igual para todos los que participan
 export function sharesOf(it){
   if(!it.people.length) return {};
+  if(!it.tip) return billShares(it);
+  const bill = billShares({...it, total:it.total - it.tip}), tip = it.tmode === 'eq' ? splitEq(it.tip, it.people) : splitProp(it.tip, bill);
+  return Object.fromEntries(it.people.map(p => [p, bill[p] + tip[p]]));
+}
+function billShares(it){
   if(it.mode === 'fam'){
     const g = {}; it.people.forEach(p => (g[it.fams[p]] ||= []).push(p));
     const part = splitEq(it.total, Object.keys(g));
@@ -63,6 +69,8 @@ export function debtShares(it){
   if(it.dcur === it.cur) return sh;
   return splitProp(it.dcur === 'USD' && it.usd ? it.usd : Math.round(it.total * it.xr), sh);
 }
+// Pagado con tarjeta, pero todavía sin el cobro en US$: la deuda es aproximada hasta que lo anoten
+export const needsUsd = it => it.pay === 'card' && it.cur !== 'USD' && it.dcur === 'USD' && !it.usd && !it.paid;
 export const toEUR = it => Math.round(it.total * (it.rate || 1));
 
 // Deudas entre dos partes, siempre hacia quien pagó la cuenta, compensadas solo entre esas dos partes y por moneda.

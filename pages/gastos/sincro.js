@@ -19,7 +19,11 @@ async function call(body, sheet = S.sheet){
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     res = await fetch(sheet.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...body, key:sheet.key}), signal:ctl.signal});
     text = await res.text();
-  } catch(e){ throw new Error('no hubo respuesta de Google. Se volverá a intentar'); }
+  } catch(e){ 
+    // Si la aplicación web pide iniciar sesión, el navegador solo informa una falla de red: no se puede distinguir de una mala señal
+    throw new Error(e.name === 'AbortError' || !navigator.onLine ? 'Google no respondió a tiempo. Revisen la señal'
+      : 'Google no aceptó la conexión. Si hay señal, en Apps Script el acceso debe ser «Cualquier persona» (Implementar → Administrar implementaciones → ✏️)');
+ ; }
   finally { clearTimeout(t); }
   let j; try { j = JSON.parse(text); } catch(e){ throw new Error('la aplicación web no está abierta para «Cualquier persona», o la dirección no es la correcta'); }
   if(!j.ok) throw new Error(j.error || 'respuesta inválida');

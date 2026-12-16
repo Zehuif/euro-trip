@@ -40,6 +40,14 @@ Estas hojas se vuelven a escribir con cada cambio: corrijan los gastos en la app
 
 Las fotos quedan en la carpeta **Boletas viaje Europa 2027** del Drive de quien hizo la instalación. La carpeta es privada; en la app todos pueden ver las fotos igual. Para abrirlas desde la planilla, hay que compartir la carpeta con esa persona.
 
+## Si la app no conecta
+
+«Google no aceptó la conexión» o «la aplicación web no está abierta»: el acceso no quedó en **Cualquier persona**.
+
+1. En Apps Script: **Implementar → Administrar implementaciones → ✏️**.
+2. «Versión»: **Nueva versión**. «Ejecutar como»: **Yo**. «Quién tiene acceso»: **Cualquier persona**. Toquen **Implementar**.
+3. Para comprobarlo, abran la dirección `/exec` en una ventana de incógnito: debe decir «La planilla de gastos está funcionando», sin pedir que inicien sesión.
+
 ## Si cambian el código
 
 Después de editar Apps Script: **Implementar → Administrar implementaciones → ✏️ → Versión: Nueva versión → Implementar**. Así se mantiene la misma dirección. Con «Nueva implementación» la dirección cambia y habría que reconectar todos los teléfonos.

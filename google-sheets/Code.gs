@@ -141,11 +141,11 @@ function escribirHojas_(D){
   const porFecha = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.created - b.created;
   const gastos = items.filter(i => i.kind !== 'pay').sort(porFecha), pagos = items.filter(i => i.kind === 'pay').sort(porFecha), F = fotos_();
 
-  pintar_('Gastos', [['Fecha', 'Anotó', 'Lugar', 'Categoría', 'Pagó', 'Total', 'Moneda', 'Total en € aprox.', 'Reparto', 'Deuda en'].concat(P.map(p => txt_(p.name)), ['Estado', 'Corregido por', 'Nota', 'Foto'])]
-    .concat(gastos.map(i => [fecha_(i.date), txt_(nombre(i.by)), txt_(i.place), CATEGORIAS[i.cat] || 'Otro', txt_(nombre(i.payer)), i.total / 100, i.cur, i.calc.eur / 100, REPARTO[i.mode], i.dcur]
+  pintar_('Gastos', [['Fecha', 'Anotó', 'Lugar', 'Categoría', 'Pagó', 'Total', 'Moneda', 'Propina incluida', 'Forma de pago', 'Cobro tarjeta US$', 'Cambio a US$', 'Total en € aprox.', 'Reparto', 'Deuda en'].concat(P.map(p => txt_(p.name)), ['Estado', 'Corregido por', 'Nota', 'Foto'])]
+    .concat(gastos.map(i => [fecha_(i.date), txt_(nombre(i.by)), txt_(i.place), CATEGORIAS[i.cat] || 'Otro', txt_(nombre(i.payer)), i.total / 100, i.cur, i.tip ? i.tip / 100 : '', i.pay === 'card' ? 'Tarjeta' : i.pay === 'cash' ? 'Efectivo' : '', i.usd ? i.usd / 100 : '', i.usd ? Math.round(i.usd / i.total * 1e4) / 1e4 : '', i.calc.eur / 100, REPARTO[i.mode], i.dcur]
       .concat(P.map(p => i.calc.sh[p.id] ? i.calc.sh[p.id] / 100 : ''),
         [i.paid ? 'Ya saldado' : '', i.ed ? txt_(nombre(i.ed.by)) : '', txt_(i.note), (i.photos || []).map(k => F[k] ? F[k].url : 'pendiente de subir').join('\n')]))),
-    [1], [[6, 1], [8, 1], [11, Math.max(P.length, 1)]]);
+    [1], [[6, 1], [8, 1], [10, 1], [12, 1], [15, Math.max(P.length, 1)]]);
 
   pintar_('Pagos', [['Fecha', 'De', 'A', 'Monto', 'Moneda', 'Registró']]
     .concat(pagos.map(i => [fecha_(i.date), txt_(i.fromName), txt_(i.toName), i.amt / 100, i.cur, txt_(nombre(i.by))])), [1], [[4, 1]]);
