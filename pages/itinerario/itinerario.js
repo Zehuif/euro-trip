@@ -5,6 +5,8 @@ import { ILL, KEYS } from '../../js/data/illustrations.js';
 import { FOODCITY, FOOD_NAMES } from '../../js/data/restaurants.js';
 import { $ } from '../../js/lib/dom.js';
 import { eur } from '../../js/lib/format.js';
+import { iso, dayDate } from '../../js/lib/dates.js';
+import { mealsLink } from '../comer/comidas.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
 import { departHTML, moveHTML, itemsHTML, metroHTML } from '../../components/day-card/day-card.js';
@@ -16,9 +18,9 @@ const done = readJSON(DONE_KEY, {});
 
 const stageHead = st => `<div class="stage-head" data-st="${st}" style="--c:${ST[st].c}"><h3>${ST[st].name}</h3><span>${ST[st].desc}</span></div>`;
 
-const eatLinks = city => {
-  const fc = FOODCITY[city]; if(!fc) return '';
-  return `<a class="eat" href="#comer" data-city="${fc}">Dónde comer en ${FOOD_NAMES[fc]} →</a><a class="eat" href="#tips" data-tip="${fc}">Tips de ${FOOD_NAMES[fc]} →</a>`;
+const eatLinks = (city, key) => {
+  const fc = FOODCITY[city], meals = mealsLink(key, 'Almuerzo y cena de este día →'); if(!fc) return meals;
+  return `${meals}<a class="eat" href="#comer" data-city="${fc}">Dónde comer en ${FOOD_NAMES[fc]} →</a><a class="eat" href="#tips" data-tip="${fc}">Tips de ${FOOD_NAMES[fc]} →</a>`;
 };
 
 function dayHTML(d, i, pic){
@@ -32,7 +34,7 @@ function dayHTML(d, i, pic){
       ${metroHTML(d)}
       ${departHTML(i)}
       <div class="minis">${dayMaps(i)}</div>
-      <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city)}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona</span></div>
+      <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona</span></div>
       <p class="tip">${d.tip}</p>
       <button type="button" class="tomap" data-i="${i}">Ver ruta en el mapa</button>
       <label class="check"><input type="checkbox" data-id="${id}" ${done[id] ? 'checked' : ''}> Reservas de este día listas</label>

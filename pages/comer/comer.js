@@ -2,6 +2,7 @@
 import { EAT, DISHES, isTyp, FOOD_NAMES } from '../../js/data/restaurants.js';
 import { $, cssCol, reduceMotion, whenVisible } from '../../js/lib/dom.js';
 import { newMap, pin } from '../../js/lib/leaflet-map.js';
+import { initComidas } from './comidas.js';
 import { renderCityTabs, selectCityTab, cityColor } from '../../components/city-tabs/city-tabs.js';
 
 const SWEET = /Pastelería|Heladería|Salón de té|Café|Postres|Panadería|Chocolatería/;
@@ -93,6 +94,7 @@ export function initComer(){
     mapReady = true; state.dish = null; showCity(a.dataset.city);
   });
 
+  initComidas();
   showCity(state.city);
   whenVisible($('comer'), () => { mapReady = true; showCity(state.city); });
 }

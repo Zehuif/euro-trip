@@ -57,6 +57,7 @@ google-sheets/          Código de Apps Script e instrucciones para conectar Gas
 
 ## Cambios frecuentes
 
+- **Almuerzos y cenas por día** (página Comer): `js/data/meals.js`, una fila por restaurante con las mismas columnas de la planilla.
 - **Contenido del viaje** (días, precios, restaurantes, tips): editar el archivo correspondiente en `js/data/`. Cada uno explica su formato al inicio.
 - **Colores**: `styles/tokens.css`.
 - **Agregar una página**: crear `pages/<id>/<id>.html` (y `.css`/`.js` si hace falta), sumarla en `js/core/pages.js`, enlazar su `.css` en `index.html` e iniciar su `.js` en `js/main.js`. Los menús y el pie se generan solos.

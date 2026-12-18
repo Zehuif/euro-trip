@@ -35,4 +35,48 @@
 .cempty{background:var(--surface);border-radius:12px;padding:16px;color:var(--muted)}
 .clegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.88rem;color:var(--muted)}
 .clegend b{color:var(--ink)}
+/* Almuerzos y cenas por día */
+.mfil{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;background:var(--surface);border-radius:12px;padding:12px 14px}
+.mfil label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:var(--muted);min-width:0}
+.mfil .mq{grid-column:1 / -1}
+.mfil select,.mfil input{font:inherit;font-size:.95rem;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:9px;min-height:44px;padding:8px 10px;width:100%;min-width:0}
+.mcount{margin:12px 2px 8px;color:var(--muted);font-size:.92rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mcount b{color:var(--ink)}
+.mclear{font:inherit;font-size:.88rem;font-weight:700;color:var(--s1);background:none;border:0;padding:6px 0;cursor:pointer}
+.mtable{background:var(--surface);border-radius:12px;overflow-x:auto}
+.mtable table{min-width:0;font-size:.92rem}
+.mtable th[data-sort]{cursor:pointer;white-space:nowrap}
+.mtable th[data-sort]::after{content:" ↕";color:var(--muted);font-weight:400}
+.mtable th[aria-sort=ascending]::after{content:" ↑";color:var(--s1)}
+.mtable td{vertical-align:top}
+.mname b{display:block}
+.mname a{display:block;font-size:.84rem;color:var(--s1);font-weight:400;margin-top:2px}
+.mprice{white-space:nowrap}
+.mtable td small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.mb{display:inline-block;font-size:.76rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.mb.ok{background:var(--ok-soft);color:var(--ok)}
+.mb.ask{background:var(--s3-soft);color:var(--ink)}
+.mb.no{background:var(--bg);color:var(--muted)}
+.mb.star{background:var(--s3);color:var(--surface)}
+.mb.cui{background:var(--s1);color:var(--surface);vertical-align:1px}
+.mwhen span{display:block;white-space:nowrap;font-size:.85rem;color:var(--muted)}
+.mwhen span.hit{color:var(--ink);font-weight:700}
+.mnone{text-align:center;color:var(--muted);padding:24px!important}
+.depart a.eat,.meta a.eat{white-space:nowrap}
+@media (max-width:820px){
+  .mfil{grid-template-columns:1fr 1fr}
+  .mtable{background:none;overflow:visible}
+  .mtable thead{display:none}
+  .mtable table,.mtable tbody,.mtable tr,.mtable td{display:block;width:100%}
+  .mtable tr{background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .mtable td{border:0;padding:3px 0;display:grid;grid-template-columns:96px 1fr;gap:8px}
+  .mtable td::before{content:attr(data-l);font-size:.8rem;font-weight:700;color:var(--muted);padding-top:2px}
+  .mtable td > div{min-width:0}
+  .mtable td.mname{display:block;padding-bottom:6px}
+  .mtable td.mname::before,.mtable td.mcity::before,.mtable td.mnone::before{content:none}
+  .mtable td.mname b{font-size:1.1rem}
+  .mtable td.mcity{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .mtable td.mnone{display:block}
+  .mwhen span{white-space:normal}
+}
 @media (max-width:820px){.cpanel{grid-template-columns:1fr}.cmapcol{position:static}.cmap{height:260px}}

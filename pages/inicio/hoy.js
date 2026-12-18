@@ -4,9 +4,10 @@ import { ST, CN } from '../../js/data/stages.js';
 import { FOODCITY, FOOD_NAMES } from '../../js/data/restaurants.js';
 import { $ } from '../../js/lib/dom.js';
 import { eur } from '../../js/lib/format.js';
-import { NOW, FIRST, LAST, dayDate, daysUntilStart, todayIndex } from '../../js/lib/dates.js';
+import { NOW, FIRST, LAST, dayDate, iso, daysUntilStart, todayIndex } from '../../js/lib/dates.js';
 import { wxHTML } from '../../js/features/weather.js';
 import { departHTML, moveHTML, itemsHTML, metroHTML } from '../../components/day-card/day-card.js';
+import { mealsLink } from '../comer/comidas.js';
 import { showDay } from '../mapa/mapa.js';
 
 let idx = todayIndex();
@@ -37,7 +38,7 @@ function render(i){
         <div class="hbox"><h4>💶 Traslados y entradas</h4>~${eur(d.cost)} por persona</div>
         ${next ? `<div class="hbox"><h4>➡️ Mañana</h4>${next.wd} ${next.n} ${next.m}: <b>${next.city}</b>${next.move ? `<br>${next.move.t}` : ''}</div>` : ''}
       </div></div>
-    <div class="hacts"><a href="#d${i}">Ver el día completo</a>${fc ? `<a class="eat" href="#comer" data-city="${fc}">Dónde comer</a><a class="eat" href="#tips" data-tip="${fc}">Tips de ${FOOD_NAMES[fc]}</a>` : ''}<a href="#mapa" data-mapday="${i}">Mapa del día</a></div>`;
+    <div class="hacts"><a href="#d${i}">Ver el día completo</a>${mealsLink(iso(dayDate(d)), 'Almuerzo y cena')}${fc ? `<a class="eat" href="#comer" data-city="${fc}">Dónde comer</a><a class="eat" href="#tips" data-tip="${fc}">Tips de ${FOOD_NAMES[fc]}</a>` : ''}<a href="#mapa" data-mapday="${i}">Mapa del día</a></div>`;
 }
 
 export function initHoy(){
