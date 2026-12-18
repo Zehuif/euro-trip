@@ -1,24 +1,14 @@
 <section id="comer">
   <div class="wrap">
     <h2>Dónde comer</h2>
-    <p class="sub">Lugares clásicos cerca de lo que van a visitar, elegidos por su comida típica y no solo por la fama. Elijan una ciudad; tocar una tarjeta la marca en el mapa.</p>
+    <p class="sub">Elijan una ciudad y abran un día: hay al menos 3 opciones por comida, cerca de donde están según el itinerario, de unos €25 por persona o menos (algo más en Suiza). Al final van los cafés, bocadillos y otros clásicos. Tocar un lugar lo marca en el mapa.</p>
     <div class="ctabs" id="cTabs" role="tablist" aria-label="Elegir ciudad"></div>
-    <div class="cfil" id="cFil" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="typ" aria-pressed="false">Comida típica</button><button type="button" data-f="meal" aria-pressed="false">Para comer</button><button type="button" data-f="sweet" aria-pressed="false">Dulces y café</button><button type="button" data-f="cheap" aria-pressed="false">Económico (€)</button></div>
-    <div class="cdish" id="cDish"></div>
+    <details class="cdish" id="cDish"></details>
+    <details class="mfx" id="mFx"><summary>Filtros: menú del día, arroz, precio <span id="mFxN"></span></summary><div class="mfil" id="mFilters" role="group" aria-label="Filtros"></div></details>
     <div class="cpanel" id="cPanel" role="tabpanel">
-      <div class="cmapcol"><div id="cMap" class="cmap"></div><p class="cnote">Ubicaciones aproximadas. Usen «Cómo llegar» para la dirección exacta.</p></div>
-      <div class="clist" id="cList"></div>
+      <div class="cmapcol"><div id="cMap" class="cmap"></div><p class="cnote">Ubicaciones aproximadas. Usen la dirección (📍) para llegar.</p></div>
+      <div class="clist"><p class="mcount" id="mCount" aria-live="polite"></p><div id="mList"></div></div>
     </div>
-    <div class="clegend"><span><b>€</b> menos de €15</span><span><b>€€</b> €15–35</span><span><b>€€€</b> más de €35</span><span>por persona, sin bebidas</span></div>
-  </div>
-</section>
-<section id="comidas">
-  <div class="wrap">
-    <h2>Almuerzos y cenas por día</h2>
-    <p class="sub">Al menos 3 opciones por comida, cerca de donde están según el itinerario: comida del país, hasta unos €25 por persona (algo más en Suiza). En cada comida aparecen primero los que tienen menú del día. Toquen un día para desplegarlo.</p>
-    <div class="mfil" id="mFilters" role="group" aria-label="Filtros"></div>
-    <p class="mcount" id="mCount" aria-live="polite"></p>
-    <div id="mList"></div>
-    <p class="cnote">«Consultar» y «verificar» quieren decir que el menú o el precio cambian según el día: pregunten al llegar. Precios por persona, sin bebidas.</p>
+    <div class="clegend"><span><b>€</b> menos de €15</span><span><b>€€</b> €15–35</span><span><b>€€€</b> más de €35</span><span>por persona, sin bebidas</span><span>«Consultar» y «verificar»: el menú o el precio cambian según el día, pregunten al llegar</span></div>
   </div>
 </section>

@@ -129,6 +129,6 @@ export const DISHES = {
 };
 export const NOT_TYPICAL = new Set(["L'As du Fallafel",'Hiltl','Marché des Enfants Rouges','Spontini',"Dal Moro's",'Time Out Market']);
 export const isTyp = r => !NOT_TYPICAL.has(r[0]);
-export const FOOD_NAMES = {madrid:'Madrid',barcelona:'Barcelona',paris:'París',zurich:'Zúrich',lucerna:'Lucerna',milan:'Milán',venecia:'Venecia',florencia:'Florencia',roma:'Roma',atenas:'Atenas',lisboa:'Lisboa'};
+export const FOOD_NAMES = {madrid:'Madrid',barcelona:'Barcelona',paris:'París',zurich:'Zúrich',lucerna:'Lucerna',milan:'Milán',venecia:'Venecia',florencia:'Florencia',roma:'Roma',atenas:'Atenas',lisboa:'Lisboa',chur:'Chur',tirano:'Tirano',pisa:'Pisa y Lucca',delfos:'Delfos'};
 export const FOODCITY = {'Madrid':'madrid','Madrid: regreso a Chile':'madrid','Barcelona':'barcelona','París':'paris','Zúrich y Lucerna':'zurich','Lucerna':'lucerna','Milán':'milan','Venecia':'venecia','Florencia':'florencia','Pisa y Lucca':'florencia','Roma':'roma','Roma: se separan':'roma','Atenas':'atenas','Delfos':'atenas','Lisboa':'lisboa'};
-export const FOOD_ST = {madrid:1,barcelona:1,paris:2,zurich:2,lucerna:2,milan:2,venecia:2,florencia:2,roma:2,atenas:3,lisboa:3};
+export const FOOD_ST = {madrid:1,barcelona:1,paris:2,zurich:2,lucerna:2,milan:2,venecia:2,florencia:2,roma:2,atenas:3,lisboa:3,chur:2,tirano:2,pisa:2,delfos:3};

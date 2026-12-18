@@ -7,7 +7,7 @@ import { eur } from '../../js/lib/format.js';
 import { NOW, FIRST, LAST, dayDate, iso, daysUntilStart, todayIndex } from '../../js/lib/dates.js';
 import { wxHTML } from '../../js/features/weather.js';
 import { departHTML, moveHTML, itemsHTML, metroHTML } from '../../components/day-card/day-card.js';
-import { mealsLink } from '../comer/comidas.js';
+import { mealsLink } from '../comer/comer.js';
 import { showDay } from '../mapa/mapa.js';
 
 let idx = todayIndex();

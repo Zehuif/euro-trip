@@ -6,7 +6,7 @@ import { FOODCITY, FOOD_NAMES } from '../../js/data/restaurants.js';
 import { $ } from '../../js/lib/dom.js';
 import { eur } from '../../js/lib/format.js';
 import { iso, dayDate } from '../../js/lib/dates.js';
-import { mealsLink } from '../comer/comidas.js';
+import { mealsLink } from '../comer/comer.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
 import { departHTML, moveHTML, itemsHTML, metroHTML } from '../../components/day-card/day-card.js';
