@@ -15,13 +15,10 @@
 <section id="comidas">
   <div class="wrap">
     <h2>Almuerzos y cenas por día</h2>
-    <p class="sub">Al menos 3 opciones por comida, cerca de lo que visitan ese día: comida del país, hasta unos €25 por persona (algo más en Suiza), y con menú del día cuando hay. Filtren por cualquier columna; en el computador, tocar «Restaurante», «Precio» o «Cuándo» ordena la tabla.</p>
+    <p class="sub">Al menos 3 opciones por comida, cerca de donde están según el itinerario: comida del país, hasta unos €25 por persona (algo más en Suiza). En cada comida aparecen primero los que tienen menú del día. Toquen un día para desplegarlo.</p>
     <div class="mfil" id="mFilters" role="group" aria-label="Filtros"></div>
     <p class="mcount" id="mCount" aria-live="polite"></p>
-    <div class="mtable"><table>
-      <thead><tr><th>Ciudad</th><th data-sort="name" tabindex="0">Restaurante</th><th>Qué pedir</th><th data-sort="price" tabindex="0">Precio p/p</th><th>Menú del día</th><th>Arroz</th><th data-sort="when" tabindex="0">Cuándo</th></tr></thead>
-      <tbody id="mRows"></tbody>
-    </table></div>
+    <div id="mList"></div>
     <p class="cnote">«Consultar» y «verificar» quieren decir que el menú o el precio cambian según el día: pregunten al llegar. Precios por persona, sin bebidas.</p>
   </div>
 </section>
