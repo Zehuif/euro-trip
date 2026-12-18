@@ -16,17 +16,16 @@
 .cdish p b{color:var(--ink)}
 .clegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.88rem;color:var(--muted)}
 .clegend b{color:var(--ink)}
-/* Filtros */
-.mfx{background:var(--surface);border-radius:12px;padding:0 14px}
-.mfx summary{cursor:pointer;font-weight:700;padding:11px 0;list-style:none;display:flex;gap:6px;align-items:center}
-.mfx summary::-webkit-details-marker{display:none}
-.mfx summary::after{content:"›";margin-left:auto;font-size:1.3rem;line-height:1;color:var(--muted);transition:transform .2s}
-.mfx[open] summary::after{transform:rotate(90deg)}
-.mfx summary b{color:var(--s1)}
-.mfx .mfil{padding:0 0 12px}
-.mfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr);gap:10px}
-.mfil label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:var(--muted);min-width:0}
-.mfil select,.mfil input{font:inherit;font-size:.95rem;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:9px;min-height:44px;padding:8px 10px;width:100%;min-width:0}
+/* Filtros: buscador y botones */
+.mfil{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 4px}
+.mfil .mq{flex:1 1 220px;max-width:340px;min-width:0}
+.mfil input{box-sizing:border-box;width:100%;height:38px;font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--rule);border-radius:999px;padding:4px 14px}
+.mfil input:focus{border-color:var(--c, var(--s1));outline:none}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{font:inherit;font-size:.85rem;height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.mchips button:hover{border-color:var(--muted)}
+.mchips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .mcount{margin:0 2px 8px;color:var(--muted);font-size:.92rem;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;min-height:28px}
 .mcount b{color:var(--ink)}
 .mclear{font:inherit;font-size:.9rem;font-weight:700;color:var(--s1);background:none;border:0;padding:4px 0;cursor:pointer}
@@ -70,5 +69,4 @@ details.mgrp[open] > .msum::after{transform:translateY(-50%) rotate(90deg)}
 .mr.on .mb.no{background:var(--surface)}
 .mnone{background:var(--surface);border-radius:12px;text-align:center;color:var(--muted);padding:24px}
 .depart a.eat,.meta a.eat{white-space:nowrap}
-@media (max-width:1000px){.mfil{grid-template-columns:repeat(2,minmax(0,1fr))}.mfil .mq{grid-column:1 / -1}}
-@media (max-width:820px){.cpanel{grid-template-columns:1fr}.cmapcol{position:sticky;top:56px;z-index:2;background:var(--bg);padding-bottom:8px}.cmap{height:34vh;min-height:200px}.cnote{display:none}}
+@media (max-width:820px){.mfil .mq{flex-basis:100%;max-width:none}.mchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}.cpanel{grid-template-columns:1fr}.cmapcol{position:sticky;top:56px;z-index:2;background:var(--bg);padding-bottom:8px}.cmap{height:34vh;min-height:200px}.cnote{display:none}}

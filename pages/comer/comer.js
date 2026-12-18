@@ -138,21 +138,17 @@ function renderList(){
   const html = g.map(([id, list]) => groupHTML(id, list, k)).join('');
   const shown = new Set(g.flatMap(([, l]) => l.map(p => p.id))).size;
   $('mList').innerHTML = html || '<p class="mnone">Ningún lugar de esta ciudad cumple todos los filtros. Prueben quitando alguno.</p>';
-  $('mCount').innerHTML = filtering() ? `<b>${shown}</b> ${shown === 1 ? 'lugar' : 'lugares'} con estos filtros <button type="button" class="mclear" data-clear>Quitar filtros</button>`
+  $('mCount').innerHTML = filtering() ? `<span><b>${shown}</b> ${shown === 1 ? 'lugar' : 'lugares'} con estos filtros</span><button type="button" class="mclear" data-clear>Quitar filtros</button>`
     : '<button type="button" class="mclear" data-all="1">Abrir todo</button><button type="button" class="mclear" data-all="0">Cerrar todo</button>';
-  const n = Object.entries(F).filter(([, v]) => v).length;
-  $('mFxN').innerHTML = n ? `<b>· ${n} ${n === 1 ? 'activo' : 'activos'}</b>` : '';
   if(state.sel != null) mark(state.sel);
 }
 
-const opt = (v, label, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+// Filtros como botones: tocar uno lo activa y tocarlo de nuevo lo quita (dentro de un mismo grupo, uno a la vez)
+const CHIPS = [['meal', 'Almuerzo', 'Almuerzo'], ['meal', 'Cena', 'Cena'], ['menu', 'yes', 'Menú del día'], ['rice', 'any', '🥘 Con arroz'],
+  ['price', '15', 'Hasta €15'], ['price', '25', 'Hasta €25']];
 function renderFilters(){
-  $('mFilters').innerHTML = `
-    <label>Comida<select data-k="meal">${opt('', 'Almuerzo y cena', F.meal)}${opt('Almuerzo', 'Almuerzo', F.meal)}${opt('Cena', 'Cena', F.meal)}</select></label>
-    <label>Precio p/p<select data-k="price">${opt('', 'Todos', F.price)}${opt('15', 'Hasta 15', F.price)}${opt('25', 'Hasta 25', F.price)}${opt('30', 'Más de 25', F.price)}</select></label>
-    <label>Menú del día<select data-k="menu">${opt('', 'Todos', F.menu)}${opt('yes', 'Sí', F.menu)}${opt('ask', 'Consultar', F.menu)}${opt('no', 'No', F.menu)}</select></label>
-    <label>Arroz<select data-k="rice">${opt('', 'Todos', F.rice)}${opt('any', 'Con arroz', F.rice)}${opt('star', '★ Especialidad', F.rice)}</select></label>
-    <label class="mq">Buscar<input type="search" data-k="q" value="${esc(F.q)}" placeholder="Restaurante, plato o dirección"></label>`;
+  $('mFilters').innerHTML = `<label class="mq"><span class="sr">Buscar</span><input type="search" data-k="q" value="${esc(F.q)}" placeholder="🔍 Buscar restaurante o plato"></label>
+    <div class="mchips">${CHIPS.map(([k, v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}">${t}</button>`).join('')}</div>`;
 }
 const clear = () => { Object.keys(F).forEach(k => { F[k] = ''; }); state.dish = null; renderFilters(); };
 
@@ -247,14 +243,13 @@ export function initComer(){
     if(today.length){ open = new Set(today); state.city = SLOT_KEYS[today[today.length - 1]][0] || state.city; }
   }
   renderFilters();
-  // En pantallas anchas los filtros parten a la vista; en el celular, plegados
-  if(matchMedia('(min-width:821px)').matches) $('mFx').open = true;
 
   const box = $('comer');
-  box.addEventListener('change', e => { const k = e.target.dataset.k; if(k){ F[k] = e.target.value; refresh(); } });
   box.addEventListener('input', e => { if(e.target.dataset.k === 'q'){ F.q = e.target.value.trim(); state.dish = null; renderDish(); renderList(); drawMap(); } });
   box.addEventListener('click', e => {
     if(e.target.closest('[data-clear]')){ clear(); refresh(); return; }
+    const c = e.target.closest('.mchips button');
+    if(c){ const {k, v} = c.dataset; F[k] = F[k] === v ? '' : v; renderFilters(); refresh(); return; }
     const a = e.target.closest('[data-all]');
     if(a){ open = a.dataset.all === '1' ? new Set([...SLOTS, ...Object.keys(EXTRA)]) : new Set(); renderList(); drawMap(); return; }
     const d = e.target.closest('#cDish button');
