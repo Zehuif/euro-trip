@@ -4,7 +4,7 @@ import { FOOD_NAMES, FOOD_ST } from '../../js/data/restaurants.js';
 import { stripScroll } from '../../js/lib/dom.js';
 
 // Color de etapa (var(--sN)) de una ciudad de la guía
-export const cityColor = k => ST[FOOD_ST[k]].c;
+export const cityColor = k => (ST[FOOD_ST[k]] || ST[2]).c;
 
 // Dibuja las pestañas; count(k) opcional agrega un contador y label(k) cambia el nombre. onSelect(k) se llama al tocar una.
 export function renderCityTabs(el, keys, onSelect, count, label = k => FOOD_NAMES[k]){

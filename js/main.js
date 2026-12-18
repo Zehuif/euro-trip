@@ -30,10 +30,13 @@ async function boot(){
   await loadPages($('pages'), PAGES);
   await includePartials();
 
-  initAppBar(); initTabBar(); initFooter(); initInfoDialog(); initPrintDialog(); initActions();
-  initMapa();            // antes que Inicio e Itinerario, que abren días en el mapa
-  initItinerario(); initInicio(); initComer(); initGuia(); initTransporte(); initReservas(); initPases(); initPresupuesto();
-  initGastos();          // antes que el router: lee el enlace de conexión a la planilla
+  // Cada parte por separado: si una falla (por ejemplo, con una copia vieja de un archivo), las demás igual cargan
+  const safe = fn => { try { fn(); } catch(err){ console.error(err); } };
+  [initAppBar, initTabBar, initFooter, initInfoDialog, initPrintDialog, initActions,
+   initMapa,             // antes que Inicio e Itinerario, que abren días en el mapa
+   initItinerario, initInicio, initComer, initGuia, initTransporte, initReservas, initPases, initPresupuesto,
+   initGastos            // antes que el router: lee el enlace de conexión a la planilla
+  ].forEach(safe);
 
   paintWeather(); loadForecast();
   initOffline();
