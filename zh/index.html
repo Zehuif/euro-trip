@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>欧洲家庭之旅 · 给爸爸妈妈的导览</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F2435">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="欧洲导览">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="zh.css">
+<script type="module" src="zh.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#home"><b>欧洲家庭之旅</b><small>给爸爸妈妈的导览 · 2027</small></a>
+    <button type="button" class="setbtn" id="setBtn" aria-label="声音设置">🔊 设置</button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="目录"></nav>
+</header>
+<main id="main"></main>
+<div class="player" id="player" hidden>
+  <span class="ptit" id="pTit"></span>
+  <button type="button" id="pPause">⏸ 暂停</button>
+  <button type="button" id="pStop">⏹ 停止</button>
+</div>
+<dialog class="dlg" id="dlg"></dialog>
+<footer class="foot">
+  <p>这份导览可以离线使用：在 Safari 或 Chrome 里打开，点“分享 → 添加到主屏幕”，就会像一个 App 一样。</p>
+  <p><a href="../">Guía en español →</a></p>
+</footer>
+</body>
+</html>

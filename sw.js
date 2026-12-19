@@ -36,7 +36,8 @@ self.addEventListener('fetch', e => {
   if(req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  if(req.mode === 'navigate'){ e.respondWith(networkFirst(req, SHELL, './index.html')); return; }
+  // Cada guía guarda su propia página: la en español (index.html) y la en chino (zh/index.html)
+  if(req.mode === 'navigate'){ e.respondWith(networkFirst(req, SHELL, url.pathname.includes('/zh/') ? './zh/index.html' : './index.html')); return; }
   if(url.origin === location.origin){ e.respondWith(networkFirst(req, SHELL)); return; }
   if(FRESH.test(url.host)){ e.respondWith(networkFirst(req, RT)); return; }
 
