@@ -1,8 +1,7 @@
 // 中文导览 · 西班牙（马德里、巴塞罗那，以及回程的马德里）
-// 每个景点：zh 中文名、py 拼音、es 西班牙语名（给当地人看）、day 日期、img 图片（维基共享资源）、
+// 每个景点：zh 中文名、py 拼音、es 西班牙语名（给当地人看）、day 日期、img 图片（zh/img/，来自维基共享资源）、
 // what 这是什么、see 必看、tips 小贴士、said 过来人经验、story 小故事、gz 与广州·中国、cl 与智利、
 // more 展开更多（可朗读）、ask 问AI的问题、baike 百度百科词条、maps 地图搜索词。
-const W = p => 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + p;
 
 export const ES = {
   id:'es', zh:'西班牙', py:'Xībānyá', es:'España', flag:'🇪🇸', dates:'1月9日 – 15日 · 2月8日 – 10日',
@@ -23,7 +22,7 @@ export const ES = {
 
   places:[
     {id:'sol', city:'madrid', day:'1月9日', zh:'太阳门与马约尔广场', py:'Tàiyáng Mén yǔ Mǎyuē\'ěr Guǎngchǎng', es:'Puerta del Sol y Plaza Mayor',
-     img:W('d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg/500px-Madrid_Plaza_Mayor_%2848733706273%29.jpg'),
+     img:'img/es/sol.jpg',
      what:'马德里的心脏。太阳门是半圆形的大广场，地上有西班牙公路的“零公里”标志；走几分钟就到马约尔广场，一个四面都是红色楼房围起来的长方形大广场。',
      see:['太阳门钟楼前地上的“零公里”铜牌，站上去拍照，传说会再回到马德里','“熊与草莓树”铜像，马德里的城市标志','马约尔广场中间的国王骑马像，抬头看四周237个阳台','面包房之家（Casa de la Panadería）外墙上的彩色壁画'],
      tips:['第一天刚下飞机会很累，散散步、早点吃晚饭、早点睡','广场旁边的小巷里有很多卖炸鱿鱼圈面包的老店，约5欧元一个','人多的地方注意钱包和手机，包背在前面'],
@@ -35,7 +34,7 @@ export const ES = {
      ask:'请用简单的中文，给第一次去马德里的长辈介绍太阳门和马约尔广场的历史，以及新年吃12颗葡萄的传统。', baike:'马约尔广场', maps:'Plaza Mayor, Madrid'},
 
     {id:'rastro', city:'madrid', day:'1月10日（周日）', zh:'拉斯特罗跳蚤市场', py:'Lāsītèluó Tiàozǎo Shìchǎng', es:'El Rastro',
-     img:W('4/46/RastroinMadrid.jpg/500px-RastroinMadrid.jpg'),
+     img:'img/es/rastro.jpg',
      what:'马德里最有名的露天跳蚤市场，只在星期天和节日的上午开（约9点到15点）。几条下坡的老街上摆满了摊位：旧货、古董、衣服、皮包、手工艺品，什么都有。',
      see:['主街“制革匠河岸街”（Ribera de Curtidores）从上走到下','旁边小街上的古董店和旧书摊','逛累了在附近的拉丁区（La Latina）吃小吃、喝杯东西'],
      tips:['这里是马德里小偷最多的地方之一：背包背在前面，手机不要放在后裤袋','可以讲价，但要客气，先问“¿Cuánto cuesta?”（多少钱？）','带一些零钱和小面额现金，很多摊位不能刷卡'],
@@ -47,7 +46,7 @@ export const ES = {
      ask:'马德里的拉斯特罗跳蚤市场有什么历史？去逛的时候有什么要注意的？请用简单的中文说明。', baike:'拉斯特罗跳蚤市场', maps:'El Rastro, Madrid'},
 
     {id:'almudena', city:'madrid', day:'1月10日', zh:'阿尔穆德纳大教堂', py:'Ā\'ěrmùdénà Dàjiàotáng', es:'Catedral de la Almudena',
-     img:W('c/c1/Almudena_2022_-_overview.jpg/500px-Almudena_2022_-_overview.jpg'),
+     img:'img/es/almudena.jpg',
      what:'马德里的主教座堂，就在王宫对面。外面看起来很古典，里面却很现代：天花板画满了鲜艳的彩色图案。',
      see:['抬头看彩色的天花板和彩色玻璃窗','教堂后面平台上看王宫和远处的山','大门口的若望保禄二世教宗铜像'],
      tips:['进教堂免费，门口有捐款箱，随意捐一点','里面在做弥撒的时候要安静，不要大声说话或用闪光灯','和王宫在同一个广场，可以连着参观'],
@@ -59,7 +58,7 @@ export const ES = {
      ask:'马德里阿尔穆德纳大教堂为什么建了110年？它的名字和传说是什么？请用简单的中文回答。', baike:'阿尔穆德纳圣母大教堂', maps:'Catedral de la Almudena, Madrid'},
 
     {id:'palacio', city:'madrid', day:'1月10日', zh:'马德里王宫', py:'Mǎdélǐ Wánggōng', es:'Palacio Real de Madrid',
-     img:W('9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/500px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg'),
+     img:'img/es/palacio.jpg',
      what:'西班牙国王的正式王宫，有3,400多个房间，是西欧面积最大的王宫之一。现在国王一家不住在这里，只在举行国家典礼时使用，平时开放参观。',
      see:['王座厅：红色丝绒墙和意大利画家提埃坡罗画的天顶','加斯帕里尼厅和瓷器厅：18世纪流行的“中国风”装饰','王家兵器馆：盔甲、刀剑，连马都穿着盔甲','王家药房：几百个装药的老瓷罐','用斯特拉迪瓦里琴（世界最贵的小提琴）组成的四重奏乐器'],
      tips:['门票约14欧元，最好提前在网上买','冬天星期日下午4点就关门，最后入场更早，上午去比较稳','里面很多厅不能拍照，看清楚门口的标志','有国事活动时会临时关闭，出发前在官网确认'],
@@ -71,7 +70,7 @@ export const ES = {
      ask:'马德里王宫有哪些最值得看的房间？为什么18世纪的欧洲宫殿流行“中国风”？请用简单的中文介绍。', baike:'马德里王宫', maps:'Palacio Real de Madrid'},
 
     {id:'debod', city:'madrid', day:'1月10日（傍晚）', zh:'西班牙广场与德波神庙', py:'Xībānyá Guǎngchǎng yǔ Débō Shénmiào', es:'Plaza de España y Templo de Debod',
-     img:W('c/cc/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg/500px-2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg'),
+     img:'img/es/debod.jpg',
      what:'德波神庙是一座真正的古埃及神庙，有2,000多年历史，现在就站在马德里市中心的小山上，前面有一池水。傍晚来这里看日落，是马德里人最喜欢的事之一。',
      see:['神庙和水中倒影，日落时天空变成橙红色','神庙旁边的观景台，可以看到王宫和远处的山','西班牙广场上的塞万提斯纪念碑：堂吉诃德骑着瘦马，桑丘骑着驴'],
      tips:['1月马德里大约6点日落，5点半前到比较好','日落后气温下降很快，多穿一件','神庙里面很小，排队进去要等，外面看就很美'],
@@ -83,7 +82,7 @@ export const ES = {
      ask:'德波神庙为什么会从埃及搬到马德里？请用简单的中文讲这个故事。', baike:'德波神庙', maps:'Templo de Debod, Madrid'},
 
     {id:'cibeles', city:'madrid', day:'1月11日', zh:'西贝莱斯广场与阿尔卡拉门', py:'Xībèiláisī Guǎngchǎng yǔ Ā\'ěrkǎlā Mén', es:'Plaza de Cibeles y Puerta de Alcalá',
-     img:W('a/aa/Cibeles_desde_el_Ayuntamiento_%28Madrid%29_%2814203354114%29.jpg/500px-Cibeles_desde_el_Ayuntamiento_%28Madrid%29_%2814203354114%29.jpg'),
+     img:'img/es/cibeles.jpg',
      what:'马德里最漂亮的十字路口。中间是女神西贝莱斯坐在狮子拉的车上的喷泉，旁边那座像宫殿一样的白色大楼，现在是马德里市政府。往前走几步，就是古老的阿尔卡拉门。',
      see:['西贝莱斯喷泉：坐在战车上的女神和两头狮子','西贝莱斯宫（市政府）：白得像婚礼蛋糕，顶楼有观景台','阿尔卡拉门：五个拱门的石头大门，晚上亮灯很漂亮'],
      tips:['市政府顶楼观景台约3欧元，可以看到整条大街','路口车多，过马路要走斑马线、等绿灯','从这里走进丽池公园只要几分钟'],
@@ -95,7 +94,7 @@ export const ES = {
      ask:'马德里的西贝莱斯广场和阿尔卡拉门有什么历史？为什么皇家马德里在这里庆祝？请用简单的中文回答。', baike:'西贝莱斯广场', maps:'Plaza de Cibeles, Madrid'},
 
     {id:'retiro', city:'madrid', day:'1月11日', zh:'丽池公园', py:'Lìchí Gōngyuán', es:'Parque del Retiro',
-     img:W('2/2b/MADRID_051116_MXALX_041.jpg/500px-MADRID_051116_MXALX_041.jpg'),
+     img:'img/es/retiro.jpg',
      what:'马德里最大、最美的城市公园，以前是国王的私家花园，现在人人都可以免费进来散步。里面有大湖、玻璃宫、雕像和很长的林荫道。',
      see:['大湖：可以租小船划船，湖边有国王阿方索十二世的大型纪念碑','水晶宫：一座全是玻璃和铁做的小宫殿，倒映在湖面上','玫瑰园和“堕落天使”雕像','周末常有街头音乐和木偶戏'],
      tips:['公园很大，挑一条路线走，不要全部走完','冬天下午6点左右天黑，天黑前离开','公园里有公共厕所和咖啡亭，可以休息','划船约6欧元一条船，冬天天气好才开'],
@@ -107,7 +106,7 @@ export const ES = {
      ask:'马德里丽池公园有什么历史？水晶宫为什么和菲律宾有关？请用简单的中文介绍。', baike:'丽池公园', maps:'Parque del Retiro, Madrid'},
 
     {id:'prado', city:'madrid', day:'1月11日（傍晚）', zh:'普拉多博物馆', py:'Pǔlāduō Bówùguǎn', es:'Museo del Prado',
-     img:W('6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/500px-Museo_del_Prado_2016_%2825185969599%29.jpg'),
+     img:'img/es/prado.jpg',
      what:'世界最重要的绘画博物馆之一，1819年开馆。收藏的大多是西班牙历代国王买下的名画，有委拉斯开兹、戈雅、格列柯、鲁本斯、提香等大师的作品。',
      see:['委拉斯开兹《宫娥》：画家把自己也画进了画里','戈雅《1808年5月3日》：枪口下的平民，西班牙最有名的历史画','戈雅的“黑色绘画”：他晚年画在自己家墙上的阴暗作品','博斯《人间乐园》：三联画，细看有几百个奇怪的小人'],
      tips:['星期一到六18:00–20:00免费（星期日17:00–19:00），17:30就要去排队','馆里不能拍照','大包要先寄存；馆很大，先挑几幅最想看的','两个小时只够看重点，不要想全部看完'],
@@ -119,7 +118,7 @@ export const ES = {
      ask:'普拉多博物馆最值得看的五幅画是什么？请用简单的中文介绍每幅画的故事。', baike:'普拉多博物馆', maps:'Museo del Prado, Madrid'},
 
     {id:'letras', city:'madrid', day:'1月12日', zh:'文学区与圣安娜广场', py:'Wénxué Qū yǔ Shèng Ānnà Guǎngchǎng', es:'Barrio de las Letras y Plaza de Santa Ana',
-     img:W('8/80/Plaza_de_Santa_Ana_%28Madrid%29_02.jpg/500px-Plaza_de_Santa_Ana_%28Madrid%29_02.jpg'),
+     img:'img/es/letras.jpg',
      what:'太阳门和普拉多博物馆之间的老街区。四百年前，西班牙最有名的作家都住在这几条街上，所以叫“文学区”。现在这里满是小酒馆、咖啡馆和老书店。',
      see:['韦尔塔斯街（Calle de las Huertas）地上用金色铜字刻着的名句','塞万提斯安葬的修道院（三位一体修道院）','圣安娜广场和广场上的诗人洛尔卡铜像','剧作家洛佩·德维加的故居博物馆（免费，需预约）'],
      tips:['走路慢慢逛就好，地上的金字要低头找','中午可以在广场旁的小店吃小吃','这一带的路是石头铺的，穿舒服的鞋'],
@@ -131,7 +130,7 @@ export const ES = {
      ask:'塞万提斯和《堂吉诃德》讲的是什么？为什么西班牙人这么重视他？请用简单的中文介绍。', baike:'塞万提斯', maps:'Plaza de Santa Ana, Madrid'},
 
     {id:'granvia', city:'madrid', day:'1月12日', zh:'圣米格尔市场与格兰大道', py:'Shèng Mǐgé\'ěr Shìchǎng yǔ Gélán Dàdào', es:'Mercado de San Miguel y Gran Vía',
-     img:W('9/92/Gran_V%C3%ADa_%28Madrid%29_1.jpg/500px-Gran_V%C3%ADa_%28Madrid%29_1.jpg'),
+     img:'img/es/granvia.jpg',
      what:'圣米格尔市场是一座1916年建的铁架玻璃市场，现在里面全是小吃摊：火腿、海鲜、橄榄、炸丸子，站着边吃边逛。格兰大道是马德里最热闹的大街，两边是百年老楼、剧院和商店。',
      see:['市场里的火腿摊和海鲜摊，每样点一点，大家分着吃','格兰大道起点那座金色圆顶、顶上有天使的大都会大厦','卡亚俄广场的霓虹灯和电影院','西班牙电信大楼：1929年建的马德里第一座摩天大楼'],
      tips:['市场比外面贵一些，适合尝鲜，不适合吃饱','人多时要看好包','格兰大道晚上灯光最漂亮'],
@@ -143,7 +142,7 @@ export const ES = {
      ask:'马德里的格兰大道和圣米格尔市场有什么特色？请用简单的中文介绍。', baike:'格兰大道 (马德里)', maps:'Mercado de San Miguel, Madrid'},
 
     {id:'gotico', city:'barcelona', day:'1月13日', zh:'哥特区与巴塞罗那大教堂', py:'Gētè Qū yǔ Bāsàiluónà Dàjiàotáng', es:'Barrio Gótico y Catedral de Barcelona',
-     img:W('6/63/Barcelona_Cathedral_Saint_Eulalia.jpg/500px-Barcelona_Cathedral_Saint_Eulalia.jpg'),
+     img:'img/es/gotico.jpg',
      what:'巴塞罗那最老的街区，两千年前罗马人在这里建城。弯弯曲曲的石头小巷、哥特式的大教堂和小广场，像走进了中世纪。',
      see:['巴塞罗那大教堂和它的回廊：里面养着13只白鹅','主教桥（Pont del Bisbe）：小巷上空的石雕廊桥','奥古斯都神庙的四根罗马石柱，藏在一栋老楼的院子里','圣斐理伯·内利小广场墙上的弹痕'],
      tips:['大教堂参观约15欧元，可以坐电梯上屋顶看全景','小巷很多，容易迷路，跟紧大家，约好集合地点','这一带小偷多，包要背在前面'],
@@ -155,7 +154,7 @@ export const ES = {
      ask:'巴塞罗那哥特区有哪些罗马和中世纪的遗迹？大教堂里为什么养13只鹅？请用简单的中文介绍。', baike:'巴塞罗那主教座堂', maps:'Catedral de Barcelona'},
 
     {id:'born', city:'barcelona', day:'1月13日', zh:'博恩区与海上圣母教堂', py:'Bó\'ēn Qū yǔ Hǎishàng Shèngmǔ Jiàotáng', es:'El Born y Santa Maria del Mar',
-     img:W('f/f8/Santa_Maria_del_Mar%2C_Barcelona_05.jpg/500px-Santa_Maria_del_Mar%2C_Barcelona_05.jpg'),
+     img:'img/es/born.jpg',
      what:'哥特区旁边的老街区，以前是商人和水手住的地方。海上圣母教堂是加泰罗尼亚哥特式建筑最美的代表，里面高大空旷、非常安静。',
      see:['海上圣母教堂里面细高的石柱和圆形彩色玫瑰窗','大门上刻着扛石头的搬运工人','蒙卡达街（Carrer de Montcada）：中世纪的贵族宅院，毕加索博物馆就在这条街上','博恩文化中心：老市场的铁架下面，是1714年被拆掉的街区遗址'],
      tips:['教堂免费进入（参观时段有时收费），屋顶导览要另外买票','附近有很多小吃店，适合吃午饭','毕加索博物馆要提前买票'],
@@ -167,7 +166,7 @@ export const ES = {
      ask:'巴塞罗那的海上圣母教堂是怎么建起来的？请用简单的中文讲搬运工人扛石头的故事。', baike:'海上圣母大殿', maps:'Santa Maria del Mar, Barcelona'},
 
     {id:'rambla', city:'barcelona', day:'1月13日', zh:'兰布拉大道与波盖利亚市场', py:'Lánbùlā Dàdào yǔ Bōgàilìyà Shìchǎng', es:'La Rambla y Mercado de La Boqueria',
-     img:W('9/96/Barcelona_-_Mercat_de_Sant_Josep_%28la_Boqueria%29_-_Entrance.jpg/500px-Barcelona_-_Mercat_de_Sant_Josep_%28la_Boqueria%29_-_Entrance.jpg'),
+     img:'img/es/rambla.jpg',
      what:'兰布拉大道是一条从加泰罗尼亚广场通到海边的林荫步行街，长约1.2公里。路边的波盖利亚市场是巴塞罗那最有名的菜市场，水果、火腿、海鲜堆得像艺术品。',
      see:['市场里五颜六色的水果摊和果汁','站在吧台吃一份刚做好的海鲜或煎蛋','利塞乌大剧院门前地上米罗设计的彩色马赛克','大道尽头高60米的哥伦布纪念塔'],
      tips:['兰布拉大道是巴塞罗那小偷最多的地方，手机不要拿在手上走','市场星期日休息；越往里面的摊位越便宜','大道上的餐厅大多是游客价，吃饭去旁边的小巷'],
@@ -179,7 +178,7 @@ export const ES = {
      ask:'巴塞罗那波盖利亚市场有什么必吃的东西？兰布拉大道上要注意什么？请用简单的中文回答。', baike:'兰布拉大道', maps:'Mercado de La Boqueria, Barcelona'},
 
     {id:'sagrada', city:'barcelona', day:'1月14日（9:00入场）', zh:'圣家堂', py:'Shèngjiātáng', es:'Sagrada Família',
-     img:W('2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/500px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg'),
+     img:'img/es/sagrada.jpg',
      what:'建筑师高迪设计的大教堂，1882年开工，到现在还在建，是巴塞罗那的象征。2026年，高迪去世100周年时，中央最高的“耶稣基督塔”完工，高172.5米，成为世界最高的教堂。',
      see:['东边的“诞生立面”：高迪亲手完成的部分，雕满了动物、植物和圣经故事','进门抬头：像大树一样分叉的石柱，整个教堂像一片石头森林','上午阳光从东边照进来，蓝色、绿色的彩色玻璃最美；下午西边是红色、橙色','西边的“受难立面”：线条又硬又简单，讲耶稣受难','地下的博物馆：高迪的模型和工作室，他就葬在地下墓室'],
      tips:['门票已经买好，9:00入场，8:30从酒店出发，8:45到门口','进门要安检，带护照','门票包含语音导览（手机APP），可以选中文','教堂里要安静，帽子要摘下来'],
@@ -191,7 +190,7 @@ export const ES = {
      ask:'请用简单的中文，给长辈详细介绍巴塞罗那圣家堂：高迪的设计想法、诞生立面上的故事，以及为什么建了一百多年。', baike:'圣家堂', maps:'Sagrada Família, Barcelona'},
 
     {id:'batllo', city:'barcelona', day:'1月14日', zh:'巴特罗之家与米拉之家', py:'Bātèluó zhī Jiā yǔ Mǐlā zhī Jiā', es:'Casa Batlló y La Pedrera (Casa Milà)',
-     img:W('b/bf/Casa_Batllo_Overview_Barcelona_Spain_cut.jpg/500px-Casa_Batllo_Overview_Barcelona_Spain_cut.jpg'),
+     img:'img/es/batllo.jpg',
      what:'格拉西亚大道上两座高迪设计的住宅楼。巴特罗之家的外墙像海浪、阳台像面具、屋顶像一条龙的背；米拉之家的外墙像起伏的山崖，屋顶上站着一排像士兵的烟囱。',
      see:['巴特罗之家：屋顶的“龙背”和像骨头一样的阳台','巴特罗之家里面：蓝色瓷砖的天井，越往下颜色越浅','米拉之家的屋顶：像戴着头盔的战士的烟囱','格拉西亚大道上的“不和谐街区”：三位建筑师的作品挤在一起比美'],
      tips:['两座选一座进去就够，门票约30–45欧元，要预约','巴特罗之家有很好的中文AR导览，比较适合长辈','两座都离酒店很近，走路就到'],
@@ -203,7 +202,7 @@ export const ES = {
      ask:'高迪的巴特罗之家和米拉之家有什么不同？“圣乔治屠龙”的故事是什么？请用简单的中文介绍。', baike:'巴特略之家', maps:'Casa Batlló, Barcelona'},
 
     {id:'guell', city:'barcelona', day:'1月15日（9:30入场）', zh:'奎尔公园', py:'Kuí\'ěr Gōngyuán', es:'Park Güell',
-     img:W('3/33/Parc_guell_-_panoramio.jpg/500px-Parc_guell_-_panoramio.jpg'),
+     img:'img/es/guell.jpg',
      what:'高迪在山坡上设计的童话公园：彩色马赛克的大蜥蜴、像姜饼屋一样的门房、弯弯曲曲的彩色长椅，从这里还能看到大海和整个城市。',
      see:['台阶中间的彩色马赛克蜥蜴（大家叫它“龙”），最热门的拍照点','百柱厅：86根石柱撑起的大厅，天花板上有马赛克圆盘','大平台上波浪形的彩色长椅，坐着看海','门口两座像童话里糖果屋的小房子'],
      tips:['门票约18欧元，要提前买，按时段入场，提前15分钟到','坐24路公交车到上面的入口，一路往下走，不用爬坡','公园在山坡上，台阶和坡路多，穿好走的鞋','高迪故居博物馆要另外买票'],
@@ -215,7 +214,7 @@ export const ES = {
      ask:'高迪为什么设计奎尔公园？公园里的马赛克蜥蜴和长椅有什么故事？请用简单的中文回答。', baike:'桂尔公园', maps:'Park Güell, Barcelona'},
 
     {id:'bunkers', city:'barcelona', day:'1月15日', zh:'卡梅尔碉堡观景台', py:'Kǎméi\'ěr Diāobǎo Guānjǐngtái', es:'Búnkers del Carmel (Turó de la Rovira)',
-     img:W('5/5f/Tur%C3%B3_Rovira.jpg/500px-Tur%C3%B3_Rovira.jpg'),
+     img:'img/es/bunkers.jpg',
      what:'巴塞罗那最好的免费观景台，在一座262米高的小山顶上，360度看全城：圣家堂、大海、蒙特惠奇山都在脚下。',
      see:['从山顶找圣家堂、奎尔公园和海边的高楼','西班牙内战时留下的高射炮台遗迹'],
      tips:['从公交站上去要走10分钟左右的上坡和台阶，慢慢走','山顶风很大、没有遮挡，戴帽子、穿防风外套','没有商店和厕所，先在山下解决'],
@@ -227,7 +226,7 @@ export const ES = {
      ask:'巴塞罗那卡梅尔碉堡有什么历史？请用简单的中文介绍。', baike:'巴塞罗那', maps:'Bunkers del Carmel, Barcelona'},
 
     {id:'montjuic', city:'barcelona', day:'1月15日（下午）', zh:'蒙特惠奇山', py:'Méngtèhuìqí Shān', es:'Montjuïc',
-     img:W('d/d7/Fale_-_Spain_-_Barcelona_-_8.jpg/500px-Fale_-_Spain_-_Barcelona_-_8.jpg'),
+     img:'img/es/montjuic.jpg',
      what:'巴塞罗那海边的一座小山，山上有古城堡、博物馆、花园和1992年奥运会的体育场。坐缆车上山，可以从空中看港口和大海。',
      see:['蒙特惠奇缆车：坐小吊篮上到山顶的城堡','城堡上看港口、大海和货轮','港口缆车：从米拉马尔坐到巴塞罗内塔海滩，离海面70米高，全城最好的风景','1992年奥运会主体育场（外面看）'],
      tips:['先坐地铁到Paral·lel站，再坐登山缆车（交通卡可以用）','冬天缆车下午5点左右就停，风大时不开','有些地方要走坡路，累了就坐公交150路'],
@@ -239,7 +238,7 @@ export const ES = {
      ask:'巴塞罗那蒙特惠奇山上有什么好玩的？1992年奥运会怎样改变了巴塞罗那？请用简单的中文回答。', baike:'蒙锥克山', maps:'Castell de Montjuïc, Barcelona'},
 
     {id:'barceloneta', city:'barcelona', day:'1月15日（傍晚）', zh:'巴塞罗内塔海滩与老港', py:'Bāsàiluónèitǎ Hǎitān yǔ Lǎo Gǎng', es:'Barceloneta y Port Vell',
-     img:W('2/22/Port_Vell_Rambla_de_Mar_04.JPG/500px-Port_Vell_Rambla_de_Mar_04.JPG'),
+     img:'img/es/barceloneta.jpg',
      what:'巴塞罗那的老渔民区和城市海滩。傍晚在海边散步看日落，然后在这一带吃海鲜饭，是来巴塞罗那必做的事。',
      see:['海边长长的步道和沙滩','老港的木头步桥和游艇','渔民区窄窄的小巷，阳台上晒着衣服','海鲜饭餐厅'],
      tips:['1月大约5点40分日落，5点到海边','海鲜饭一锅至少两人份，做好要等20–30分钟','海边风大，傍晚很冷，带外套'],
@@ -251,7 +250,7 @@ export const ES = {
      ask:'巴塞罗那巴塞罗内塔有什么历史？在海边吃海鲜饭要注意什么？请用简单的中文回答。', baike:'巴塞罗那', maps:'Barceloneta, Barcelona'},
 
     {id:'compras', city:'madrid2', day:'2月8日 – 10日', zh:'购物、手信与告别', py:'Gòuwù, Shǒuxìn yǔ Gàobié', es:'Gran Vía, Preciados, barrio de Salamanca',
-     img:W('e/ec/Edificio_Metr%C3%B3polis%2C_calle_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_08.jpg/500px-Edificio_Metr%C3%B3polis%2C_calle_de_Alcal%C3%A1%2C_Madrid%2C_Espa%C3%B1a%2C_2017-05-18%2C_DD_08.jpg'),
+     img:'img/es/compras.jpg',
      what:'旅程的最后两天在马德里购物、买手信。普雷西亚多斯步行街和格兰大道是平价商店和百货公司，萨拉曼卡区的塞拉诺街是名牌店。',
      see:['英格列斯百货（El Corte Inglés）：什么都有，地下超市可以买火腿、橄榄油、杏仁糖','普雷西亚多斯步行街：西班牙平价品牌','萨拉曼卡区塞拉诺街和戈雅街：名牌店','米拉之家糖果店（Casa Mira，1842年老店）：买杏仁糖（turrón）'],
      tips:['每次购物都要请店员开“退税单”（Tax Free），西班牙没有最低金额','在机场托运行李前，先到DIVA机器上扫描退税单','火腿要买真空包装的，带回智利前先确认能不能入境','2月10日早上7:15离开酒店，前一晚把行李收好'],
@@ -264,40 +263,40 @@ export const ES = {
   ],
 
   food:[
-    {id:'paella', zh:'海鲜饭', py:'hǎixiānfàn', es:'Paella', img:W('e/ed/01_Paella_Valenciana_original.jpg/500px-01_Paella_Valenciana_original.jpg'),
+    {id:'paella', zh:'海鲜饭', py:'hǎixiānfàn', es:'Paella', img:'img/es/paella.jpg',
      d:'用大平底锅做的米饭，加海鲜、鸡肉或兔肉，用藏红花染成金黄色。锅底烤得焦脆的那层叫“socarrat”，最香。',
      gz:'锅底的焦脆饭，就像煲仔饭的饭焦，广州人一定会喜欢！', tip:'西班牙人只在中午吃海鲜饭；一锅至少两人份，要等20–30分钟。', where:'巴塞罗内塔海边的餐厅；马德里的海鲜饭专门店'},
-    {id:'jamon', zh:'伊比利亚火腿', py:'Yībǐlìyà huǒtuǐ', es:'Jamón ibérico', img:W('3/35/Jamon_iberico_de_bellota_2_%28cinco_jotas%29.jpg/500px-Jamon_iberico_de_bellota_2_%28cinco_jotas%29.jpg'),
+    {id:'jamon', zh:'伊比利亚火腿', py:'Yībǐlìyà huǒtuǐ', es:'Jamón ibérico', img:'img/es/jamon.jpg',
      d:'黑蹄猪的后腿，用盐腌后风干两三年，切成薄片生吃，入口即化。最好的叫“bellota”，猪是吃橡果长大的。',
      gz:'像金华火腿和广式腊味的“西班牙版”，但不用煮，直接吃。', tip:'放在室温吃最香；在市场买小包装试吃，比餐厅便宜。', where:'圣米格尔市场、波盖利亚市场、英格列斯百货超市'},
-    {id:'churros', zh:'吉事果配热巧克力', py:'jíshìguǒ pèi rè qiǎokèlì', es:'Churros con chocolate', img:W('c/c6/Chocolate_con_churros_%2827343655726%29.jpg/500px-Chocolate_con_churros_%2827343655726%29.jpg'),
+    {id:'churros', zh:'吉事果配热巧克力', py:'jíshìguǒ pèi rè qiǎokèlì', es:'Churros con chocolate', img:'img/es/churros.jpg',
      d:'长条形的炸面团，蘸着又浓又稠的热巧克力吃，是马德里人的早餐和夜宵。',
      gz:'就像油条蘸豆浆！有一种说法是葡萄牙水手从中国带回了油条的做法。', tip:'粗的那种叫“porras”，更松软。', where:'太阳门旁的圣希内斯巧克力店（San Ginés，1894年开业）'},
-    {id:'tortilla', zh:'土豆蛋饼', py:'tǔdòu dànbǐng', es:'Tortilla de patatas', img:W('4/49/Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg/500px-Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg'),
+    {id:'tortilla', zh:'土豆蛋饼', py:'tǔdòu dànbǐng', es:'Tortilla de patatas', img:'img/es/tortilla.jpg',
      d:'鸡蛋加土豆片（有时加洋葱）慢慢煎成的厚饼，切成一块一块吃，是西班牙最家常的菜。',
      gz:'像厚厚的鸡蛋饼或者“蛋角”，老少都爱。', tip:'可以问要“jugosa”（中间嫩一点）的。', where:'马德里的阿尔多萨酒馆（Bodega de la Ardosa）'},
-    {id:'calamares', zh:'炸鱿鱼圈面包', py:'zhà yóuyúquān miànbāo', es:'Bocadillo de calamares', img:W('e/e4/Ca%C3%B1a_y_Bocadillo_0628.jpg/500px-Ca%C3%B1a_y_Bocadillo_0628.jpg'),
+    {id:'calamares', zh:'炸鱿鱼圈面包', py:'zhà yóuyúquān miànbāo', es:'Bocadillo de calamares', img:'img/es/calamares.jpg',
      d:'长面包里夹满炸鱿鱼圈，马德里的“国民小吃”，约5欧元一个。',
      gz:'外酥里嫩的鱿鱼圈，就像广式椒盐鲜鱿，只是夹在面包里。', tip:'挤一点柠檬汁更好吃。', where:'马约尔广场旁边的小巷（例如La Campana）'},
-    {id:'cocido', zh:'马德里炖菜', py:'Mǎdélǐ dùncài', es:'Cocido madrileño', img:W('3/39/CocidoMadrile%C3%B1o.jpg/500px-CocidoMadrile%C3%B1o.jpg'),
+    {id:'cocido', zh:'马德里炖菜', py:'Mǎdélǐ dùncài', es:'Cocido madrileño', img:'img/es/cocido.jpg',
      d:'鹰嘴豆、猪肉、牛肉、鸡肉、香肠和蔬菜一起慢炖几个小时。先喝加了细面条的汤，再吃豆子和肉。',
      gz:'先喝汤、再吃料，就像广东老火汤！冬天吃最暖。', tip:'份量很大，两个人分一份也可以；通常只在中午供应。', where:'马德里的Malacatín、La Bola'},
-    {id:'croquetas', zh:'奶油炸丸子', py:'nǎiyóu zhá wánzi', es:'Croquetas', img:W('b/b4/Croquetas_Caseras_%287068664101%29.jpg/500px-Croquetas_Caseras_%287068664101%29.jpg'),
+    {id:'croquetas', zh:'奶油炸丸子', py:'nǎiyóu zhá wánzi', es:'Croquetas', img:'img/es/croquetas.jpg',
      d:'外面裹面包糠炸得金黄，里面是很软的奶油白酱，加火腿或鳕鱼。几乎每家小吃店都有。',
      gz:'像港式奶油可乐饼，咬开里面软软滑滑的。', tip:'最经典的是火腿口味（de jamón）。', where:'马德里的Casa Labra、任何小吃店'},
-    {id:'gambas', zh:'蒜香虾', py:'suànxiāng xiā', es:'Gambas al ajillo', img:W('6/65/Gambas_al_ajillo.jpg/500px-Gambas_al_ajillo.jpg'),
+    {id:'gambas', zh:'蒜香虾', py:'suànxiāng xiā', es:'Gambas al ajillo', img:'img/es/gambas.jpg',
      d:'虾和大量蒜片、辣椒放在橄榄油里，用小陶锅煮到滋滋响，端上桌还在冒泡。',
      gz:'和蒜蓉粉丝蒸虾一样是“蒜香派”，剩下的蒜油一定要用面包蘸来吃！', tip:'陶锅很烫，不要用手碰。', where:'马德里的La Casa del Abuelo（1906年开业）'},
-    {id:'pantomate', zh:'番茄面包', py:'fānqié miànbāo', es:'Pan con tomate', img:W('8/8a/Pa_amb_tomaquet.jpg/500px-Pa_amb_tomaquet.jpg'),
+    {id:'pantomate', zh:'番茄面包', py:'fānqié miànbāo', es:'Pan con tomate', img:'img/es/pantomate.jpg',
      d:'烤过的面包抹上新鲜番茄、淋橄榄油、撒盐。简单，却是巴塞罗那每一餐都有的东西。',
      gz:'就像广州人吃饭的“例牌”，每桌都有。', tip:'加泰罗尼亚语叫“pa amb tomàquet”。', where:'巴塞罗那任何餐厅'},
-    {id:'crema', zh:'加泰罗尼亚焦糖奶冻', py:'Jiātàiluóníyà jiāotáng nǎidòng', es:'Crema catalana', img:W('b/bb/Creme_catalane.jpg/500px-Creme_catalane.jpg'),
+    {id:'crema', zh:'加泰罗尼亚焦糖奶冻', py:'Jiātàiluóníyà jiāotáng nǎidòng', es:'Crema catalana', img:'img/es/crema.jpg',
      d:'像布丁一样的蛋奶冻，表面撒糖烤成一层脆脆的焦糖，用勺子一敲就碎。',
      gz:'很像广式的焦糖炖蛋、双皮奶的“脆皮版”。', tip:'巴塞罗那每家餐厅的甜点单上几乎都有。', where:'巴塞罗那的Can Culleretes（1786年开业）'},
-    {id:'menu', zh:'每日套餐', py:'měirì tàocān', es:'Menú del día', img:W('c/c4/Menu_del_dia_01_%285558585578%29.jpg/500px-Menu_del_dia_01_%285558585578%29.jpg'),
+    {id:'menu', zh:'每日套餐', py:'měirì tàocān', es:'Menú del día', img:'img/es/menu.jpg',
      d:'西班牙最划算的吃法：平日中午，约13–18欧元，包括头盘、主菜、甜点或咖啡、面包和一杯饮料。',
      gz:'就像广州的“商务午餐”或“例饭套餐”，便宜又吃得饱。', tip:'看门口的小黑板写着“Menú del día”；周末和晚上通常没有。', where:'很多小餐厅，见“Comer”页的推荐'},
-    {id:'cafe', zh:'牛奶咖啡', py:'niúnǎi kāfēi', es:'Café con leche', img:W('8/89/Caf%C3%A9_con_leche.jpg/500px-Caf%C3%A9_con_leche.jpg'),
+    {id:'cafe', zh:'牛奶咖啡', py:'niúnǎi kāfēi', es:'Café con leche', img:'img/es/cafe.jpg',
      d:'一半浓咖啡、一半热牛奶，西班牙人早上一定要喝一杯，配吐司或可颂。',
      gz:'像港式奶茶在广州的地位，是每天的“开工饮品”。', tip:'不喝咖啡的话，可以点热巧克力“chocolate”或热牛奶“leche caliente”。', where:'任何咖啡馆，吧台站着喝更便宜'}
   ],

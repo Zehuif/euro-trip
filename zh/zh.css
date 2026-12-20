@@ -52,8 +52,6 @@ main{max-width:860px;margin:0 auto;padding:0 16px}
 .stop .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
 .stop b{display:block;font-size:1.15rem}
 .stop small{color:var(--muted);font-size:.88rem;line-height:1.4;display:block}
-.stop em{margin-left:auto;font-style:normal;font-size:.8rem;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.stop.soon{opacity:.8}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .big{background:var(--card);border:2px solid var(--navy);border-radius:var(--r);padding:16px;text-align:center;font-weight:700;font-size:1.1rem;color:var(--navy);text-decoration:none}
 .note{background:var(--card);border-radius:var(--r);padding:14px 18px;margin:16px 0;border:1px dashed var(--rule)}
@@ -166,3 +164,5 @@ dd{margin:2px 0 0}
   .pl > summary img{width:96px;height:84px}
   .phr li{grid-template-columns:4.5em 1fr auto}
 }
+.sp{color:var(--muted);font-size:.85rem}
+.dt .sp{margin-top:-2px}

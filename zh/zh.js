@@ -1,9 +1,16 @@
 // 中文导览：首页、出发前须知、各国景点与美食、常用语。内容在 zh/data/，朗读在 zh/speak.js。
-import { ROUTE, DAY_CITY, PREP, PHRASES, PREVIEW } from './data/general.js';
+import { ROUTE, DAY_CITY, PREP, PHRASES } from './data/general.js';
 import { ES } from './data/es.js';
+import { FR } from './data/fr.js';
+import { CH } from './data/ch.js';
+import { IT } from './data/it.js';
+import { GR } from './data/gr.js';
+import { PT } from './data/pt.js';
 import { speak, stop, togglePause, onChange, canSpeak, hasVoice, getPref, setPref } from './speak.js';
 
-const COUNTRIES = {es:ES};   // 有详细内容的国家
+const COUNTRIES = {es:ES, fr:FR, ch:CH, it:IT, gr:GR, pt:PT};   // 有详细内容的国家（zh/data/<id>.js）
+// 每个国家（或城市）给当地人看的语言：lang 声音、langZh 中文名、want “我要这个”
+const langOf = (c, city) => ({lang:city?.lang || c.lang || 'es-ES', langZh:city?.langZh || c.langZh || '西班牙语', want:city?.want || c.want || 'Quiero esto, por favor.'});
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const main = $('main');
@@ -48,10 +55,10 @@ function home(){
       <p>一路向南，再回到马德里。每个景点都有介绍、必看、小贴士，以及和广州、和智利的故事。点 🔊 可以用手机读给你听。</p></section>
     ${card}
     <h2 class="sec">路线</h2>
-    <div class="route">${ROUTE.map((r, i) => `<a class="stop${COUNTRIES[r.go || r.id] ? '' : ' soon'}" href="#${r.go || r.id}"><span class="n">${i + 1}</span>
-      <span><b>${r.flag} ${r.zh}</b><small>${r.dates} · ${r.cities}</small></span>${COUNTRIES[r.go || r.id] ? '' : '<em>准备中</em>'}</a>`).join('')}</div>
+    <div class="route">${ROUTE.map((r, i) => `<a class="stop" href="#${r.go || r.id}"><span class="n">${i + 1}</span>
+      <span><b>${r.flag} ${r.zh}</b><small>${r.dates} · ${r.cities}</small></span></a>`).join('')}</div>
     <div class="two"><a class="big" href="#prep">🧳 出发前须知</a><a class="big" href="#phrases">💬 常用语</a></div>
-    <section class="note">${sayBtn('help', '🔊 怎么用这份导览')}<p data-read>怎么用这份导览：上面的目录可以选国家。每个景点点一下就会打开详细介绍；点“听介绍”，手机会用中文读出来。点“给当地人看”，会用大字显示西班牙语名字，给司机或路人看就可以。想知道更多，可以点“问AI”，把问题交给人工智能回答。</p></section>`;
+    <section class="note">${sayBtn('help', '🔊 怎么用这份导览')}<p data-read>怎么用这份导览：上面的目录可以选国家。每个景点点一下就会打开详细介绍；点“听介绍”，手机会用中文读出来。点“给当地人看”，会用大字显示当地语言的名字，给司机或路人看就可以。想知道更多，可以点“问AI”，把问题交给人工智能回答。</p></section>`;
 }
 const todayPlaces = c => {
   const md = zhDate(today);
@@ -77,11 +84,11 @@ function phrases(){
 
 /* ---------- 国家 ---------- */
 function placeHTML(c, p){
-  const city = c.cities.find(x => x.id === p.city);
+  const city = c.cities.find(x => x.id === p.city), L = langOf(c, city), loc = p.loc || p.es;
   return `<details class="pl" id="${c.id}-${p.id}" data-block="${c.id}-${p.id}">
-    <summary><img src="${p.img}" alt="" loading="lazy"><span class="pt"><small>${city.zh} · ${p.day}</small><b data-read>${p.zh}</b><span class="py">${p.py}</span><span class="es">${esc(p.es)}</span></span></summary>
+    <summary><img src="${p.img}" alt="" loading="lazy"><span class="pt"><small>${city.zh} · ${p.day}</small><b data-read>${p.zh}</b><span class="py">${p.py}</span><span class="es">${esc(loc)}</span>${p.loc && p.loc !== p.es ? `<span class="sp">${esc(p.es)}</span>` : ''}</span></summary>
     <div class="pbody">
-      <div class="acts">${sayBtn(c.id + '-' + p.id)}${showBtn(p.es)}<a class="lnk" href="${mapsURL(p.maps)}" target="_blank" rel="noopener">📍 地图</a></div>
+      <div class="acts">${sayBtn(c.id + '-' + p.id)}${showBtn(loc, L.lang)}<a class="lnk" href="${mapsURL(p.maps)}" target="_blank" rel="noopener">📍 地图</a></div>
       <h4>这是什么</h4><p data-read>${p.what}</p>
       <h4 data-read>必看</h4><ul class="see">${p.see.map(s => `<li data-read>${s}</li>`).join('')}</ul>
       <h4 data-read>小贴士</h4><ul class="tips">${p.tips.map(s => `<li data-read>${s}</li>`).join('')}</ul>
@@ -94,37 +101,27 @@ function placeHTML(c, p){
         <div class="acts"><a class="lnk" href="${claudeURL(p.ask)}" target="_blank" rel="noopener">🤖 问 AI</a><button type="button" class="lnk" data-copy="${esc(p.ask)}">📋 复制问题</button><a class="lnk" href="${baikeURL(p.baike)}" target="_blank" rel="noopener">📚 百度百科</a></div></div>
     </div></details>`;
 }
-const foodHTML = f => `<article class="dish"><img src="${f.img}" alt="" loading="lazy"><div class="dt" data-block="food-${f.id}">
-    <b data-read>${f.zh}</b><span class="py">${f.py}</span><span class="es">${esc(f.es)}</span>
+const foodHTML = (c, f) => { const L = langOf(c, f), loc = f.loc || f.es; return `<article class="dish"><img src="${f.img}" alt="" loading="lazy"><div class="dt" data-block="food-${c.id}-${f.id}">
+    <b data-read>${f.zh}</b><span class="py">${f.py}</span><span class="es">${esc(loc)}</span>${f.loc && f.loc !== f.es ? `<span class="sp">${esc(f.es)}</span>` : ''}
     <p data-read>${f.d}</p><p class="gzs" data-read>${f.gz}</p><p class="tip"><b>小贴士：</b><span data-read>${f.tip}</span></p><p class="where">📍 ${esc(f.where)}</p>
-    <div class="acts">${sayBtn('food-' + f.id, '🔊')}${showBtn(f.es + '\n\nQuiero esto, por favor.', 'es-ES', '🗣 给服务员看')}</div></div></article>`;
+    <div class="acts">${sayBtn(`food-${c.id}-${f.id}`, '🔊')}${showBtn(loc + '\n\n' + L.want, L.lang, '🗣 给服务员看')}</div></div></article>`; };
 
 function country(id){
   const c = COUNTRIES[id];
   const r = ROUTE.find(x => x.id === id);
-  if(!c) return preview(r);
   main.innerHTML = `<section class="hero"><small>${r.flag} ${c.dates}</small><h1>${c.zh}</h1><p class="py">${c.py} · ${c.es}</p><p data-read>${c.intro}</p>
       <div class="acts">${sayBtn('intro-' + id, '🔊 听这个国家的介绍')}</div>
       <div class="pair" data-block="intro-${id}"><div class="link cl"><h4 data-read>与智利</h4><p data-read>${c.cl}</p></div><div class="link gz"><h4 data-read>与广州 · 中国</h4><p data-read>${c.gz}</p></div></div></section>
     <nav class="jump"><a href="#${id}/places">🏛 景点</a><a href="#${id}/food">🍽 美食</a><a href="#${id}/must">⭐ 必做</a><a href="#${id}/stay">🏨 住哪里</a></nav>
     <div id="${id}-places">${c.cities.map(ci => `<section class="city"><h2 class="sec">${ci.zh} <small>${ci.py} · ${ci.es} · ${ci.dates}</small></h2><p class="cint">${ci.intro}</p>
       ${c.places.filter(p => p.city === ci.id).map(p => placeHTML(c, p)).join('')}</section>`).join('')}</div>
-    <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示西班牙语菜名和“我要这个”。</p>
-    <div class="dishes">${c.food.map(foodHTML).join('')}</div>
+    <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示${langOf(c).langZh}菜名和“我要这个”。</p>
+    <div class="dishes">${c.food.map(f => foodHTML(c, f)).join('')}</div>
     <h2 class="sec" id="${id}-must">必做清单</h2>
     <ol class="must" data-block="must-${id}">${c.must.map(([zh, es]) => `<li><b data-read>${zh}</b><small>${esc(es)}</small></li>`).join('')}</ol>
     <div class="acts center">${sayBtn('must-' + id, '🔊 听必做清单')}</div>
     <h2 class="sec" id="${id}-stay">住哪里</h2><p class="cint">走散了或要坐出租车，把地址给司机看。</p>
-    <div class="stays">${c.cities.map(ci => `<div class="stay"><b>${ci.zh} · ${ci.dates}</b><span>${ci.stay.zh}</span><code>${esc(ci.stay.es)}</code>${showBtn(ci.stay.es, 'es-ES', '🚕 给司机看')}</div>`).join('')}</div>`;
-}
-
-function preview(r){
-  const p = PREVIEW[r.id];
-  main.innerHTML = `<section class="hero"><small>${r.flag} ${r.dates}</small><h1>${r.zh}</h1><p class="py">${r.py} · ${r.es}</p><p>${r.cities}</p>
-      <div class="pair" data-block="intro-${r.id}"><div class="link cl"><h4 data-read>与智利</h4><p data-read>${p.cl}</p></div><div class="link gz"><h4 data-read>与广州 · 中国</h4><p data-read>${p.gz}</p></div></div>
-      <div class="acts">${sayBtn('intro-' + r.id, '🔊 听')}</div></section>
-    <section class="card"><h2>会去的地方</h2><ul class="see">${p.places.map(x => `<li>${x}</li>`).join('')}</ul>
-      <p class="warn">详细的介绍、美食和小贴士正在准备中，很快就会加上。</p></section>`;
+    <div class="stays">${c.cities.filter(ci => ci.stay).map(ci => `<div class="stay"><b>${ci.zh} · ${ci.dates}</b><span>${ci.stay.zh}</span><code>${esc(ci.stay.es)}</code>${showBtn(ci.stay.es, langOf(c, ci).lang, '🚕 给司机看')}</div>`).join('')}</div>`;
 }
 
 /* ---------- 路由 ---------- */
@@ -208,9 +205,10 @@ route();
 // 离线：和西班牙语导览共用同一个 service worker；看过的页面和图片会存在手机里
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register('../sw.js', {scope:'../'}).then(() => navigator.serviceWorker.ready).then(reg => {
-    const own = ['./', './index.html', './zh.css', './zh.js', './speak.js', './data/general.js', './data/es.js', './manifest.webmanifest'].map(u => new URL(u, location.href).href);
-    reg.active?.postMessage({type:'precache', urls:own});
-    // 图片：先下载这一站的，之后打开时就不用网络
-    Object.values(COUNTRIES).forEach(c => [...c.places, ...c.food].forEach(x => fetch(x.img, {mode:'no-cors'}).catch(() => {})));
+    // 页面、内容和所有图片（图片在 zh/img/，和网站一起放），存好之后没有网络也能看
+    const files = ['./', './index.html', './zh.css', './zh.js', './speak.js', './manifest.webmanifest', './data/general.js',
+      ...Object.keys(COUNTRIES).map(id => `./data/${id}.js`),
+      ...Object.values(COUNTRIES).flatMap(c => [...c.places, ...c.food].map(x => x.img))];
+    reg.active?.postMessage({type:'precache', urls:files.map(u => new URL(u, location.href).href)});
   }).catch(() => {});
 }
