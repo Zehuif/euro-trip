@@ -150,6 +150,7 @@ function settings(){
   const opt = (k, v, t, cur) => `<button type="button" class="opt" data-pref="${k}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`;
   dlg.innerHTML = `<h2>声音设置</h2>
     ${canSpeak ? '' : '<p class="warn">这个浏览器不能朗读。请用 Safari（iPhone）或 Chrome（安卓）打开。</p>'}
+    <p class="warn">听不到声音？先关掉 iPhone 的静音模式：左边的静音键拨上去（不要露出橙色）；新款 iPhone 从右上角往下拉，在控制中心关掉“静音”。再按音量键把声音调大。</p>
     <h4>语速</h4><div class="opts">${opt('rate', 1, '正常', rate)}${opt('rate', .8, '慢一点', rate)}${opt('rate', .65, '很慢', rate)}</div>
     <h4>语言</h4><div class="opts">${opt('dialect', 'zh-CN', '普通话', dia)}${opt('dialect', 'zh-HK', '粤语', dia)}</div>
     ${canSpeak && !hasVoice(dia) ? `<p class="warn">这部手机还没有${dia === 'zh-HK' ? '粤语' : '中文'}声音。iPhone：设置 → 辅助功能 → 朗读内容 → 声音 → 中文，下载一个声音。</p>` : ''}
