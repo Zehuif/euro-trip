@@ -41,13 +41,13 @@ export const TICKETS = [
  ['Coliseo',[['Entradas','https://ticketing.colosseo.it/en/']]],
  ['Museos Vaticanos',[['Entradas','https://www.museivaticani.va']]],
  ['Galería Borghese',[['Entradas','https://galleriaborghese.beniculturali.it']]],
- ['Acrópolis',[['Entradas','https://hhticket.gr']]],
- ['Museo de la Acrópolis',[['Entradas','https://www.theacropolismuseum.gr']]],
+ ['Acrópolis',[['Entradas','https://www.hh.gr/en/']]],
+ ['Museo de la Acrópolis',[['Entradas','https://etickets.theacropolismuseum.gr']]],
  ['Tranvía 28',[['Carris','https://www.carris.pt']]],
- ['Santuario y museo de Delfos',[['Entradas','https://hhticket.gr']]],
- ['Templo de Zeus Olímpico',[['Entradas','https://hhticket.gr']]],
- ['Ágora Antigua',[['Entradas','https://hhticket.gr']]],
- ['Museo Arqueológico Nacional',[['Entradas','https://hhticket.gr']]],
+ ['Santuario y museo de Delfos',[['Entradas','https://www.hh.gr/en/']]],
+ ['Templo de Zeus Olímpico',[['Entradas','https://www.hh.gr/en/']]],
+ ['Ágora Antigua',[['Entradas','https://www.hh.gr/en/']]],
+ ['Museo Arqueológico Nacional',[['Entradas','https://www.hh.gr/en/']]],
  ['Castillo de San Jorge',[['Entradas','https://castelodesaojorge.pt']]]
 ];
 export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración)/;
@@ -86,10 +86,10 @@ export const SITES = {
  'Coliseo':['ticketing.colosseo.it','La venta abre 30 días antes (~1 de enero)'],
  'Museos Vaticanos':['museivaticani.va','Comprada'],
  'Galería Borghese':['galleriaborghese.beniculturali.it','1 mes antes'],
- 'Acrópolis':['hhticket.gr','1 a 2 semanas antes (horario obligatorio)'],
- 'Museo de la Acrópolis':['theacropolismuseum.gr','1 a 2 semanas antes'],
- 'Templo de Zeus Olímpico':['hhticket.gr','1 a 2 semanas antes'],
- 'Monasterio de los Jerónimos':['museusemonumentos.pt','1 a 2 semanas antes'],
+ 'Acrópolis':['hh.gr','Comprada'],
+ 'Museo de la Acrópolis':['etickets.theacropolismuseum.gr','1 a 2 semanas antes'],
+ 'Templo de Zeus Olímpico':['hh.gr','1 a 2 semanas antes'],
+ 'Monasterio de los Jerónimos':['museusemonumentos.pt','Comprada'],
  'Castillo de San Jorge':['castelodesaojorge.pt','1 a 2 semanas antes'],
 };
 export const siteFor = name => { const k = Object.keys(SITES).find(k => name.startsWith(k)); return k ? SITES[k] : ['sitio oficial','con anticipación']; };
