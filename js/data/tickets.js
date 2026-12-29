@@ -80,7 +80,7 @@ export const SITES = {
  'Reserva de asiento en el Bernina Express':['rhb.ch','Apenas abra la venta'],
  'La Última Cena':['cenacolovinciano.org','Ya: se agota con meses'],
  'Palacio Ducal':['palazzoducale.visitmuve.it','1 a 2 semanas antes'],
- 'Galería de la Academia':['galleriaaccademiafirenze.it','1 a 2 semanas antes (hora 8:15)'],
+ 'Galería de la Academia':['galleriaaccademiafirenze.it','Comprada'],
  'Galería Uffizi':['uffizi.it','1 a 2 semanas antes (hora 13:30)'],
  'Coliseo':['ticketing.colosseo.it','La venta abre 30 días antes (~1 de enero)'],
  'Museos Vaticanos':['museivaticani.va','Comprada'],
