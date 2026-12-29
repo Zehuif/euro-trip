@@ -45,6 +45,6 @@ export const metroHTML = d => {
 
 const BADGE = {o:'<span class="badge o">Comprar antes</span>', c:'<span class="badge c">✓ Comprado</span>', r:'<span class="badge r">Mejor reservar</span>'};
 
-// Lista de lugares del día con precio y marca de reserva
+// Lista de lugares del día con hora (si la hay), precio, marca de reserva y nota
 export const itemsHTML = d => `<ul class="items">${d.items.map(it =>
-  `<li class="${it[2] || ''}"><span>${placeHTML(it[0], d.city)}${BADGE[it[2]] || ''}</span><span class="p">${it[1]}</span></li>`).join('')}</ul>`;
+  `<li class="${it[2] || ''}"><span>${it[3] ? `<b class="hr">${it[3]}</b>` : ''}${placeHTML(it[0], d.city)}${BADGE[it[2]] || ''}${it[4] ? `<small class="nt">${it[4]}</small>` : ''}</span><span class="p">${it[1]}</span></li>`).join('')}</ul>`;

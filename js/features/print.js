@@ -27,7 +27,7 @@ function buildPrint(stages){
     const t = avgTemp(d);
     h += `<div class="pd"><b class="d">${d.wd} ${d.n} ${d.m}</b><b>${esc(d.city)}</b> · ${d.ppl} personas · ${t ? `${t[0]}°/${t[1]}°` : ''}`
       + (d.move ? `<div><b>${esc(d.move.t)}:</b> ${esc(d.move.op)}; ${esc(d.move.dur)}; ${esc(d.move.pr)}</div>` : '')
-      + `<ul>${d.items.map(it => `<li>${it[2] === 'o' ? '★ ' : it[2] === 'c' ? '✓ ' : ''}${esc(it[0])} — ${esc(it[1])}</li>`).join('')}</ul><div>Dormir: ${esc(d.sleep)}</div></div>`;
+      + `<ul>${d.items.map(it => `<li>${it[3] ? esc(it[3]) + ' ' : ''}${it[2] === 'o' ? '★ ' : it[2] === 'c' ? '✓ ' : ''}${esc(it[0])} — ${esc(it[1])}</li>`).join('')}</ul><div>Dormir: ${esc(d.sleep)}</div></div>`;
   });
 
   h += '<div class="muted">★ = entrada que hay que comprar antes; ✓ = ya comprada.</div><h2>Entradas obligatorias</h2><table><tr><th>Fecha</th><th>Entrada</th><th>Dónde comprar</th><th>Precio</th></tr>';

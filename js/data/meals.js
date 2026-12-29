@@ -5,29 +5,33 @@
 
 // Qué dice el itinerario en cada comida (trenes, vuelos, dónde están). Sin restaurantes = no hay opciones ese día, por la razón indicada.
 // Días en que almuerzan algo liviano en el tren: los restaurantes de esa comida son para comprar antes de subir
-export const TRAIN_LUNCH = ['2027-01-16', '2027-01-25', '2027-01-27'];
+export const TRAIN_LUNCH = ['2027-01-16', '2027-01-22', '2027-01-25', '2027-01-27'];
 
 export const MEAL_NOTES = {
  '2027-01-09 Almuerzo':'Llegan a Barajas a las 15:30: coman algo en el avión o en el aeropuerto.',
  '2027-01-10 Cena':'Terminan en el Templo de Debod: estas quedan entre Plaza de España, Sol y la Plaza Mayor.',
+ '2027-01-10 Almuerzo':'A las 12:45, antes del Palacio Real (14:00): Taberna La Bola (Calle de la Bola 5, cocido madrileño, ~€30–35) o Casa Ciriaco (Calle Mayor 84, más liviano). Reserven para 6 a la apertura (~13:00).',
  '2027-01-11 Cena':'Salen del Prado a las 20:00: estas quedan a pocos minutos a pie, camino a Sol.',
  '2027-01-13 Almuerzo':'Llegan a Barcelona Sants a las 12:16: Ciutat Comtal queda junto al hotel; las demás, en el Gótico, el Born y la Boquería, que recorren en la tarde.',
  '2027-01-16 Almuerzo':'Tren de 9:20 a 16:19: compren algo en Barcelona Sants o en el vagón cafetería.',
  '2027-01-16 Cena':'Llegan a Gare de Lyon a las 16:19.',
+ '2027-01-17 Cena':'Los 7 juntos a las 19:30: Rue au Maire (el pequeño barrio chino de Arts et Métiers) o Rue Montorgueil, a ~5 min del departamento. Reserven: el domingo en la noche muchos restaurantes cierran.',
  '2027-01-19 Almuerzo':'En Versalles, después del palacio.',
- '2027-01-20 Almuerzo':'Llegan a Zúrich HB a las 11:30: almuercen cerca de la estación (Zeughauskeller, Hiltl, Sprüngli, Swiss Chuchi) o en el Lindt de Kilchberg, antes de seguir a Lucerna.',
+ '2027-01-20 Almuerzo':'Almuerzo tardío en Zúrich a las 14:45, de vuelta del Lindt: Zeughauskeller (cocina suiza; reserven para 7) o Hiltl (buffet vegetariano por peso). Muchas cocinas cierran de 14:00 a 18:00: confirmen que tienen servicio continuo.',
  '2027-01-20 Cena':'Ya en Lucerna.',
  '2027-01-21 Almuerzo':'En el Titlis: en la estación de Trübsee o abajo, en Engelberg.',
- '2027-01-22 Almuerzo':'Todavía en Lucerna (o en el Rigi); en la tarde, tren a Chur.',
- '2027-01-22 Cena':'En Chur, a pasos del hotel.',
+ '2027-01-22 Almuerzo':'De vuelta del Rigi, compren el almuerzo en la estación de Lucerna (Coop, Migros, panaderías) hacia las 13:00 y almuercen en el tren a Zúrich.',
+ '2027-01-22 Cena':'En Chur a las 20:15, a pasos del hotel: capuns, sopa de cebada de los Grisones y torta de nueces de Engadina. Reserven para 7.',
  '2027-01-23 Almuerzo':'En Tirano, entre el Bernina Express (llega 12:50) y el tren a Milán (15:08). Todos quedan junto a la estación.',
  '2027-01-23 Cena':'Llegan a Milano Centrale a las 17:41.',
  '2027-01-25 Almuerzo':'Tren de 11:34 a 14:03: compren algo antes de subir, en la misma estación Milano Centrale.',
+ '2027-01-26 Almuerzo':'En Burano a las 12:40: risotto de gò (de pescado, típico de la isla) en una trattoria de la Via Baldassarre Galuppi.',
  '2027-01-27 Almuerzo':'Tren de 13:05 a 15:20: compren panini para el viaje camino a la estación.',
  '2027-01-27 Cena':'Llegan a Florencia a las 15:20.',
  '2027-01-29 Almuerzo':'En Pisa antes del tren de las 13:25 (Sant\'Omobono, Alle Bandierine) o en Lucca después de las 13:47 (da Leo, da Giulio, Verciani).',
  '2027-01-29 Cena':'De vuelta en Florencia a las 19:52.',
  '2027-01-30 Almuerzo':'Llegan a Roma Termini a las 11:04: el Mercato Centrale está dentro de la estación y Er Buchetto, a pasos; las demás quedan camino a Navona.',
+ '2027-02-01 Almuerzo':'Almuerzo temprano a las 11:00 cerca del Vaticano (barrio Prati): la entrada a los Museos es a las 12:00.',
  '2027-02-02 Almuerzo':'Vuelo a Atenas de 10:35 a 13:35: coman en el aeropuerto o en el avión.',
  '2027-02-03 Almuerzo':'En la excursión a Delfos.',
  '2027-02-05 Almuerzo':'Último almuerzo en Atenas: el metro al aeropuerto sale hacia las 17:00.',

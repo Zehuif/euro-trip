@@ -15,25 +15,31 @@ export const TICKETS = [
  ['Sainte-Chapelle',[['Entradas','https://www.sainte-chapelle.fr']]],
  ['Torre Eiffel',[['Entradas','https://www.toureiffel.paris']]],
  ['Museo de Orsay',[['Entradas','https://www.musee-orsay.fr']]],
- ['Crucero por el Sena',[['Bateaux Parisiens','https://www.bateauxparisiens.com'],['Vedettes de Paris','https://www.vedettesdeparis.fr']]],
+ ['Crucero por el Sena',[['Bateaux Parisiens','https://www.bateauxparisiens.com/es/cruceros-turisticos/cruceros-con-guia.html'],['Vedettes de Paris','https://www.vedettesdeparis.fr']]],
  ['Museo del Louvre',[['Entradas','https://www.louvre.fr']]],
  ['Terraza del Arco del Triunfo',[['Entradas','https://www.paris-arc-de-triomphe.fr']]],
  ['Lindt Home of Chocolate',[['Entradas','https://www.lindt-home-of-chocolate.com']]],
  ['Monte Rigi',[['Rigi','https://www.rigi.ch']]],
  ['Barco por el lago',[['Barcos','https://www.lakelucerne.ch']]],
  ['Monte Titlis',[['Titlis','https://www.titlis.ch']]],
+ ['Teleféricos al Monte Titlis',[['Titlis','https://www.titlis.ch']]],
+ ['Jardín de los Glaciares',[['Gletschergarten','https://www.gletschergarten.ch']]],
+ ['Museo Nacional Suizo',[['Entradas','https://www.landesmuseum.ch']]],
  ['Reserva de asiento en el Bernina Express',[['Reservar','https://www.rhb.ch']]],
  ['Duomo y sus terrazas',[['Entradas','https://www.duomomilano.it']]],
  ['Palacio de Versalles',[['Entradas','https://www.chateauversailles.fr']]],
  ['La Última Cena',[['Entradas','https://cenacolovinciano.org']]],
  ['Pase de vaporetto',[['Comprar pase','https://www.veneziaunica.it']]],
  ['Plaza y Basílica de San Marcos',[['Basílica','https://www.basilicasanmarco.it']]],
+ ['Campanario de San Marcos',[['Entradas','https://www.basilicasanmarco.it']]],
+ ['Museo del Vidrio',[['Entradas','https://museovetro.visitmuve.it']]],
  ['Palacio Ducal',[['Entradas','https://palazzoducale.visitmuve.it']]],
  ['Duomo, Campanario',[['Entradas','https://duomo.firenze.it']]],
+ ['Catedral de Santa María del Fiore',[['Ghiberti Pass','https://duomo.firenze.it']]],
  ['Galería Uffizi',[['Entradas','https://www.uffizi.it']]],
  ['Galería de la Academia',[['Entradas','https://www.galleriaaccademiafirenze.it']]],
  ['Plaza de los Milagros',[['Subir a la torre','https://www.opapisa.it']]],
- ['Coliseo',[['Entradas','https://colosseo.it']]],
+ ['Coliseo',[['Entradas','https://ticketing.colosseo.it/en/']]],
  ['Museos Vaticanos',[['Entradas','https://www.museivaticani.va']]],
  ['Galería Borghese',[['Entradas','https://galleriaborghese.beniculturali.it']]],
  ['Acrópolis',[['Entradas','https://hhticket.gr']]],
@@ -45,7 +51,7 @@ export const TICKETS = [
  ['Museo Arqueológico Nacional',[['Entradas','https://hhticket.gr']]],
  ['Castillo de San Jorge',[['Entradas','https://castelodesaojorge.pt']]]
 ];
-export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco por|Viaducto circular)/;
+export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración)/;
 const FLY = ['Google Flights','https://www.google.com/travel/flights'];
 const EXPRES = ['Bus Exprés Aeropuerto (EMT)','https://www.emtmadrid.es'];
 export const BUY = {
@@ -56,7 +62,7 @@ export const BUY = {
  'París ⇄ Versalles':[['RER C (SNCF Transilien)','https://www.transilien.com'],['Bonjour RATP','https://www.ratp.fr']],
  'París → Zúrich → Kilchberg → Lucerna':[['TGV Lyria','https://www.tgv-lyria.com'],['SBB (trenes en Suiza)','https://www.sbb.ch']],
  'Lucerna ⇄ Engelberg y Titlis':[['Titlis','https://www.titlis.ch'],['SBB','https://www.sbb.ch']],
- 'Lucerna → Chur':[['SBB','https://www.sbb.ch']],
+ 'Lucerna → Rigi → Zúrich → Chur':[['SBB','https://www.sbb.ch'],['Rigi','https://www.rigi.ch'],['Barcos del lago','https://www.lakelucerne.ch']],
  'Chur → Tirano → Milán':[['Bernina Express (RhB)','https://www.rhb.ch']],
  'Roma → Atenas':[['Leonardo Express (Trenitalia)','https://www.trenitalia.com/it/regionale/collegamenti-regionale/leonardo-express.html'],['Metro de Atenas','https://www.stasy.gr']],
  'Atenas → Lisboa':[['Metro de Atenas','https://www.stasy.gr'],['Metro de Lisboa','https://www.metrolisboa.pt']],
@@ -66,12 +72,18 @@ export const BUY = {
 
 export const SITES = {
  'Sagrada Familia':['sagradafamilia.org','1 a 2 meses antes'],
- 'Park Güell':['parkguell.barcelona','2 a 4 semanas antes'],
- 'Museo del Louvre':['louvre.fr','1 a 2 meses antes (horario obligatorio)'],
+ 'Palacio Real':['patrimonionacional.es','Comprada'],
+ 'Park Güell':['parkguell.barcelona','Comprada'],
+ 'Museo del Louvre':['louvre.fr','Horario reservado con el Museum Pass'],
+ 'Palacio de Versalles':['chateauversailles.fr','Horario reservado con el Museum Pass'],
+ 'Teleféricos al Monte Titlis':['titlis.ch','El mismo día (no por adelantado sin devolución)'],
  'Reserva de asiento en el Bernina Express':['rhb.ch','Apenas abra la venta'],
  'La Última Cena':['cenacolovinciano.org','Ya: se agota con meses'],
- 'Coliseo':['colosseo.it','Apenas se publique la fecha (~1 mes)'],
- 'Museos Vaticanos':['museivaticani.va','1 a 2 meses antes'],
+ 'Palacio Ducal':['palazzoducale.visitmuve.it','1 a 2 semanas antes'],
+ 'Galería de la Academia':['galleriaaccademiafirenze.it','1 a 2 semanas antes (hora 8:15)'],
+ 'Galería Uffizi':['uffizi.it','1 a 2 semanas antes (hora 13:30)'],
+ 'Coliseo':['ticketing.colosseo.it','La venta abre 30 días antes (~1 de enero)'],
+ 'Museos Vaticanos':['museivaticani.va','Comprada'],
  'Galería Borghese':['galleriaborghese.beniculturali.it','1 mes antes'],
  'Acrópolis':['hhticket.gr','1 a 2 semanas antes (horario obligatorio)']
 };

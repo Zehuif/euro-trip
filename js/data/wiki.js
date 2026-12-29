@@ -36,6 +36,8 @@ export const WIKI = {
  'Fuente de Neptuno':'Fuente de Neptuno (Madrid)','Estanque Grande del Retiro':'Estanque grande del Retiro','Plaza de Cibeles':'Fuente de Cibeles',
  'Plaza de Santa Ana':'Plaza de Santa Ana','Plaza del Callao':'Plaza del Callao',
  'Plaça Reial':'Plaza Real (Barcelona)','Plaça de Sant Jaume':'Plaza de San Jaime','Pont del Bisbe':'Pont del Bisbe Barcelona','Plaça del Rei':'Plaza del Rey (Barcelona)',
+ 'Mirador de los Búnkers del Carmel':'Turó de la Rovira','Île Saint-Louis':'Isla de San Luis','Rue Montorgueil':'Rue Montorgueil','Bahnhofstrasse':'Bahnhofstrasse','Jardín de los Glaciares':'Jardín de los Glaciares de Lucerna','Museo Nacional Suizo':'Museo Nacional Suizo','Grossmünster':'Grossmünster','Fraumünster':'Fraumünster','Funicular Polybahn':'Polybahn',
+ 'Campanario de San Marcos':'Campanario de San Marcos','Plaza de San Marcos':'Plaza de San Marcos','Caffè Florian':'Caffè Florian','Basílica de Santa María y San Donato':'Basílica de Santa Maria e San Donato','Museo del Vidrio':'Museo del Vidrio de Murano','Faro de Murano':'Murano','Mercado de Rialto':'Mercado de Rialto','Catedral de Santa María del Fiore':'Catedral de Santa María del Fiore','Piazza della Signoria':'Piazza della Signoria','Teleféricos al Monte Titlis':'Titlis',
  'Passeig del Born':'Paseo del Born','Plaça de Gaudí':'Plaza de Gaudí Barcelona','Casa Amatller':'Casa Amatller','Casa Lleó Morera':'Casa Lleó Morera','Port Vell':'Port Vell'
 };
 
