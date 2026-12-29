@@ -1,63 +1,36 @@
-// Paradas de cada día para los mapas de destinos.
-// Por día: [{c: ciudad, m?: modo de Google Maps, s: [[nombre, lat, lng, tipo?]]}]  tipo: "h" = alojamiento, "t" = estación.
-// dep: true = cómo llegar a la estación o aeropuerto de salida del día siguiente (se muestra el último día en esa ciudad).
+// Paradas de cada día para los mapas: salen de las actividades de js/data/days.js que tienen ubicación (at),
+// numeradas en el mismo orden del «Recorrido del día». Una actividad con cl empieza un mapa nuevo (cambio de ciudad).
+// Parada: [nombre, lat, lng, tipo?, número]  tipo: "h" = alojamiento, "t" = estación o aeropuerto.
+// DEP: cómo llegar a la estación o aeropuerto de salida del día siguiente (aviso «Último día en…»; no se dibuja como mapa del día).
+import { DAYS } from './days.js';
 
-export const DSTOPS = [
- [{c:'Madrid',s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['Puerta del Sol',40.4168,-3.7038],['Plaza Mayor',40.4155,-3.7074],['Bar La Campana (bocadillo de calamares)',40.4148,-3.7072],['Chocolatería San Ginés',40.4170,-3.7069]]}],
- [{c:'Madrid',s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['El Rastro',40.4087,-3.7075],['Cava Baja, La Latina',40.4113,-3.7090],['Plaza de la Villa',40.4153,-3.7101],['Catedral de la Almudena',40.4157,-3.7146],['Palacio Real',40.4180,-3.7143],['Plaza de Oriente',40.4184,-3.7122],['Plaza de España',40.4233,-3.7122],['Templo de Debod',40.4240,-3.7178]]}],
- [{c:'Madrid',s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['Plaza de Cibeles',40.4193,-3.6931],['Puerta de Alcalá',40.4199,-3.6887],['Estanque Grande del Retiro',40.4183,-3.6837],['Palacio de Cristal, Retiro — entorno exterior',40.4136,-3.6820],['Museo del Prado (18:00)',40.4138,-3.6921],['Fuente de Neptuno',40.4153,-3.6942],['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h']]}],
- [{c:'Madrid',s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['Barrio de las Letras',40.4145,-3.6985],['Plaza de Santa Ana',40.4146,-3.7012],['Mercado de San Miguel',40.4154,-3.7090],['Plaza del Callao',40.4199,-3.7059],['Gran Vía',40.4203,-3.7058],['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h']]},
-  {c:'Madrid',dep:true,s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['Estación Madrid Puerta de Atocha',40.4066,-3.6892,'t']]}],
- [{c:'Barcelona',s:[['Estación Barcelona Sants',41.3790,2.1400,'t'],['Hotel One Shot Aragó',41.3917,2.1639,'h'],['La Boquería',41.3817,2.1716],['Plaça Reial',41.3800,2.1754],['Plaça de Sant Jaume',41.3826,2.1771],['Pont del Bisbe',41.3832,2.1767],['Catedral de Barcelona',41.3840,2.1762],['Plaça del Rei',41.3841,2.1775],['Santa María del Mar',41.3837,2.1820],['Passeig del Born',41.3846,2.1830]]}],
- [{c:'Barcelona',s:[['Hotel One Shot Aragó',41.3917,2.1639,'h'],['Plaça de Gaudí',41.4031,2.1757],['Sagrada Familia',41.4036,2.1744],['La Pedrera',41.3954,2.1619],['Casa Batlló',41.3916,2.1649],['Casa Amatller — fachada',41.3913,2.1652],['Casa Lleó Morera — fachada',41.3906,2.1657]]}],
- [{c:'Barcelona',s:[['Hotel One Shot Aragó',41.3917,2.1639,'h'],['Park Güell',41.4145,2.1527],['Bunkers del Carmel',41.4190,2.1620],['Plaça del Sol, Gràcia',41.4013,2.1574]]},
-  {c:'Montjuïc',m:'transit',s:[['Metro Fontana (L3)',41.4025,2.1527,'t'],['Funicular de Montjuïc, Paral·lel',41.3749,2.1699,'t'],['Teleférico de Montjuïc, estación Parc de Montjuïc',41.3687,2.1605,'t'],['Castillo de Montjuïc',41.3634,2.1660],['Teleférico del Puerto, Miramar',41.3709,2.1752,'t'],['Teleférico del Puerto, Torre de San Sebastián',41.3723,2.1886,'t'],['Barceloneta',41.3784,2.1925]]},
-  {c:'Barcelona',dep:true,s:[['Hotel One Shot Aragó',41.3917,2.1639,'h'],['Estación Barcelona Sants',41.379,2.14,'t']]}],
- [{c:'París',m:'transit',s:[['Estación Gare de Lyon (16:19)',48.8443,2.3730,'t'],['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Trocadéro',48.8616,2.2893],['Torre Eiffel',48.8584,2.2945],['Crucero por el Sena, Port de la Bourdonnais',48.8597,2.2930]]}],
- [{c:'París',m:'transit',s:[['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Notre-Dame',48.8530,2.3499],['Shakespeare and Company, Barrio Latino',48.8526,2.3471],['Panteón de París',48.8462,2.3464],['Berthillon, Île Saint-Louis',48.8517,2.3567],['Rue des Rosiers',48.8571,2.3590],['Place des Vosges',48.8556,2.3655],['Sacré-Cœur, Montmartre',48.8867,2.3431],['Place du Tertre',48.8865,2.3408],['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Rue Montorgueil y Passage du Grand Cerf',48.8650,2.3485]]},
-  {c:'Cui: Orly al departamento',m:'transit',s:[['Aeropuerto de París-Orly (llegada 16:20)',48.7262,2.3652,'t'],['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h']]}],
- [{c:'París',s:[['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Sainte-Chapelle (9:00)',48.8554,2.3450],['Pont Neuf',48.8571,2.3413],['Museo del Louvre (10:30)',48.8606,2.3376],['Jardín de las Tullerías',48.8635,2.3275],['Ópera Garnier',48.8720,2.3316],['Galerías Lafayette',48.8738,2.3320],['Iglesia de la Madeleine',48.8700,2.3245],['Plaza de la Concordia',48.8656,2.3212]]},
-  {c:'París',m:'transit',s:[['Metro Concorde (M1)',48.8656,2.3212,'t'],['Arco del Triunfo',48.8738,2.2950],['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h']]}],
- [{c:'París a Versalles',m:'transit',s:[['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Estación Saint-Michel Notre-Dame (RER C)',48.8534,2.3446,'t'],['Estación Versailles Château Rive Gauche',48.8008,2.1295,'t'],['Palacio de Versalles (9:00)',48.8049,2.1204],['Jardines de Versalles',48.8075,2.1150]]},
-  {c:'París',m:'transit',s:[['Estación Musée d\'Orsay (RER C)',48.8606,2.3253,'t'],['Museo de Orsay',48.8600,2.3266],['Saint-Germain-des-Prés',48.8540,2.3335],['Jardín de Luxemburgo',48.8462,2.3372],['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h']]},
-  {c:'París',dep:true,s:[['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Estación Gare de Lyon (tren 7:20)',48.8443,2.373,'t']]}],
- [{c:'Zúrich',s:[['Estación Zürich HB, llegada 11:30 (casilleros)',47.3779,8.5403,'t'],['Lindt Home of Chocolate, Kilchberg',47.3181,8.5480],['Estación Zürich HB',47.3779,8.5403,'t'],['Zeughauskeller',47.3712,8.5397],['Confiserie Sprüngli, Paradeplatz',47.3697,8.5392],['Bürkliplatz',47.3667,8.5410],['Estación Zürich HB (tren 17:15)',47.3779,8.5403,'t']]},
-  {c:'Lucerna',s:[['Estación de Lucerna',47.0502,8.3102,'t'],['Alojamiento, Bruchstrasse 35B',47.0496,8.3007,'h'],['Puente de la Capilla',47.0517,8.3077]]}],
- [{c:'Engelberg y Titlis',m:'transit',s:[['Estación de Lucerna (tren 8:10)',47.0502,8.3102,'t'],['Engelberg',46.8195,8.4040],['Trübsee',46.7900,8.3960],['Monte Titlis',46.7720,8.4370]]},
-  {c:'Lucerna',s:[['Estación de Lucerna',47.0502,8.3102,'t'],['Monumento del León',47.0585,8.3104],['Jardín de los Glaciares',47.0587,8.3112],['Muelle 3, frente al KKL (crucero 16:30)',47.0508,8.3118],['Puente de la Capilla',47.0517,8.3077]]},
-  {c:'Lucerna',dep:true,s:[['Alojamiento, Bruchstrasse 35B',47.0496,8.3007,'h'],['Estación de Lucerna',47.0502,8.3102,'t']]}],
- [{c:'Monte Rigi',m:'transit',s:[['Estación de Lucerna (casilleros)',47.0502,8.3102,'t'],['Arth-Goldau',47.0491,8.5490,'t'],['Rigi Kulm (tren cremallera)',47.0565,8.4853],['Vitznau',47.0098,8.4838,'t'],['Lucerna, muelle de la estación',47.0505,8.3110,'t']]},
-  {c:'Zúrich',s:[['Estación Zürich HB (casilleros)',47.3779,8.5403,'t'],['Museo Nacional Suizo',47.3793,8.5404],['Grossmünster y Niederdorf',47.3700,8.5440],['Fraumünster, por fuera',47.3697,8.5413],['Polybahn, plaza Central',47.3767,8.5440],['Terraza de la ETH',47.3765,8.5480],['Estación Zürich HB (tren 18:30)',47.3779,8.5403,'t']]},
-  {c:'Chur',s:[['Estación de Chur',46.8530,9.5290,'t'],['Central Hotel Post',46.8499,9.5324,'h']]},
-  {c:'Chur',dep:true,s:[['Central Hotel Post',46.8499,9.5324,'h'],['Estación de Chur',46.853,9.529,'t']]}],
- [{c:'Bernina Express',m:'transit',s:[['Chur',46.8530,9.5290,'t'],['Glaciar Morteratsch',46.4370,9.9330],['Viaducto de Brusio',46.2593,10.1240],['Tirano (12:50; tren a Milán 15:08)',46.2160,10.1680,'t'],['Milano Centrale (17:41)',45.4860,9.2040,'t']]}],
- [{c:'Milán',s:[['Canova Hotel',45.4826,9.2031,'h'],['Duomo',45.4642,9.1916],['Galería Vittorio Emanuele II',45.4659,9.1900],['La Última Cena',45.4660,9.1708],['Navigli',45.4520,9.1760]]},
-  {c:'Milán',dep:true,s:[['Canova Hotel',45.4826,9.2031,'h'],['Estación Milano Centrale (tren 11:34)',45.486,9.204,'t']]}],
- [{c:'Venecia',m:'transit',s:[['Estación Santa Lucia (14:03)',45.4410,12.3210,'t'],['Leone Hotel',45.4440,12.3252,'h'],['Vaporetto Ferrovia (línea 1)',45.4412,12.3225,'t'],['Puente de Rialto',45.4380,12.3359],['Basílica de San Marcos',45.4345,12.3397],['Campanario de San Marcos',45.4341,12.3390],['Ponte della Paglia, Puente de los Suspiros',45.4337,12.3408],['Caffè Florian',45.4337,12.3380],['Leone Hotel',45.4440,12.3252,'h']]}],
- [{c:'Murano y Burano',m:'transit',s:[['Leone Hotel',45.4440,12.3252,'h'],['Vaporetto Guglie',45.4436,12.3263,'t'],['Murano Colonna',45.4555,12.3500,'t'],['Fondamenta dei Vetrai',45.4566,12.3528],['Basílica de Santa María y San Donato',45.4577,12.3577],['Museo del Vidrio',45.4573,12.3567],['Murano Faro',45.4590,12.3600,'t'],['Burano',45.4855,12.4170],['Fondamente Nove',45.4425,12.3410,'t'],['Gueto judío, Cannaregio',45.4447,12.3260],['Leone Hotel',45.4440,12.3252,'h']]},
-  {c:'Venecia',dep:true,s:[['Leone Hotel',45.4440,12.3252,'h'],['Estación Santa Lucia (tren 13:05)',45.441,12.321,'t']]}],
- [{c:'Venecia',m:'transit',s:[['Leone Hotel',45.4440,12.3252,'h'],['Vaporetto San Zaccaria',45.4335,12.3428,'t'],['Palacio Ducal (9:00)',45.4337,12.3404],['Puente de los Suspiros',45.4340,12.3409],['Mercado de Rialto',45.4390,12.3345],['Leone Hotel',45.4440,12.3252,'h'],['Estación Santa Lucia (tren 13:05)',45.4410,12.3210,'t']]},
-  {c:'Florencia',s:[['Estación Santa Maria Novella (15:20)',43.7765,11.2480,'t'],['Alojamiento, Via degli Avelli 6',43.7746,11.2499,'h'],['Duomo',43.7731,11.2560],['Ponte Vecchio',43.7680,11.2531],['Piazzale Michelangelo',43.7629,11.2650]]}],
- [{c:'Florencia',s:[['Alojamiento, Via degli Avelli 6',43.7746,11.2499,'h'],['Galería de la Academia (8:15)',43.7768,11.2586],['Duomo',43.7731,11.2560],['Mercado Central',43.7766,11.2532],['Galería Uffizi (13:30)',43.7678,11.2553],['Piazza della Signoria',43.7696,11.2558],['Ponte Vecchio',43.7680,11.2531],['Alojamiento, Via degli Avelli 6',43.7746,11.2499,'h']]}],
- [{c:'Toscana',m:'transit',s:[['Florencia S. M. Novella (tren 7:53)',43.7765,11.2480,'t'],['Torre de Pisa',43.7230,10.3966],['Murallas de Lucca',43.8430,10.5050],['Florencia S. M. Novella (19:52)',43.7765,11.2480,'t']]},
-  {c:'Florencia',dep:true,s:[['Alojamiento, Via degli Avelli 6',43.7746,11.2499,'h'],['Estación Santa Maria Novella (tren 9:28)',43.7765,11.248,'t']]}],
- [{c:'Roma',s:[['Estación Termini (11:04)',41.9010,12.5010,'t'],['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Fontana di Trevi',41.9009,12.4833],['Panteón',41.8986,12.4769],['Plaza Navona',41.8992,12.4731]]}],
- [{c:'Roma',s:[['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Coliseo',41.8902,12.4922],['Foro Romano',41.8925,12.4853],['Palatino',41.8894,12.4875],['Circo Máximo',41.8861,12.4851]]}],
- [{c:'Roma',s:[['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Museos Vaticanos',41.9065,12.4536],['Basílica de San Pedro',41.9022,12.4539],['Castel Sant\'Angelo',41.9031,12.4663],['Trastevere',41.8897,12.4695]]},
-  {c:'Roma',dep:true,s:[['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Estación Termini',41.901,12.501,'t']]}],
- [{c:'Roma a Atenas',m:'transit',s:[['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Roma Termini (Leonardo Express ~8:00)',41.9010,12.5010,'t'],['Aeropuerto de Fiumicino, terminal 1 (vuelo 10:35)',41.7999,12.2462,'t']]},
-  {c:'Atenas',s:[['Aeropuerto de Atenas (llegada 13:35)',37.9364,23.9445,'t'],['Estación Monastiraki (metro línea 3)',37.9761,23.7255,'t'],['Alojamiento, Mitropoleos 76',37.9762,23.7278,'h'],['Plaka',37.9726,23.7303],['Anafiotika',37.9718,23.7290],['Funicular del Licabeto',37.9829,23.7432],['Monte Licabeto',37.9819,23.7433]]}],
- [{c:'Grecia central',m:'driving',s:[['Alojamiento, Mitropoleos 76',37.9762,23.7278,'h'],['Arachova',38.4790,22.5850],['Delfos',38.4824,22.5010]]}],
- [{c:'Atenas',s:[['Alojamiento, Mitropoleos 76',37.9762,23.7278,'h'],['Acrópolis',37.9715,23.7257],['Areópago',37.9722,23.7236],['Ágora Antigua y Templo de Hefesto',37.9752,23.7219],['Monastiraki',37.9761,23.7255],['Museo de la Acrópolis',37.9685,23.7285],['Colina de Filopapo',37.9681,23.7196],['Thissio',37.9767,23.7206]]}],
- [{c:'Atenas',s:[['Alojamiento, Mitropoleos 76',37.9762,23.7278,'h'],['Templo de Zeus Olímpico',37.9693,23.7331],['Arco de Adriano',37.9709,23.7320],['Estadio Panatenaico',37.9683,23.7411],['Jardín Nacional',37.9733,23.7375],['Cambio de guardia, Syntagma',37.9753,23.7369],['Mercado Central (Varvakios)',37.9807,23.7268],['Museo Arqueológico Nacional',37.9890,23.7322],['Alojamiento, Mitropoleos 76',37.9762,23.7278,'h']]},
-  {c:'Atenas a Lisboa',m:'transit',s:[['Estación Monastiraki (metro línea 3)',37.9761,23.7255,'t'],['Aeropuerto de Atenas (vuelo 20:00)',37.9364,23.9445,'t']]},
-  {c:'Lisboa',m:'driving',s:[['Aeropuerto de Lisboa (llegada 22:30)',38.7742,-9.1342,'t'],['Alojamiento, Rua das Farinhas 25',38.7139,-9.1354,'h']]}],
- [{c:'Lisboa',m:'transit',s:[['Alojamiento, Rua das Farinhas 25',38.7139,-9.1354,'h'],['Pastéis de Belém',38.6975,-9.2032],['Monasterio de los Jerónimos',38.6979,-9.2068],['Padrão dos Descobrimentos',38.6936,-9.2057],['Torre de Belém',38.6916,-9.2160],['LX Factory',38.7037,-9.1785],['Time Out Market',38.7069,-9.1459],['Miradouro de São Pedro de Alcântara',38.7155,-9.1440],['Bairro Alto',38.7130,-9.1450]]}],
- [{c:'Lisboa',s:[['Alojamiento, Rua das Farinhas 25',38.7139,-9.1354,'h'],['Praça do Comércio',38.7075,-9.1364],['Rua Augusta',38.7100,-9.1380],['Elevador de Santa Justa',38.7121,-9.1394],['Chiado',38.7107,-9.1424],['Catedral (Sé)',38.7098,-9.1335],['Miradouro de Santa Luzia',38.7118,-9.1302],['Castillo de San Jorge',38.7139,-9.1335],['Alfama',38.7125,-9.1285]]},
-  {c:'Lisboa',m:'driving',dep:true,s:[['Alojamiento, Rua das Farinhas 25',38.7139,-9.1354,'h'],['Aeropuerto de Lisboa (vuelo 8:55)',38.7742,-9.1342,'t']]}],
- [{c:'Madrid',m:'driving',s:[['Aeropuerto de Barajas (llegada 11:20)',40.4919,-3.5933,'t'],['Hotel Moderno',40.4170,-3.7049,'h']]},
-  {c:'Madrid',s:[['Hotel Moderno',40.4170,-3.7049,'h'],['Puerta del Sol',40.4168,-3.7038],['Mercado de San Miguel',40.4154,-3.7090],['Calle Preciados',40.4190,-3.7055],['El Corte Inglés de Callao',40.4197,-3.7062],['Gran Vía, Edificio Metrópolis',40.4189,-3.6969],['Hotel Moderno',40.4170,-3.7049,'h']]}],
- [{c:'Madrid',m:'transit',s:[['Hotel Moderno',40.4170,-3.7049,'h'],['Calle Serrano, Barrio de Salamanca',40.4260,-3.6870],['Calle Fuencarral',40.4255,-3.7015],['Plaza del Callao',40.4199,-3.7059],['Puerta del Sol',40.4168,-3.7038],['Casa Mira (turrones)',40.4167,-3.6998],['Hotel Moderno',40.4170,-3.7049,'h']]},
-  {c:'Madrid',m:'driving',dep:true,s:[['Hotel Moderno',40.4170,-3.7049,'h'],['Aeropuerto de Barajas',40.4919,-3.5933,'t']]}],
- [{c:'Madrid',m:'driving',s:[['Hotel Moderno',40.4170,-3.7049,'h'],['Aeropuerto de Barajas',40.4919,-3.5933,'t']]}]
-];
+const DEP = {
+ 3:{c:'Madrid',dep:true,s:[['Alojamiento, calle de los Jardines 15',40.4190,-3.7006,'h'],['Estación Madrid Puerta de Atocha',40.4066,-3.6892,'t']]},
+ 6:{c:'Barcelona',dep:true,s:[['Hotel One Shot Aragó',41.3917,2.1639,'h'],['Estación Barcelona Sants',41.379,2.14,'t']]},
+ 10:{c:'París',dep:true,s:[['Alojamiento, Rue Réaumur 78',48.8665,2.3517,'h'],['Estación Gare de Lyon (tren 7:20)',48.8443,2.373,'t']]},
+ 12:{c:'Lucerna',dep:true,s:[['Alojamiento, Bruchstrasse 35B',47.0496,8.3007,'h'],['Estación de Lucerna',47.0502,8.3102,'t']]},
+ 13:{c:'Chur',dep:true,s:[['Central Hotel Post',46.8499,9.5324,'h'],['Estación de Chur',46.853,9.529,'t']]},
+ 15:{c:'Milán',dep:true,s:[['Canova Hotel',45.4826,9.2031,'h'],['Estación Milano Centrale (tren 11:34)',45.486,9.204,'t']]},
+ 17:{c:'Venecia',dep:true,s:[['Leone Hotel',45.4440,12.3252,'h'],['Estación Santa Lucia (tren 13:05)',45.441,12.321,'t']]},
+ 20:{c:'Florencia',dep:true,s:[['Alojamiento, Via degli Avelli 6',43.7746,11.2499,'h'],['Estación Santa Maria Novella (tren 9:28)',43.7765,11.248,'t']]},
+ 23:{c:'Roma',dep:true,s:[['Augusta Lucilla Palace',41.9001,12.4978,'h'],['Estación Termini',41.901,12.501,'t']]},
+ 29:{c:'Lisboa',m:'driving',dep:true,s:[['Alojamiento, Rua das Farinhas 25',38.7139,-9.1354,'h'],['Aeropuerto de Lisboa (vuelo 8:55)',38.7742,-9.1342,'t']]},
+ 31:{c:'Madrid',m:'driving',dep:true,s:[['Hotel Moderno',40.4170,-3.7049,'h'],['Aeropuerto de Barajas',40.4919,-3.5933,'t']]}
+};
+
+// Grupos de paradas de un día: [{c: ciudad o tramo, s: paradas}], más el de salida (dep: true) si corresponde
+function clusters(d, i){
+  const out = []; let cur = null, n = 0;
+  d.items.forEach(it => {
+    if(!it.at) return;
+    if(!cur || it.cl){ cur = {c: it.cl || d.city, s: []}; out.push(cur); }
+    cur.s.push([it.n, it.at[0], it.at[1], it.pt, ++n]);
+  });
+  if(DEP[i]) out.push(DEP[i]);
+  return out;
+}
+
+export const DSTOPS = DAYS.map(clusters);
+
+// Número de cada actividad en el mapa del día (null si no tiene ubicación)
+export const stopNumbers = d => { let n = 0; return d.items.map(it => it.at ? ++n : null); };

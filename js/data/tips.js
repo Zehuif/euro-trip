@@ -39,7 +39,7 @@ export const TIPS = {
  milan:{fares:[['Viaje urbano de 90 min (metro, tranvía y bus)','€2,20'],['Pase de 24 horas (tope diario al pagar con tarjeta)','€7,60'],['Pase de 3 días','€15,50'],['Tarjeta RicaricaMi','Gratis']],
   move:['Desde 2026 en Milán <b>ya no hay boletos de papel</b>: se paga acercando la tarjeta bancaria o el teléfono al torniquete, uno por persona. También existe la tarjeta recargable RicaricaMi.','Las dos noches les conviene moverse a pie y en metro: la M1 y la M3 llegan al Duomo.'],
   zones:[['Duomo y Galleria','El corazón de la ciudad; suban a las terrazas del Duomo, entre agujas de mármol.'],['Brera','Barrio bohemio con calles empedradas, galerías de arte y la Pinacoteca.'],['Navigli','Canales con bares para el aperitivo al atardecer.'],['Porta Nuova','El Milán moderno: rascacielos y el Bosco Verticale.']],
-  tips:['El <b>aperitivo</b> (18 a 21 h) es un rito: con la bebida viene picoteo, a veces casi una cena.','Para la Última Cena lleguen 15 minutos antes; si llegan tarde pierden el turno.'],
+  tips:['El <b>aperitivo</b> (18 a 21 h) es un rito: con la bebida viene picoteo, a veces casi una cena.'],
   ojo:'Frente al Duomo ofrecen pulseras o maíz para las palomas «gratis» y después cobran: no acepten nada.'},
  venecia:{fares:[['Vaporetto, viaje sencillo (75 min)','€9,50'],['Pase 24 / 48 / 72 horas','€25 / €35 / €45'],['Traghetto (góndola para cruzar el Gran Canal)','€2']],
   move:['Validen el pase en la máquina del muelle <b>antes de cada viaje</b>: los controles son frecuentes.','La línea 1 recorre todo el Gran Canal despacio, como un paseo; la línea 2 es la rápida.','El traghetto es la forma más barata de subirse a una góndola: cruza el Gran Canal en un par de minutos.'],

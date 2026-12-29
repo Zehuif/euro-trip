@@ -4,12 +4,15 @@ import { reduceMotion } from '../lib/dom.js';
 import { toggleTheme } from '../features/theme.js';
 import { openPrintDialog } from '../../components/print-dialog/print-dialog.js';
 import { toggleOfflineBox, revealOfflineBox } from '../features/offline.js';
+import { exportNotes, importNotes } from '../features/progress.js';
 
 const ACTIONS = {
   theme: toggleTheme,
   print: openPrintDialog,
   'offline-toggle': toggleOfflineBox,
   offline: () => { go('#/inicio'); revealOfflineBox(); },
+  'notes-export': exportNotes,
+  'notes-import': importNotes,
   top: () => window.scrollTo({top:0, behavior:reduceMotion ? 'auto' : 'smooth'})
 };
 

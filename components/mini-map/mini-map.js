@@ -12,7 +12,7 @@ const CLS = [];  // grupos de paradas ya dibujados; el índice va en data-cl
 function drawCluster(el, cl, col){
   const m = newMap(el); if(!m) return;
   const s = cl.s, lab = stopLabels(s), pts = s.map(p => [p[1], p[2]]);
-  for(let i = 1; i < s.length; i++){
+  for(let i = 1; i < s.length && !cl.food; i++){
     if(hav(s[i - 1], s[i]) > WALK_KM){ L.polyline([pts[i - 1], pts[i]], {color:col, weight:4, dashArray:'2 9', lineCap:'round'}).addTo(m); continue; }
     const line = L.polyline([pts[i - 1], pts[i]], {color:col, weight:5, opacity:.85}).addTo(m);
     footRoute(pts[i - 1], pts[i]).then(g => { if(g && g.length > 1) line.setLatLngs(g); });
@@ -55,7 +55,7 @@ function sketchSVG(cl){
   const sb = nice.find(n => n / kmPerPx >= 50) || 100, sbPx = sb / kmPerPx;
   const labels = stopLabels(s);
   let g = '';
-  for(let i = 1; i < P.length; i++){
+  for(let i = 1; i < P.length && !cl.food; i++){
     const far = hav(s[i - 1], s[i]) > WALK_KM;
     g += `<line x1="${P[i - 1][0].toFixed(1)}" y1="${P[i - 1][1].toFixed(1)}" x2="${P[i][0].toFixed(1)}" y2="${P[i][1].toFixed(1)}" stroke="var(--c)" stroke-width="${far ? 3 : 5}" stroke-linecap="round" ${far ? 'stroke-dasharray="2 8"' : ''}/>`;
   }
@@ -69,6 +69,7 @@ function sketchSVG(cl){
 }
 
 function miniMap(cl){
+  if(cl.food) return foodMap(cl);
   const s = cl.s, labels = stopLabels(s);
   let tot = 0;
   const li = s.map((p, i) => {
@@ -86,5 +87,15 @@ function miniMap(cl){
    <a class="gm" href="${gmaps(cl)}" target="_blank" rel="noopener">Abrir esta ruta en la app de Google Maps</a></div>`;
 }
 
-// HTML con los mapas de paradas del día i
-export const dayMaps = i => (DSTOPS[i] || []).map(miniMap).join('');
+// Mapa de restaurantes del día: letras A, B, C… iguales a las de las opciones del recorrido
+function foodMap(cl){
+  const li = cl.s.map(p => `<li><span class="nb">${p[4]}</span><span class="nm"><a href="${p[5].url}" target="_blank" rel="noopener">${p[0]}</a> <small>${p[5].type}</small></span><span class="p">${p[5].price}${p[5].near ? `<br>${p[5].near}` : ''}</span></li>`).join('');
+  return `<div class="mini food"><div class="minihd"><b>🍽️ Dónde comer este día</b><span>${plural(cl.s.length, ' opción', ' opciones')} de almuerzo y cena</span></div>
+   <div class="lmini" data-cl="${CLS.push(cl) - 1}">${sketchSVG(cl)}</div>
+   <ol class="legend2">${li}</ol>
+   <a class="gm" href="${gmaps(cl)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`;
+}
+
+// HTML con el mapa del recorrido del día i (sin el aviso de salida del día siguiente) y, si hay, el de restaurantes
+export const dayMaps = (i, food = []) => (DSTOPS[i] || []).filter(cl => !cl.dep).map(miniMap).join('')
+  + (food.length ? miniMap({c:'Dónde comer', food:true, s:food.map(f => [f.name, f.ll[0], f.ll[1], undefined, f.letter, f])}) : '');

@@ -22,3 +22,7 @@
 .gm{display:block;padding:9px 12px;font-size:.92rem;font-weight:700;color:var(--c);background:var(--surface);border-top:1px solid var(--rule);text-decoration:none}
 .gm:hover{text-decoration:underline}
 .mini.dep{border-style:dashed;border-color:var(--c)}
+.mini.food{--c:var(--food)}
+.mini.food .lmini{height:220px}
+@media (max-width:560px){.mini.food .lmini{height:200px}}
+.legend2 .nm small{color:var(--muted)}

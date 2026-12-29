@@ -1,12 +1,15 @@
 // Piezas HTML de un día del itinerario, compartidas por la página Itinerario y la tarjeta «Hoy» de la portada.
 import { TICKETS, NOMAP, BUY } from '../../js/data/tickets.js';
 import { DAYS } from '../../js/data/days.js';
-import { DSTOPS } from '../../js/data/day-stops.js';
+import { DSTOPS, stopNumbers } from '../../js/data/day-stops.js';
 import { TRANSIT } from '../../js/data/transit.js';
 import { FOODCITY } from '../../js/data/restaurants.js';
 import { ext, escapeAttr } from '../../js/lib/dom.js';
 import { hav, gmaps } from '../../js/lib/geo.js';
 import { fmtD } from '../../js/lib/format.js';
+import { iso, dayDate } from '../../js/lib/dates.js';
+import { mealPlan } from '../../js/features/meal-options.js';
+import { TZ, itemKey, stateClass, controlsHTML } from '../../js/features/progress.js';
 
 // Nombre del lugar: botón que abre la información de Wikipedia, más enlaces oficiales de entradas si los hay
 export function placeHTML(name, city){
@@ -28,23 +31,30 @@ export function departHTML(i){
   return `<div class="depart">🧳 <strong>Último día en ${cl.c}.</strong> Mañana${next ? ` (${next.wd} ${next.n} ${next.m})` : ''} salen del alojamiento hacia <b>${s[s.length - 1][0]}</b> (${fmtD(km)}).${trip} ${ext('Cómo llegar ↗', gmaps(cl), '')}</div>`;
 }
 
-// Traslado del día
+// Traslado principal del día: título, operador, duración y precio; el detalle va plegado (los pasos están en el recorrido)
 export const moveHTML = mv => mv
-  ? `<div class="move"><strong>${mv.t}</strong>${mv.d} <span>(${mv.dur}; ${mv.pr})</span>${buyHTML(mv)}</div>`
+  ? `<div class="move"><strong>${mv.t}</strong>${mv.op}; ${mv.dur}; ${mv.pr}${mv.d ? `<details><summary>Detalle del traslado</summary>${mv.d}</details>` : ''}${buyHTML(mv)}</div>`
   : '';
 
 // Ciudad de la página Transporte que corresponde a un día (Lucerna y Chur van con Suiza)
 export const transitKey = city => { const k = city === 'Chur' ? 'zurich' : FOODCITY[city] === 'lucerna' ? 'zurich' : FOODCITY[city]; return TRANSIT[k] ? k : null; };
 
-// Cómo moverse ese día en transporte público, con enlace a la ciudad en la página Transporte
-export const metroHTML = d => {
-  if(!d.metro) return '';
-  const k = transitKey(d.city);
-  return `<div class="metro-day"><strong>🚇 Transporte público</strong>${d.metro}${k ? ` <a class="eat" href="#transporte" data-tr="${k}">Plano y tarifas de ${TRANSIT[k].name} →</a>` : ''}</div>`;
-};
+// Enlace pequeño al plano y las tarifas de la ciudad, al final del recorrido
+export const planoHTML = d => { const k = transitKey(d.city); return k ? `<a class="eat plano" href="#transporte" data-tr="${k}">🚇 Plano y tarifas de ${TRANSIT[k].name} →</a>` : ''; };
 
-const BADGE = {o:'<span class="badge o">Comprar antes</span>', c:'<span class="badge c">✓ Comprado</span>', r:'<span class="badge r">Mejor reservar</span>'};
+const BADGE = {o:'<span class="badge o">★ Reservar</span>', c:'<span class="badge c">✓ Comprado</span>', r:'<span class="badge r">★ Por reservar</span>'};
 
-// Lista de lugares del día con hora (si la hay), precio, marca de reserva y nota
-export const itemsHTML = d => `<ul class="items">${d.items.map(it =>
-  `<li class="${it[2] || ''}"><span>${it[3] ? `<b class="hr">${it[3]}</b>` : ''}${placeHTML(it[0], d.city)}${BADGE[it[2]] || ''}${it[4] ? `<small class="nt">${it[4]}</small>` : ''}</span><span class="p">${it[1]}</span></li>`).join('')}</ul>`;
+// Opciones de restaurante dentro de un almuerzo o cena
+const optsHTML = opts => opts && opts.length ? `<ul class="opts">${opts.map(o =>
+  `<li>${o.letter ? `<span class="fl">${o.letter}</span>` : ''}<span><a href="${o.url}" target="_blank" rel="noopener">${o.name}</a> <span class="ot">${o.type} · ${o.price}${o.leg ? ` · ${o.leg}` : ''}</span><small>${o.why}</small></span></li>`).join('')}</ul>` : '';
+
+// «Recorrido del día»: una sola lista en orden de hora. Cada actividad: hora, número en el mapa, nombre, marca, detalle,
+// cómo llegar desde la anterior, opciones de restaurante, precio, y las casillas para marcarla o anotar.
+export function itemsHTML(d, i){
+  const day = iso(dayDate(d)), nums = stopNumbers(d), plan = mealPlan(d, i);
+  return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5><ul class="items">${d.items.map((it, j) => {
+    const k = itemKey(day, it);
+    return `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${nums[j] ? `<span class="anum" title="Número en el mapa">${nums[j]}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}`
+      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.go ? `<small class="go">${it.go}</small>` : ''}${optsHTML(plan.per[j])}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
+  }).join('')}</ul>${planoHTML(d)}<div class="dsum"></div></div>`;
+}

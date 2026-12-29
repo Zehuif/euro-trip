@@ -2,6 +2,7 @@
 /* Filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .filters button{font:inherit;font-size:.95rem;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+.filters .gotoday{border-color:var(--ink);font-weight:700}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* Days */

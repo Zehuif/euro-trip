@@ -6,6 +6,7 @@ import { initActions } from './core/actions.js';
 import { $ } from './lib/dom.js';
 import { paintWeather, loadForecast } from './features/weather.js';
 import { initOffline } from './features/offline.js';
+import { initProgress, refresh as refreshProgress } from './features/progress.js';
 
 import { initAppBar } from '../components/app-bar/app-bar.js';
 import { initTabBar } from '../components/tab-bar/tab-bar.js';
@@ -32,12 +33,13 @@ async function boot(){
 
   // Cada parte por separado: si una falla (por ejemplo, con una copia vieja de un archivo), las demás igual cargan
   const safe = fn => { try { fn(); } catch(err){ console.error(err); } };
-  [initAppBar, initTabBar, initFooter, initInfoDialog, initPrintDialog, initActions,
+  [initAppBar, initTabBar, initFooter, initInfoDialog, initPrintDialog, initActions, initProgress,
    initMapa,             // antes que Inicio e Itinerario, que abren días en el mapa
    initItinerario, initInicio, initComer, initGuia, initTransporte, initReservas, initPases, initPresupuesto,
    initGastos            // antes que el router: lee el enlace de conexión a la planilla
   ].forEach(safe);
 
+  safe(refreshProgress);
   paintWeather(); loadForecast();
   initOffline();
   startRouter();

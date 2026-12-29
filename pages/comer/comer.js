@@ -16,7 +16,7 @@ const slug = t => norm(t).replace(/[^a-z0-9]/g, '');
 
 // Pestañas en el orden del viaje. Ciudad de meals.js y del itinerario → pestaña.
 const TABS = ['madrid', 'barcelona', 'paris', 'zurich', 'lucerna', 'chur', 'tirano', 'milan', 'venecia', 'florencia', 'pisa', 'roma', 'atenas', 'delfos', 'lisboa'];
-const KEY = {'Madrid':'madrid', 'Madrid: regreso a Chile':'madrid', 'Barcelona':'barcelona', 'París':'paris', 'Zúrich':'zurich', 'Zúrich y Lucerna':'zurich',
+export const KEY = {'Madrid':'madrid', 'Madrid: regreso a Chile':'madrid', 'Barcelona':'barcelona', 'París':'paris', 'Zúrich':'zurich', 'Zúrich y Lucerna':'zurich',
   'Lucerna':'lucerna', 'Chur':'chur', 'Tirano':'tirano', 'Milán':'milan', 'Venecia':'venecia', 'Florencia':'florencia', 'Pisa / Lucca':'pisa', 'Pisa y Lucca':'pisa',
   'Roma':'roma', 'Atenas':'atenas', 'Delfos':'delfos', 'Lisboa':'lisboa'};
 const CAFE = /Pastelería|Heladería|Salón de té|Café|Postres|Panadería|Chocolatería|al paso|al trozo|Puesto|Souvlaki|Mercado|Barra/i;
@@ -39,10 +39,10 @@ const sameName = (a, b) => { a = slug(a); b = slug(b); return a === b || a.start
 const guideOf = (key, name) => (EAT[key] || []).find(r => sameName(r[0], name));
 
 // Todos los lugares, cada uno con su pestaña (key)
-const PLACES = MEALS.map(([city, name, addr, order, price, menu, rice, w]) => {
+export const PLACES = MEALS.map(([city, name, addr, order, price, menu, rice, w]) => {
   const key = KEY[city], nm = name.replace(/\s*★ PARA CUI/, ''), g = guideOf(key, nm);
   const ll = g ? [g[6], g[7]] : MEAL_COORDS[nm] || null;
-  return {kind:'meal', key, name:nm, cui:/PARA CUI/.test(name), addr, order, price, menu, rice, when:when(w),
+  return {kind:'meal', key, name:nm, cui:/PARA CUI/.test(name), addr, order, price, menu, rice, when:when(w), type:g ? g[1] : '', desc:g ? g[3] : '',
     mk:menuKind(menu), rk:riceKind(rice), max:priceMax(price), ll, text:norm([nm, addr, order].join(' '))};
 });
 for(const key of Object.keys(EAT)) for(const r of EAT[key]){
@@ -93,7 +93,7 @@ const TAG = {
 const tag = (type, k) => `<span class="mb ${TAG[type][k][0]}">${TAG[type][k][1]}</span>`;
 // El detalle entre paréntesis o tras la coma («Sí, L–V (verificar)» → «L–V (verificar)»)
 const extra = s => s.replace(/^(Sí|No|Consultar)(?=[\s,(]|$)[,]?\s*/, '').replace(/^★\s*/, '').replace(/^\((.*)\)$/, '$1').replace(/^★\s*/, '');
-const mapsURL = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.name}, ${p.addr}`);
+export const mapsURL = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.name}, ${p.addr}`);
 
 const placeHTML = (p, alt) => {
   const nb = `<span class="nb${p.ll ? '' : ' off'}" title="${p.ll ? 'Número en el mapa' : 'Sin ubicación en el mapa: usen la dirección'}">${NUM[p.id]}</span>`;

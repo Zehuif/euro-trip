@@ -10,7 +10,7 @@ import { initHoy } from './hoy.js';
 import { initRouteStrip } from './route-strip.js';
 
 function renderTiles(){
-  const count = m => DAYS.reduce((a, d) => a + d.items.filter(it => it[2] === m).length, 0);
+  const count = m => DAYS.reduce((a, d) => a + d.items.filter(it => it.mk === m).length, 0);
   const nDone = count('c'), nMust = count('o') + nDone;
   const nEat = Object.values(EAT).reduce((a, l) => a + l.length, 0);
   // [página, descripción, color]

@@ -9,7 +9,11 @@ import { iso, dayDate } from '../../js/lib/dates.js';
 import { mealsLink } from '../comer/comer.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
-import { departHTML, moveHTML, itemsHTML, metroHTML } from '../../components/day-card/day-card.js';
+import { departHTML, moveHTML, itemsHTML } from '../../components/day-card/day-card.js';
+import { mealPlan } from '../../js/features/meal-options.js';
+import { refresh as refreshProgress } from '../../js/features/progress.js';
+import { todayIndex } from '../../js/lib/dates.js';
+import { go } from '../../js/core/router.js';
 import { dayMaps, initMinis } from '../../components/mini-map/mini-map.js';
 import { showDay } from '../mapa/mapa.js';
 
@@ -30,10 +34,9 @@ function dayHTML(d, i, pic){
     <div class="body">
       <div class="title"><h4>${d.city}</h4><span class="flag"><span class="wx" data-wx="${i}"></span> ${CN[d.cc]}</span></div>
       ${moveHTML(d.move)}
-      ${itemsHTML(d)}
-      ${metroHTML(d)}
+      ${itemsHTML(d, i)}
       ${departHTML(i)}
-      <div class="minis">${dayMaps(i)}</div>
+      <div class="minis">${dayMaps(i, mealPlan(d, i).food)}</div>
       <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona</span></div>
       <p class="tip">${d.tip}</p>
       <button type="button" class="tomap" data-i="${i}">Ver ruta en el mapa</button>
@@ -53,6 +56,7 @@ function renderDays(el){
   });
   el.innerHTML = html;
   initMinis(el);
+  refreshProgress(el);
 }
 
 // Reemplaza las ilustraciones por fotos reales cuando hay internet (si la foto falla, vuelve la ilustración)
@@ -68,7 +72,7 @@ async function loadPhotos(){
 }
 
 function initFilters(el){
-  const buttons = document.querySelectorAll('.filters button');
+  const buttons = document.querySelectorAll('.filters button[data-f]');
   buttons.forEach(b => b.addEventListener('click', () => {
     buttons.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     const f = b.dataset.f;
@@ -88,4 +92,5 @@ export function initItinerario(){
     $(id).classList.toggle('done', e.target.checked);
   });
   el.addEventListener('click', e => { const b = e.target.closest('.tomap'); if(b) showDay(+b.dataset.i, true); });
+  const t = $('goToday'); if(t) t.addEventListener('click', () => { document.querySelector('.filters button[data-f="all"]')?.click(); go('#d' + todayIndex()); });
 }

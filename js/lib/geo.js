@@ -16,8 +16,9 @@ export function legText(km){
   return `${fmtD(km)}, en tren, barco o bus`;
 }
 
-// Etiqueta de cada parada en el mapa: H = alojamiento, E = estación, número = destino
-export const stopLabels = s => s.map((p, i) => p[3] === 'h' ? 'H' : p[3] === 't' ? 'E' : String(s.slice(0, i + 1).filter(q => !q[3]).length));
+// Etiqueta de cada parada en el mapa: el número de la actividad en el recorrido del día (p[4]);
+// sin número: H = alojamiento, E = estación, número = destino
+export const stopLabels = s => s.map((p, i) => p[4] != null ? String(p[4]) : p[3] === 'h' ? 'H' : p[3] === 't' ? 'E' : String(s.slice(0, i + 1).filter(q => !q[3]).length));
 
 // Enlace a Google Maps con la ruta de un grupo de paradas
 export function gmaps(cl){

@@ -119,7 +119,6 @@ Todas las fotos vienen de Wikimedia Commons (licencias libres CC BY / CC BY-SA /
 - `it/caffe.jpg` — [Cappuccino_in_original.jpg](https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg)
 - `it/canal.jpg` — [Rialto_2025_4.jpg](https://commons.wikimedia.org/wiki/File:Rialto_2025_4.jpg)
 - `it/carbonara.jpg` — [Espaguetis_carbonara.jpg](https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg)
-- `it/cenacolo.jpg` — [The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg](https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg)
 - `it/cicchetti.jpg` — [Cicchetti_Venezia_(1).jpg](https://commons.wikimedia.org/wiki/File:Cicchetti_Venezia_%281%29.jpg)
 - `it/colosseo.jpg` — [Colosseo_2020.jpg](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg)
 - `it/cotoletta.jpg` — [Cotoletta_e_patate_al_forno.jpg](https://commons.wikimedia.org/wiki/File:Cotoletta_e_patate_al_forno.jpg)
