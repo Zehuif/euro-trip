@@ -62,7 +62,7 @@ function optionsFor(d, idx){
   // 3) Si faltan, los de la guía de la ciudad más cercanos (sin cafés ni pastelerías)
   if(out.length < MIN_OPTS && ref) PLACES.filter(p => keys.has(p.key) && p.kind !== 'cafe' && p.ll && dist(p) < 3 && okPrice(p))
     .sort((a, b) => dist(a) - dist(b)).forEach(p => { if(out.length < MIN_OPTS) add(p); });
-  return out.map(p => ({name:p.name, type:typeText(p), price:priceText(p), why:whyText(p), ll:p.ll, url:mapsURL(p), leg:ref && p.ll ? legMin(ref, p.ll) : ''}));
+  return out.map(p => ({name:p.name, type:typeText(p), price:priceText(p), why:whyText(p), rk:p.rk, veg:p.veg, ll:p.ll, url:mapsURL(p), leg:ref && p.ll ? legMin(ref, p.ll) : ''}));
 }
 
 // Plan de comidas de un día: opciones por actividad y la lista para el mapa de comida, con letras A, B, C…

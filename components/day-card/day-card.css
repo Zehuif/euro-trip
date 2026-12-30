@@ -78,3 +78,8 @@ ul.items > li.ahora{box-shadow:inset 3px 0 0 var(--c);padding-left:10px}
 .actw{flex-basis:100%}
 @media (min-width:561px){ul.items > li > span:first-child{flex:1 1 0;min-width:0}}
 ul.items .p:empty{display:none}
+ul.items .shop{display:block;margin-top:3px;font-size:.86rem;font-weight:400;color:var(--ink)}
+ul.items .norice{display:block;margin:2px 0 4px;font-size:.8rem;font-weight:400;color:var(--muted)}
+ul.items .fi{font-size:.85rem;white-space:nowrap}
+ul.items .fi small{display:inline;font-size:.7rem;color:var(--muted)}
+.trainmk{margin:6px 0 0;padding:7px 10px;border-radius:8px;background:var(--bg);font-size:.88rem}

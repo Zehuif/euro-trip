@@ -9,6 +9,8 @@ import { hav, gmaps } from '../../js/lib/geo.js';
 import { fmtD } from '../../js/lib/format.js';
 import { iso, dayDate } from '../../js/lib/dates.js';
 import { mealPlan } from '../../js/features/meal-options.js';
+import { foodIcons, hasRice, KEY } from '../../pages/comer/comer.js';
+import { MARKETS, TRAIN_MARKET, marketURL, marketBtn } from '../../js/data/markets.js';
 import { TZ, itemKey, stateClass, controlsHTML } from '../../js/features/progress.js';
 
 // Nombre del lugar: botón que abre la información de Wikipedia, más enlaces oficiales de entradas si los hay
@@ -45,16 +47,24 @@ export const planoHTML = d => { const k = transitKey(d.city); return k ? `<a cla
 const BADGE = {o:'<span class="badge o">★ Reservar</span>', c:'<span class="badge c">✓ Comprado</span>', r:'<span class="badge r">★ Por reservar</span>'};
 
 // Opciones de restaurante dentro de un almuerzo o cena
-const optsHTML = opts => opts && opts.length ? `<ul class="opts">${opts.map(o =>
-  `<li>${o.letter ? `<span class="fl">${o.letter}</span>` : ''}<span><a href="${o.url}" target="_blank" rel="noopener">${o.name}</a> <span class="ot">${o.type} · ${o.price}${o.leg ? ` · ${o.leg}` : ''}</span><small>${o.why}</small></span></li>`).join('')}</ul>` : '';
+// (🍚 arroz, 🥬 verduras de hoja; si ninguna tiene arroz, una línea que lleva a los supermercados de la ciudad)
+const optsHTML = (opts, d) => opts && opts.length ? `<ul class="opts">${opts.map(o =>
+  `<li>${o.letter ? `<span class="fl">${o.letter}</span>` : ''}<span><a href="${o.url}" target="_blank" rel="noopener">${o.name}</a> ${foodIcons(o)} <span class="ot">${o.type} · ${o.price}${o.leg ? ` · ${o.leg}` : ''}</span><small>${o.why}</small></span></li>`).join('')}</ul>`
+  + (opts.some(hasRice) ? '' : `<small class="norice">Sin arroz en estas opciones: ver ${MARKETS[KEY[d.city]] ? `<a class="eat" href="#comer" data-city="${KEY[d.city]}">supermercados</a>` : 'supermercados'} o restaurante asiático cercano</small>`) : '';
+
+// Días con almuerzo en el tren: la tienda de la estación, primera opción
+function trainMarketHTML(day){
+  const t = TRAIN_MARKET[day], m = t && MARKETS[t[0]].list.find(x => x.n === t[1]);
+  return m ? `<p class="trainmk">🛒 <b>Almuerzo del tren:</b> ${m.n}${m.note ? `. ${m.note}` : ''} <a href="${marketURL(m, t[0])}" target="_blank" rel="noopener">${marketBtn(m)} ↗</a></p>` : '';
+}
 
 // «Recorrido del día»: una sola lista en orden de hora. Cada actividad: hora, número en el mapa, nombre, marca, detalle,
 // cómo llegar desde la anterior, opciones de restaurante, precio, y las casillas para marcarla o anotar.
 export function itemsHTML(d, i){
   const day = iso(dayDate(d)), nums = stopNumbers(d), plan = mealPlan(d, i);
-  return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5><ul class="items">${d.items.map((it, j) => {
+  return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5>${trainMarketHTML(day)}<ul class="items">${d.items.map((it, j) => {
     const k = itemKey(day, it);
     return `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${nums[j] ? `<span class="anum" title="Número en el mapa">${nums[j]}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}`
-      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.go ? `<small class="go">${it.go}</small>` : ''}${optsHTML(plan.per[j])}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
+      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.shop ? `<small class="shop">🛍️ ${it.shop}</small>` : ''}${it.go ? `<small class="go">${it.go}</small>` : ''}${optsHTML(plan.per[j], d)}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
   }).join('')}</ul>${planoHTML(d)}<div class="dsum"></div></div>`;
 }

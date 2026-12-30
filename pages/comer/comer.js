@@ -2,6 +2,7 @@
 // los almuerzos y cenas de esa ciudad por día (js/data/meals.js) y al final los cafés, bocadillos
 // y otros clásicos de la guía (js/data/restaurants.js) que no tienen un día asignado.
 import { MEALS, MEAL_NOTES, TRAIN_LUNCH } from '../../js/data/meals.js';
+import { MARKETS, TRAIN_MARKET, marketURL, marketBtn, RICE_VEG_TIP } from '../../js/data/markets.js';
 import { MEAL_COORDS } from '../../js/data/meal-coords.js';
 import { EAT, DISHES, isTyp, FOOD_NAMES } from '../../js/data/restaurants.js';
 import { DAYS } from '../../js/data/days.js';
@@ -31,6 +32,10 @@ const when = s => s.split('; ').map(w => {
 });
 const menuKind = s => /^No\b/.test(s) ? 'no' : /^Consultar/.test(s) ? 'ask' : 'yes';
 const riceKind = s => s.includes('★') ? 'star' : /^Sí/.test(s) ? 'yes' : /^No\b/.test(s) ? 'no' : 'maybe';
+// Etiquetas de la guía: «a» arroz, «a*» especialidad, «a?» a veces; «v» verduras de hoja, «v?» por verificar
+const tagRice = t => /\ba\*/.test(t) ? 'star' : /\ba\?/.test(t) ? 'maybe' : /\ba\b/.test(t) ? 'yes' : 'no';
+const tagVeg = t => /\bv\?/.test(t) ? 'maybe' : /\bv\b/.test(t) ? 'yes' : '';
+const vegKind = s => /^Sí/.test(s || '') ? 'yes' : /verificar/.test(s || '') ? 'maybe' : '';
 const priceMax = s => Math.max(...(s.match(/\d+/g) || [0]).map(Number));
 const EURO_MAX = {'€':15, '€€':35, '€€€':50};
 
@@ -39,16 +44,16 @@ const sameName = (a, b) => { a = slug(a); b = slug(b); return a === b || a.start
 const guideOf = (key, name) => (EAT[key] || []).find(r => sameName(r[0], name));
 
 // Todos los lugares, cada uno con su pestaña (key)
-export const PLACES = MEALS.map(([city, name, addr, order, price, menu, rice, w]) => {
+export const PLACES = MEALS.map(([city, name, addr, order, price, menu, rice, w, veg]) => {
   const key = KEY[city], nm = name.replace(/\s*★ PARA CUI/, ''), g = guideOf(key, nm);
   const ll = g ? [g[6], g[7]] : MEAL_COORDS[nm] || null;
   return {kind:'meal', key, name:nm, cui:/PARA CUI/.test(name), addr, order, price, menu, rice, when:when(w), type:g ? g[1] : '', desc:g ? g[3] : '',
-    mk:menuKind(menu), rk:riceKind(rice), max:priceMax(price), ll, text:norm([nm, addr, order].join(' '))};
+    mk:menuKind(menu), rk:riceKind(rice), veg:vegKind(veg), max:priceMax(price), ll, text:norm([nm, addr, order].join(' '))};
 });
 for(const key of Object.keys(EAT)) for(const r of EAT[key]){
   if(PLACES.some(p => p.key === key && sameName(p.name, r[0]))) continue;
   PLACES.push({kind:CAFE.test(r[1]) || r[2] === '€' ? 'cafe' : 'other', key, name:r[0], type:r[1], price:r[2], desc:r[3], order:r[4],
-    addr:`${r[5]}, ${FOOD_NAMES[key]}`, typ:isTyp(r), when:[], max:EURO_MAX[r[2]], ll:[r[6], r[7]], text:norm([r[0], r[1], r[3], r[4], r[5]].join(' '))});
+    addr:`${r[5]}, ${FOOD_NAMES[key]}`, typ:isTyp(r), when:[], max:EURO_MAX[r[2]], ll:[r[6], r[7]], rk:tagRice(r[9] || ''), veg:tagVeg(r[9] || ''), text:norm([r[0], r[1], r[3], r[4], r[5]].join(' '))});
 }
 PLACES.forEach((p, i) => { p.id = i; });
 
@@ -76,20 +81,25 @@ for(const k of TABS){
 const tabPlaces = k => PLACES.filter(p => p.key === k);
 
 /* ---------- Filtros ---------- */
-const F = {meal:'', price:'', menu:'', rice:'', q:''};
+const F = {meal:'', price:'', menu:'', rice:'', veg:'', q:''};
 const state = {city:'madrid', dish:null, sel:null};
 let open = new Set();   // bloques desplegados (comida o «cafe»/«other»)
 const PRICE = {15:p => p.max <= 15, 25:p => p.max <= 25, 30:p => p.max > 25};
 const RICE = {any:p => p.rk === 'yes' || p.rk === 'star', star:p => p.rk === 'star'};
 const MENU_FIRST = {yes:0, ask:1, no:2};
 const filtering = () => Object.entries(F).some(([k, v]) => v && k !== 'meal');   // «Comida» solo elige qué bloques se ven
-const ok = p => (!F.price || PRICE[F.price](p)) && (!F.menu || p.mk === F.menu) && (!F.rice || (p.rk && RICE[F.rice](p))) && (!F.q || p.text.includes(norm(F.q)));
+const ok = p => (!F.price || PRICE[F.price](p)) && (!F.menu || p.mk === F.menu) && (!F.rice || (p.rk && RICE[F.rice](p))) && (!F.veg || !!p.veg) && (!F.q || p.text.includes(norm(F.q)));
 
 /* ---------- Lista ---------- */
 const TAG = {
   menu:{yes:['ok', 'Menú del día: Sí'], ask:['ask', 'Menú del día: consultar'], no:['no', 'Menú del día: No']},
   rice:{star:['star', 'Arroz: ★ especialidad'], yes:['ok', 'Arroz: Sí'], maybe:['ask', 'Arroz: a veces'], no:['no', 'Arroz: No']}
 };
+// Íconos junto al nombre: 🍚 arroz, 🍚★ especialidad, 🥬 verduras de hoja verde; «(verificar)» si no está confirmado
+const ICON = {rice:{star:['🍚★', 'El arroz es la especialidad'], yes:['🍚', 'Tiene platos de arroz'], maybe:['🍚', 'Arroz a veces o por confirmar']},
+  veg:{yes:['🥬', 'Tiene verduras de hoja verde'], maybe:['🥬', 'Verduras de hoja típicas de esa cocina, por confirmar']}};
+export const foodIcons = p => ['rice', 'veg'].map(t => { const k = t === 'rice' ? p.rk : p.veg, x = ICON[t][k]; return x ? `<span class="fi${k === 'maybe' ? ' q' : ''}" title="${x[1]}">${x[0]}${k === 'maybe' ? '<small>(verificar)</small>' : ''}</span>` : ''; }).join('');
+export const hasRice = p => p.rk === 'yes' || p.rk === 'star';
 const tag = (type, k) => `<span class="mb ${TAG[type][k][0]}">${TAG[type][k][1]}</span>`;
 // El detalle entre paréntesis o tras la coma («Sí, L–V (verificar)» → «L–V (verificar)»)
 const extra = s => s.replace(/^(Sí|No|Consultar)(?=[\s,(]|$)[,]?\s*/, '').replace(/^★\s*/, '').replace(/^\((.*)\)$/, '$1').replace(/^★\s*/, '');
@@ -97,14 +107,14 @@ export const mapsURL = p => 'https://www.google.com/maps/search/?api=1&query=' +
 
 const placeHTML = (p, alt) => {
   const nb = `<span class="nb${p.ll ? '' : ' off'}" title="${p.ll ? 'Número en el mapa' : 'Sin ubicación en el mapa: usen la dirección'}">${NUM[p.id]}</span>`;
-  const head = `<div class="mrh"><b>${esc(p.name)}</b>${p.cui ? '<span class="mb cui">Para Cui</span>' : ''}${alt ? '<span class="mb no">Alternativa</span>' : ''}<span class="mprice">${esc(p.price)}</span></div>`;
+  const head = `<div class="mrh"><b>${esc(p.name)}</b>${foodIcons(p)}${p.cui ? '<span class="mb cui">Para Cui</span>' : ''}${alt ? '<span class="mb no">Alternativa</span>' : ''}<span class="mprice">${esc(p.price)}</span></div>`;
   const link = `<a href="${mapsURL(p)}" target="_blank" rel="noopener">📍 ${esc(p.addr)} ↗</a>`;
   if(p.kind !== 'meal') return `<li class="mr" data-p="${p.id}" tabindex="0">${nb}<div>${head}
     <div class="mtags">${p.typ ? '<span class="mb ok">Típico</span>' : ''}<span class="mb no">${esc(p.type)}</span></div>
     <p>${esc(p.desc)}</p><p>Pidan: ${esc(p.order)}</p>${link}</div></li>`;
   const det = [p.mk !== 'no' && !/^men[uú] del d[ií]a$/i.test(extra(p.menu)) && extra(p.menu) ? `Menú: ${extra(p.menu)}` : '', p.rk !== 'no' && extra(p.rice) ? `Arroz: ${extra(p.rice)}` : ''].filter(Boolean).join(' · ');
   return `<li class="mr" data-p="${p.id}" tabindex="0">${nb}<div>${head}
-    <div class="mtags">${tag('menu', p.mk)}${tag('rice', p.rk)}</div>
+    <div class="mtags">${tag('menu', p.mk)}</div>
     <p>Pidan: ${esc(p.order)}</p>${det ? `<small>${esc(det)}</small>` : ''}${link}</div></li>`;
 };
 
@@ -114,8 +124,21 @@ function groups(k){
   const g = SLOTS.filter(s => SLOT_KEYS[s].includes(k) && (!F.meal || s.endsWith(F.meal)))
     .map(s => [s, all.filter(p => inSlot(p, s) && ok(p)).sort((a, b) => MENU_FIRST[a.mk] - MENU_FIRST[b.mk] || a.max - b.max)]);
   // Cafés y clásicos no tienen menú del día ni arroz: con esos filtros no aparecen
-  if(!F.meal && !F.menu && !F.rice) for(const x of ['cafe', 'other']) g.push([x, all.filter(p => p.kind === x && ok(p))]);
+  if(!F.meal && !F.menu) for(const x of ['cafe', 'other']) g.push([x, all.filter(p => p.kind === x && ok(p))]);
   return g;
+}
+
+// Almuerzo en el tren: la tienda de la estación va primero
+const trainMarket = id => { const t = onTrain(id) && TRAIN_MARKET[id.slice(0, 10)]; const m = t && MARKETS[t[0]].list.find(x => x.n === t[1]); return m ? [t[0], m] : null; };
+const marketLi = ([city, m], first) => `<li class="mkt"><span class="nb">🛒</span><div><div class="mrh"><b>${esc(m.n)}</b>${first ? '<span class="mb ok">Primera opción</span>' : ''}${m.asia ? '<span class="mb no">Asiático</span>' : ''}</div>${m.note ? `<p>${esc(m.note)}</p>` : ''}<a href="${marketURL(m, city)}" target="_blank" rel="noopener">📍 ${marketBtn(m)} ↗</a></div></li>`;
+
+// Supermercados de la ciudad elegida
+function renderMarkets(k){
+  const box = $('cMarkets'), mk = MARKETS[k];
+  box.hidden = !mk; if(!mk) return;
+  box.innerHTML = `<h3>Supermercados 🛒 · 超市 <small>${FOOD_NAMES[k]}</small></h3>
+    <p class="sub">Para la comida de los trenes, fruta y verduras para el hotel, y arroz o comida asiática. ${RICE_VEG_TIP.replace(/^Arroz y verduras: /, '')}</p>
+    <ul>${mk.list.map(m => marketLi([k, m])).join('')}</ul>${mk.shop.es ? `<p class="shopl">🛍️ <b>Compras:</b> ${esc(mk.shop.es)}</p>` : ''}`;
 }
 
 function groupHTML(id, list, k){
@@ -123,14 +146,15 @@ function groupHTML(id, list, k){
   // Sin nada que mostrar: se oculta, salvo las comidas sin opciones (tren, vuelo) cuando no hay filtros
   if(!list.length && (!slot || any || filtering())) return '';
   const train = slot && onTrain(id) ? ' train' : '';
-  if(!list.length) return `<div class="mgrp none${train}" data-slot="${id}"><div class="msum"><span class="mtit">${slotTitle(id)}</span><small>${esc(note)}</small></div></div>`;
+  const tm = slot ? trainMarket(id) : null;
+  if(!list.length) return `<div class="mgrp none${train}" data-slot="${id}"><div class="msum"><span class="mtit">${slotTitle(id)}</span><small>${esc(note)}</small></div>${tm ? `<ul>${marketLi(tm, true)}</ul>` : ''}</div>`;
   const nMenu = list.filter(p => p.mk === 'yes').length, nRice = list.filter(p => p.rk && RICE.any(p)).length;
   const others = slot ? SLOT_KEYS[id].filter(x => x !== k).map(x => FOOD_NAMES[x]) : [];
   const info = slot ? `${train ? 'Para comprar antes de subir · ' : ''}${list.length} ${list.length === 1 ? 'opción' : 'opciones'}${nMenu ? ` · <b>${nMenu} con menú del día</b>` : ''}${nRice ? ` · ${nRice} con arroz` : ''}${others.length ? ` · más opciones en ${esc(others.join(' y '))}` : ''}`
     : `${EXTRA_INFO[id]} · ${list.length} ${list.length === 1 ? 'lugar' : 'lugares'}`;
   const isOpen = open.has(id) || (filtering() && list.length);
   return `<details class="mgrp${train}${slot ? '' : ' extra'}" data-slot="${id}" ${isOpen ? 'open' : ''}><summary class="msum"><span class="mtit">${slot ? slotTitle(id) : EXTRA[id]}</span><span class="minfo">${info}</span></summary>
-    ${note ? `<p class="mnote"><b>Según el itinerario:</b> ${esc(note)}</p>` : ''}<ul>${list.map(p => placeHTML(p, slot && p.when.find(w => w.slot === id).alt)).join('')}</ul></details>`;
+    ${note ? `<p class="mnote"><b>Según el itinerario:</b> ${esc(note)}</p>` : ''}<ul>${tm ? marketLi(tm, true) : ''}${list.map(p => placeHTML(p, slot && p.when.find(w => w.slot === id).alt)).join('')}</ul></details>`;
 }
 
 function renderList(){
@@ -144,7 +168,7 @@ function renderList(){
 }
 
 // Filtros como botones: tocar uno lo activa y tocarlo de nuevo lo quita (dentro de un mismo grupo, uno a la vez)
-const CHIPS = [['meal', 'Almuerzo', 'Almuerzo'], ['meal', 'Cena', 'Cena'], ['menu', 'yes', 'Menú del día'], ['rice', 'any', '🥘 Con arroz'],
+const CHIPS = [['meal', 'Almuerzo', 'Almuerzo'], ['meal', 'Cena', 'Cena'], ['menu', 'yes', 'Menú del día'], ['rice', 'any', 'Con arroz 🍚'], ['veg', 'any', 'Con verduras 🥬'],
   ['price', '15', 'Hasta €15'], ['price', '25', 'Hasta €25']];
 function renderFilters(){
   $('mFilters').innerHTML = `<label class="mq"><span class="sr">Buscar</span><input type="search" data-k="q" value="${esc(F.q)}" placeholder="🔍 Buscar restaurante o plato"></label>
@@ -218,7 +242,7 @@ export function showCity(k){
   $('cPanel').style.setProperty('--c', cssCol(cityColor(k)));
   $('cDish').style.setProperty('--c', cssCol(cityColor(k)));
   selectCityTab($('cTabs'), k, true);
-  renderDish(); renderList(); drawMap();
+  renderDish(); renderList(); renderMarkets(k); drawMap();
 }
 const refresh = () => { renderDish(); renderList(); drawMap(); };
 
