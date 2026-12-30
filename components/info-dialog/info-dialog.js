@@ -9,7 +9,7 @@ async function showInfo(name, city){
   try{
     const pg = await fetchSummary(q);
     if(!pg || !pg.extract) throw 0;
-    body.innerHTML = `${pg.thumbnail ? `<img src="${pg.thumbnail.source}" alt="${pg.title}">` : ''}<div class="ib">
+    body.innerHTML = `${pg.thumbnail ? `<img src="${pg.thumbnail.source}" alt="${pg.title}"${pg.thumbnail.width ? ` width="${pg.thumbnail.width}" height="${pg.thumbnail.height}"` : ''} loading="lazy" decoding="async">` : ''}<div class="ib">
       <h3 id="iT">${pg.title}</h3><p class="ic">${short} · ${city}</p>
       <p class="ix">${pg.extract.replace(/</g, '&lt;')}</p>
       <div class="ia"><a href="${pg.fullurl}" target="_blank" rel="noopener">Leer más en Wikipedia ↗</a></div></div>`;

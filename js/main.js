@@ -3,6 +3,7 @@ import { PAGES } from './core/pages.js';
 import { includePartials, loadPages } from './core/include.js';
 import { startRouter } from './core/router.js';
 import { initActions } from './core/actions.js';
+import { initLazyLinks } from './core/lazy.js';
 import { $ } from './lib/dom.js';
 import { paintWeather, loadForecast } from './features/weather.js';
 import { initOffline } from './features/offline.js';
@@ -18,10 +19,7 @@ import { initInicio } from '../pages/inicio/inicio.js';
 import { initItinerario } from '../pages/itinerario/itinerario.js';
 import { initMapa } from '../pages/mapa/mapa.js';
 import { initComer } from '../pages/comer/comer.js';
-import { initGuia } from '../pages/guia/guia.js';
-import { initTransporte } from '../pages/transporte/transporte.js';
-import { initReservas } from '../pages/reservas/reservas.js';
-import { initPases } from '../pages/pases/pases.js';
+// Guía, Transporte, Reservas y Pases se cargan recién al abrirlas (js/core/lazy.js)
 import { initPresupuesto } from '../pages/presupuesto/presupuesto.js';
 import { initGastos } from '../pages/gastos/gastos.js';
 
@@ -35,7 +33,7 @@ async function boot(){
   const safe = fn => { try { fn(); } catch(err){ console.error(err); } };
   [initAppBar, initTabBar, initFooter, initInfoDialog, initPrintDialog, initActions, initProgress,
    initMapa,             // antes que Inicio e Itinerario, que abren días en el mapa
-   initItinerario, initInicio, initComer, initGuia, initTransporte, initReservas, initPases, initPresupuesto,
+   initItinerario, initInicio, initComer, initPresupuesto, initLazyLinks,
    initGastos            // antes que el router: lee el enlace de conexión a la planilla
   ].forEach(safe);
 

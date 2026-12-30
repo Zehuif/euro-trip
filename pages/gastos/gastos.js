@@ -262,7 +262,7 @@ function openItem(id){
 async function openPhoto(key){
   let u; try { u = await loadPhoto(key); } catch(e){}
   if(!u) return;
-  $('gDlg').innerHTML = `<button type="button" class="g-close" data-do="close" aria-label="Cerrar">✕</button><img class="g-full" src="${u}" alt="Boleta">`;
+  $('gDlg').innerHTML = `<button type="button" class="g-close" data-do="close" aria-label="Cerrar">✕</button><img class="g-full" src="${u}" alt="Boleta" decoding="async">`;
   openDialog($('gDlg'));
 }
 

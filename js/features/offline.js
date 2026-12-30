@@ -1,4 +1,5 @@
 // Modo sin internet: registra el service worker (sw.js) y descarga de una vez mapas, recorridos, fotos e información.
+// También avisa cuando hay una versión nueva del sitio y muestra en «Más» cuándo se guardó el viaje por última vez.
 import { DSTOPS } from '../data/day-stops.js';
 import { EAT } from '../data/restaurants.js';
 import { METRO_MAPS } from '../data/transit.js';
@@ -7,6 +8,23 @@ import { hav, WALK_KM, tilesFor, bboxOf } from '../lib/geo.js';
 import { satelliteTileURLs } from '../lib/leaflet-map.js';
 import { osrmURL } from '../services/routing.js';
 import { wikiQ, wikiURL } from '../services/wikipedia.js';
+import { loadAllPages, LAZY_FILES } from '../core/lazy.js';
+
+// Peso de las imágenes propias en WebP (medido en dic 2026): planos del metro y fotos de la guía en chino
+const IMG_MB = {metro:1.1, zh:3.9};
+const SAVED_KEY = 'eurotrip2027-offline-at';
+
+// Conexión móvil o «ahorro de datos» (si el navegador lo informa)
+const onMobileData = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '') || c.type === 'cellular'); };
+
+// Guía en chino: su página, sus datos y sus fotos (zh/img), para que también funcione sin internet
+async function zhURLs(){
+  const ids = ['es', 'fr', 'ch', 'it', 'gr', 'pt'];
+  const mods = await Promise.all(ids.map(id => import(`../../zh/data/${id}.js`)));
+  const imgs = mods.flatMap(m => Object.values(m)).filter(c => c && c.places).flatMap(c => [...c.places, ...c.food].map(x => x.img));
+  return ['index.html', 'zh.css', 'zh.js', 'speak.js', 'manifest.webmanifest', 'data/general.js', ...ids.map(id => `data/${id}.js`), ...imgs]
+    .map(u => new URL('zh/' + u, location.href).href);
+}
 
 const canSW = 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
 const fmtN = n => n.toLocaleString('es-CL');
@@ -45,21 +63,29 @@ async function download(U, n, btn){
   total += thumbs.size;
   await runPool([...thumbs], u => fetch(u, {mode:'no-cors'}), 6, step);
   await runPool(METRO_MAPS, u => fetch(u), 4, step);
+  await runPool(U.zh, u => fetch(u), 4, step);
   await runPool(U.routes, u => fetch(u), 3, step);
   await runPool(U.tiles, u => fetch(u, {mode:'no-cors'}), 8, step);
   bar.style.width = '100%';
+  try { localStorage.setItem(SAVED_KEY, new Date().toISOString()); } catch(e){}
+  paintSaved();
   txt.innerHTML = '✅ Listo. Este teléfono ya tiene el viaje guardado: funciona aunque no haya señal. Para que se vea como app, usen «Agregar a la pantalla de inicio» en el navegador.';
   try { if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 }
 
-function renderBox(box){
+async function renderBox(box){
   if(!canSW){
     box.innerHTML = `<b>Este modo funciona cuando la página está publicada en internet</b> (por ejemplo en Netlify o GitHub Pages), no al abrir el archivo directo desde el computador. Una vez publicada, abran el link en el teléfono y vuelvan a tocar este botón.`;
     return;
   }
-  const U = offlineURLs(), n = U.tiles.length + U.routes.length + U.wiki.length + METRO_MAPS.length, mb = Math.round(U.tiles.length * 0.012 + U.wiki.length * 0.12 + 4);
+  box.innerHTML = '<div class="netst">Calculando…</div>';
+  await loadAllPages();   // las páginas que se cargan al abrirlas también tienen lugares con información
+  let zh = []; try { zh = await zhURLs(); } catch(e){}
+  const U = {...offlineURLs(), zh}, n = U.tiles.length + U.routes.length + U.wiki.length + METRO_MAPS.length + U.zh.length;
+  const mb = Math.round(U.tiles.length * 0.012 + U.wiki.length * 0.12 + IMG_MB.metro + (zh.length ? IMG_MB.zh : 0) + 1);
   box.innerHTML = `<b>Guardar el viaje en este teléfono</b><br>Se guardan los mapas de cada día y de restaurantes (vista satélite), los planos del metro, los recorridos a pie, la información de cada lugar y sus fotos: unas ${fmtN(n)} descargas, cerca de ${mb} MB. Háganlo con Wi-Fi, una vez por teléfono, antes de viajar.
-    <div class="bar"><i id="offBar"></i></div><div id="offTxt" class="netst">Listo para empezar.</div><button type="button" id="offGo">Descargar ahora</button>`;
+    ${onMobileData() ? '<div class="netst offwifi">📶 Recomendado descargar con wifi (en el hotel)</div>' : ''}
+    <div class="bar"><i id="offBar"></i></div><div id="offTxt" class="netst">Listo para empezar: ~${mb} MB.</div><button type="button" id="offGo">Descargar ahora (~${mb} MB)</button>`;
   $('offGo').addEventListener('click', ev => download(U, n, ev.currentTarget));
 }
 
@@ -77,19 +103,45 @@ export function revealOfflineBox(){
   setTimeout(() => box.scrollIntoView({block:'center'}), 80);
 }
 
+// «Guardado para usar sin internet: 30 dic, 19:40» en la hoja «Más»
+function paintSaved(){
+  const el = $('savedAt'); if(!el) return;
+  let at = null; try { at = localStorage.getItem(SAVED_KEY); } catch(e){}
+  if(!at){ el.hidden = true; return; }
+  const d = new Date(at);
+  el.textContent = `Guardado para usar sin internet: ${d.toLocaleDateString('es-CL', {day:'numeric', month:'short'}).replace('.', '')}, ${d.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false})}`;
+  el.hidden = false;
+}
+
+// Aviso discreto cuando el service worker trae una versión nueva: no recarga solo, para no perder lo que se está viendo
+export function showUpdate(text = 'Hay una versión nueva del itinerario', btn = 'Recargar'){
+  if(document.getElementById('updBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'updBar'; bar.className = 'updbar'; bar.setAttribute('role', 'status');
+  bar.innerHTML = `<span>${text}</span> · <button type="button">${btn}</button><button type="button" class="x" aria-label="Cerrar">✕</button>`;
+  bar.querySelector('button').addEventListener('click', () => location.reload());
+  bar.querySelector('.x').addEventListener('click', () => bar.remove());
+  document.body.append(bar);
+}
+
 export function initOffline(){
+  paintSaved();
   const netSt = $('netSt');
   const paint = () => { netSt.textContent = navigator.onLine ? '' : '● Sin conexión: mostrando lo guardado en este teléfono'; };
   addEventListener('online', paint); addEventListener('offline', paint); paint();
   if(!canSW) return;
   const firstVisit = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('message', e => { if(e.data && e.data.type === 'update') showUpdate(); });
   navigator.serviceWorker.register('sw.js')
     .then(() => navigator.serviceWorker.ready)
     .then(reg => {
       // En la primera visita los archivos se cargaron antes de que existiera el service worker: se le pide guardarlos
-      if(!firstVisit || !reg.active) return;
+      // (más los archivos de las páginas que se cargan al abrirlas; en las visitas siguientes solo se guarda lo que falte)
+      if(!reg.active) return;
+      const lazy = LAZY_FILES.map(f => new URL(f, location.href).href);
+      if(!firstVisit){ reg.active.postMessage({type:'precache', urls:lazy}); return; }
       const urls = performance.getEntriesByType('resource').map(r => r.name).filter(u => u.startsWith(location.origin));
-      reg.active.postMessage({type:'precache', urls});
+      reg.active.postMessage({type:'precache', urls:[...urls, ...lazy]});
     })
     .catch(() => {});
 }

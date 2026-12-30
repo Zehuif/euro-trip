@@ -83,7 +83,7 @@ async function loadPhotos(){
   document.querySelectorAll('.illus[data-k]').forEach(el => {
     const pg = photos[el.dataset.k]; if(!pg) return;
     const svg = el.innerHTML, label = (/aria-label="([^"]+)"/.exec(svg) || [])[1] || pg.title;
-    el.innerHTML = `<figure><img src="${pg.thumbnail.source}" alt="${label}" loading="lazy"><figcaption><b>${label}</b><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(pg.pageimage)}" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></figcaption></figure>`;
+    el.innerHTML = `<figure><img src="${pg.thumbnail.source}" alt="${label}"${pg.thumbnail.width ? ` width="${pg.thumbnail.width}" height="${pg.thumbnail.height}"` : ''} loading="lazy" decoding="async"><figcaption><b>${label}</b><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(pg.pageimage)}" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></figcaption></figure>`;
     el.querySelector('img').addEventListener('error', () => { el.innerHTML = svg; });
   });
 }

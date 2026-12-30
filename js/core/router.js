@@ -1,6 +1,7 @@
 // Navegación por hash: «#/mapa» abre una página; «#d5» o «#comer» abre la página que contiene ese elemento y baja hasta él.
 import { pageById } from './pages.js';
 import { invalidateAllMaps } from '../lib/leaflet-map.js';
+import { loadPage } from './lazy.js';
 
 let curPage = null;
 
@@ -13,6 +14,7 @@ function route(){
   else if(h){ const el = document.getElementById(h); const pg = el && el.closest('.page'); if(pg){ page = pg.dataset.page; target = el; } }
   if(!pageById(page)) page = 'inicio';
   const changed = page !== curPage; curPage = page;
+  loadPage(page);   // páginas diferidas: su contenido se arma al abrirlas
 
   document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== page);
   document.querySelectorAll('[data-p]').forEach(a => { if(a.dataset.p === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

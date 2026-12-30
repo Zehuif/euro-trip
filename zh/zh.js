@@ -104,7 +104,7 @@ function phrases(){
 function placeHTML(c, p){
   const city = c.cities.find(x => x.id === p.city), L = langOf(c, city), loc = p.loc || p.es;
   return `<details class="pl" id="${c.id}-${p.id}" data-block="${c.id}-${p.id}">
-    <summary><img src="${p.img}" alt="" loading="lazy"><span class="pt"><small>${city.zh} · ${p.day}</small><b data-read>${p.zh}</b><span class="py">${p.py}</span><span class="es">${esc(loc)}</span>${p.loc && p.loc !== p.es ? `<span class="sp">${esc(p.es)}</span>` : ''}</span></summary>
+    <summary><img src="${p.img}" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="pt"><small>${city.zh} · ${p.day}</small><b data-read>${p.zh}</b><span class="py">${p.py}</span><span class="es">${esc(loc)}</span>${p.loc && p.loc !== p.es ? `<span class="sp">${esc(p.es)}</span>` : ''}</span></summary>
     <div class="pbody">
       <div class="acts">${sayBtn(c.id + '-' + p.id)}${showBtn(loc, L.lang)}<a class="lnk" href="${mapsURL(p.maps)}" target="_blank" rel="noopener">📍 地图</a></div>
       <h4>这是什么</h4><p data-read>${p.what}</p>
@@ -119,7 +119,7 @@ function placeHTML(c, p){
         <div class="acts"><a class="lnk" href="${claudeURL(p.ask)}" target="_blank" rel="noopener">🤖 问 AI</a><button type="button" class="lnk" data-copy="${esc(p.ask)}">📋 复制问题</button><a class="lnk" href="${baikeURL(p.baike)}" target="_blank" rel="noopener">📚 百度百科</a></div></div>
     </div></details>`;
 }
-const foodHTML = (c, f) => { const L = langOf(c, f), loc = f.loc || f.es; return `<article class="dish"><img src="${f.img}" alt="" loading="lazy"><div class="dt" data-block="food-${c.id}-${f.id}">
+const foodHTML = (c, f) => { const L = langOf(c, f), loc = f.loc || f.es; return `<article class="dish"><img src="${f.img}" alt="" width="480" height="360" loading="lazy" decoding="async"><div class="dt" data-block="food-${c.id}-${f.id}">
     <b data-read>${f.zh}</b><span class="py">${f.py}</span><span class="es">${esc(loc)}</span>${f.loc && f.loc !== f.es ? `<span class="sp">${esc(f.es)}</span>` : ''}
     <p data-read>${f.d}</p><p class="gzs" data-read>${f.gz}</p><p class="tip"><b>小贴士：</b><span data-read>${f.tip}</span></p><p class="where">📍 ${esc(f.where)}</p>
     <div class="acts">${sayBtn(`food-${c.id}-${f.id}`, '🔊')}${showBtn(loc + '\n\n' + L.want, L.lang, '🗣 给服务员看')}</div></div></article>`; };
@@ -226,11 +226,22 @@ route();
 
 // 离线：和西班牙语导览共用同一个 service worker；看过的页面和图片会存在手机里
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  // 网站有新版本时，下面出现一个小提示（不会自动刷新，免得打断正在看的内容）
+  navigator.serviceWorker.addEventListener('message', e => {
+    if(!e.data || e.data.type !== 'update' || document.getElementById('updBar')) return;
+    const bar = document.createElement('div'); bar.id = 'updBar'; bar.className = 'updbar'; bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>行程已更新</span> · <button type="button">刷新</button><button type="button" class="x" aria-label="关闭">✕</button>';
+    bar.querySelector('button').addEventListener('click', () => location.reload());
+    bar.querySelector('.x').addEventListener('click', () => bar.remove());
+    document.body.append(bar);
+  });
   navigator.serviceWorker.register('../sw.js', {scope:'../'}).then(() => navigator.serviceWorker.ready).then(reg => {
-    // 页面、内容和所有图片（图片在 zh/img/，和网站一起放），存好之后没有网络也能看
+    // 页面、内容和所有图片（图片在 zh/img/，和网站一起放），存好之后没有网络也能看。已经存过的不会再下载。
+    // 手机开了“省流量”时，先只存文字，图片看到时才存
+    const c = navigator.connection, save = !!c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''));
     const files = ['./', './index.html', './zh.css', './zh.js', './speak.js', './manifest.webmanifest', './data/general.js',
       ...Object.keys(COUNTRIES).map(id => `./data/${id}.js`),
-      ...Object.values(COUNTRIES).flatMap(c => [...c.places, ...c.food].map(x => x.img))];
+      ...(save ? [] : Object.values(COUNTRIES).flatMap(c => [...c.places, ...c.food].map(x => x.img)))];
     reg.active?.postMessage({type:'precache', urls:files.map(u => new URL(u, location.href).href)});
   }).catch(() => {});
 }

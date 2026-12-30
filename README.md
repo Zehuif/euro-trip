@@ -41,7 +41,7 @@ pages/<id>/             Una carpeta por página del menú: <id>.html, <id>.css, 
 
 js/
   main.js               Punto de entrada: carga el HTML y arranca cada módulo
-  core/                 pages.js (lista de páginas), router.js, include.js (fragmentos HTML), actions.js
+  core/                 pages.js (lista de páginas), router.js, include.js (fragmentos HTML), actions.js, lazy.js (páginas que se cargan al abrirlas)
   data/                 Contenido del viaje (días, alojamiento, restaurantes, tips, enlaces…)
   lib/                  Utilidades sin estado (DOM, formato, fechas, geografía, Leaflet, localStorage)
   services/             APIs externas (Wikipedia, recorridos a pie)
@@ -60,6 +60,6 @@ google-sheets/          Código de Apps Script e instrucciones para conectar Gas
 - **Almuerzos y cenas por día** (página Comer): `js/data/meals.js`, una fila por restaurante con las mismas columnas de la planilla.
 - **Contenido del viaje** (días, precios, restaurantes, tips): editar el archivo correspondiente en `js/data/`. Cada uno explica su formato al inicio.
 - **Colores**: `styles/tokens.css`.
-- **Agregar una página**: crear `pages/<id>/<id>.html` (y `.css`/`.js` si hace falta), sumarla en `js/core/pages.js`, enlazar su `.css` en `index.html` e iniciar su `.js` en `js/main.js`. Los menús y el pie se generan solos.
+- **Agregar una página**: crear `pages/<id>/<id>.html` (y `.css`/`.js` si hace falta), sumarla en `js/core/pages.js`, enlazar su `.css` en `index.html` e iniciar su `.js` en `js/main.js` (o en `js/core/lazy.js` si se carga al abrirla). Si cambian los módulos que importa `js/main.js`, actualizar la lista `modulepreload` de `index.html`. Los menús y el pie se generan solos.
 - **Botones de herramientas**: cualquier elemento con `data-action="theme|print|offline|offline-toggle|top"` ejecuta esa acción (`js/core/actions.js`).
 - **Orden de los estilos**: en `index.html` van base → componentes → páginas → impresión. Respetarlo al agregar hojas.

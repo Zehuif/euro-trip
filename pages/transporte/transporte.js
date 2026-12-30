@@ -45,7 +45,7 @@ export function showTransit(k){
   pn.style.setProperty('--c', cssCol(cityColor(k)));
   selectCityTab($('trTabs'), k);
   const map = t.map
-    ? `<a class="trmap" href="${t.map.f}" target="_blank" rel="noopener"><img src="${t.map.f}" alt="Plano del metro de ${t.name}" loading="lazy"></a>
+    ? `<a class="trmap" href="${t.map.f}" target="_blank" rel="noopener"><img src="${t.map.f}" alt="Plano del metro de ${t.name}" width="${t.map.w}" height="${t.map.h}" loading="lazy" decoding="async"></a>
        <p class="trcredit">Plano de Wikimedia Commons (${t.map.date}): ${ext(t.map.src.replace(/_/g, ' '), commons(t.map.src), '')}, de ${t.map.by}, licencia ${t.map.lic}. Tóquenlo para verlo en grande. Para lo más reciente, el plano oficial:</p>`
     : '<p class="trcredit">Aquí no hace falta metro. Los planos y horarios oficiales:</p>';
   pn.innerHTML = `<div class="tcard"><h3>🎫 Qué comprar</h3><p class="trbuy">${t.buy}</p><p class="trcost">Gasto aproximado: <b>${t.cost}</b></p>

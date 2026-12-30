@@ -45,6 +45,66 @@
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module" src="js/main.js"></script>
+<!-- Módulos de la primera pantalla: se piden todos en paralelo en vez de uno tras otro (lista de lo que importa js/main.js;
+     Guía, Transporte, Reservas y Pases se cargan al abrirlas, ver js/core/lazy.js) -->
+<link rel="modulepreload" href="pages/gastos/gastos.js">
+<link rel="modulepreload" href="pages/gastos/sincro.js">
+<link rel="modulepreload" href="pages/gastos/fotos.js">
+<link rel="modulepreload" href="pages/gastos/cuentas.js">
+<link rel="modulepreload" href="pages/gastos/guardado.js">
+<link rel="modulepreload" href="js/lib/storage.js">
+<link rel="modulepreload" href="js/data/travelers.js">
+<link rel="modulepreload" href="js/data/bookings.js">
+<link rel="modulepreload" href="js/lib/dates.js">
+<link rel="modulepreload" href="js/data/days.js">
+<link rel="modulepreload" href="js/lib/dom.js">
+<link rel="modulepreload" href="pages/presupuesto/presupuesto.js">
+<link rel="modulepreload" href="js/lib/format.js">
+<link rel="modulepreload" href="js/lib/stays.js">
+<link rel="modulepreload" href="js/data/lodging.js">
+<link rel="modulepreload" href="js/data/stages.js">
+<link rel="modulepreload" href="pages/comer/comer.js">
+<link rel="modulepreload" href="components/city-tabs/city-tabs.js">
+<link rel="modulepreload" href="js/data/restaurants.js">
+<link rel="modulepreload" href="js/lib/leaflet-map.js">
+<link rel="modulepreload" href="js/data/meal-coords.js">
+<link rel="modulepreload" href="js/data/markets.js">
+<link rel="modulepreload" href="js/data/meals.js">
+<link rel="modulepreload" href="pages/mapa/mapa.js">
+<link rel="modulepreload" href="components/mini-map/mini-map.js">
+<link rel="modulepreload" href="js/services/routing.js">
+<link rel="modulepreload" href="js/lib/geo.js">
+<link rel="modulepreload" href="js/data/day-stops.js">
+<link rel="modulepreload" href="js/core/router.js">
+<link rel="modulepreload" href="js/core/lazy.js">
+<link rel="modulepreload" href="js/core/pages.js">
+<link rel="modulepreload" href="js/core/include.js">
+<link rel="modulepreload" href="js/data/geo.js">
+<link rel="modulepreload" href="pages/itinerario/itinerario.js">
+<link rel="modulepreload" href="js/features/progress.js">
+<link rel="modulepreload" href="js/features/meal-options.js">
+<link rel="modulepreload" href="components/day-card/day-card.js">
+<link rel="modulepreload" href="js/data/transit.js">
+<link rel="modulepreload" href="js/data/tickets.js">
+<link rel="modulepreload" href="js/services/wikipedia.js">
+<link rel="modulepreload" href="js/data/wiki.js">
+<link rel="modulepreload" href="js/data/illustrations.js">
+<link rel="modulepreload" href="pages/inicio/inicio.js">
+<link rel="modulepreload" href="pages/inicio/route-strip.js">
+<link rel="modulepreload" href="pages/inicio/hoy.js">
+<link rel="modulepreload" href="js/features/weather.js">
+<link rel="modulepreload" href="js/data/weather-locations.js">
+<link rel="modulepreload" href="components/print-dialog/print-dialog.js">
+<link rel="modulepreload" href="js/features/print.js">
+<link rel="modulepreload" href="js/data/stations.js">
+<link rel="modulepreload" href="js/data/tips.js">
+<link rel="modulepreload" href="components/info-dialog/info-dialog.js">
+<link rel="modulepreload" href="components/site-footer/site-footer.js">
+<link rel="modulepreload" href="components/tab-bar/tab-bar.js">
+<link rel="modulepreload" href="components/app-bar/app-bar.js">
+<link rel="modulepreload" href="js/features/offline.js">
+<link rel="modulepreload" href="js/core/actions.js">
+<link rel="modulepreload" href="js/features/theme.js">
 </head>
 <body>
 <!-- Cada <template data-include> se reemplaza por el HTML del archivo indicado (js/core/include.js) -->

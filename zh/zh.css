@@ -183,3 +183,8 @@ details.cui > summary{cursor:pointer;font-weight:700;color:#7c3aed}
 details.cui ul{margin:8px 0 4px;padding-left:18px}
 details.cui li{margin:3px 0}
 details.cui .cuigm{color:#7c3aed}
+
+/* 新版本提示 */
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:3100;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 14px;border-radius:999px;background:#172033;color:#fff;font-size:1rem;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.updbar button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:4px 6px;cursor:pointer;text-decoration:underline}
+.updbar .x{text-decoration:none;opacity:.7}
