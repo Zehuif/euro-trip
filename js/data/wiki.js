@@ -2,7 +2,7 @@
 
 export const WIKI = {
  'Puerta del Sol y Plaza Mayor':'Puerta del Sol','Chocolate con churros en San Ginés':'Chocolatería San Ginés','Chocolatería San Ginés':'Chocolatería San Ginés',
- 'Parque del Retiro':'Parque del Retiro','Palacio de Cristal':'Palacio de Cristal del Retiro','Puerta de Alcalá':'Puerta de Alcalá','Cibeles':'Fuente de Cibeles',
+ 'Parque del Retiro':'Parque del Retiro','Jardín vertical del CaixaForum Madrid':'CaixaForum Madrid','Real Jardín Botánico':'Real Jardín Botánico de Madrid','Cuesta de Moyano':'Cuesta de Moyano','Palacio de Cristal':'Palacio de Cristal del Retiro','Puerta de Alcalá':'Puerta de Alcalá','Cibeles':'Fuente de Cibeles',
  'Gran Vía':'Gran Vía (Madrid)','Plaza de España':'Plaza de España (Madrid)','Bocadillo de calamares':'Bocadillo de calamares','Bar La Campana':'Bocadillo de calamares','Barrio de las Letras':'Barrio de las Letras',
  'Barrio Gótico':'Barrio Gótico de Barcelona','Catedral de Barcelona':'Catedral de Barcelona','El Born y Santa María del Mar':'Santa María del Mar','Santa María del Mar':'Santa María del Mar',
  'Las Ramblas':'La Rambla de Barcelona','La Boquería':'Mercado de La Boquería','Casa Batlló':'Casa Batlló','La Pedrera':'Casa Milà','Paseo de Gracia':'Paseo de Gracia',

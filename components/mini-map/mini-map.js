@@ -6,6 +6,8 @@ import { fmtD, plural } from '../../js/lib/format.js';
 import { cssCol, escapeAttr } from '../../js/lib/dom.js';
 import { newMap, pin } from '../../js/lib/leaflet-map.js';
 import { footRoute } from '../../js/services/routing.js';
+import { foodIcons, foodIconsText } from '../../pages/comer/comer.js';
+import { MARKETS, marketURL, marketBtn } from '../../js/data/markets.js';
 
 const CLS = [];  // grupos de paradas ya dibujados; el índice va en data-cl
 
@@ -17,7 +19,7 @@ function drawCluster(el, cl, col){
     const line = L.polyline([pts[i - 1], pts[i]], {color:col, weight:5, opacity:.85}).addTo(m);
     footRoute(pts[i - 1], pts[i]).then(g => { if(g && g.length > 1) line.setLatLngs(g); });
   }
-  s.forEach((p, i) => L.marker(pts[i], {icon:pin(lab[i], col, !!p[3]), title:p[0]}).bindTooltip(`${lab[i]}. ${p[0]}`).addTo(m));
+  s.forEach((p, i) => L.marker(pts[i], {icon:pin(lab[i], col, !!p[3]), title:p[0]}).bindTooltip(cl.food ? `${lab[i] === '🛒' ? '🛒' : lab[i] + '.'} ${p[0]}${p[5] && !p[5].mkt ? ' ' + foodIconsText(p[5]) : ''}` : `${lab[i]}. ${p[0]}`).addTo(m));
   m.fitBounds(L.latLngBounds(pts).pad(.25), {maxZoom:15});
 }
 
@@ -89,13 +91,21 @@ function miniMap(cl){
 
 // Mapa de restaurantes del día: letras A, B, C… iguales a las de las opciones del recorrido
 function foodMap(cl){
-  const li = cl.s.map(p => `<li><span class="nb">${p[4]}</span><span class="nm"><a href="${p[5].url}" target="_blank" rel="noopener">${p[0]}</a> <small>${p[5].type}</small></span><span class="p">${p[5].price}${p[5].near ? `<br>${p[5].near}` : ''}</span></li>`).join('');
-  return `<div class="mini food"><div class="minihd"><b>🍽️ Dónde comer este día</b><span>${plural(cl.s.length, ' opción', ' opciones')} de almuerzo y cena</span></div>
+  const eat = cl.s.filter(p => !p[5].mkt);
+  const li = eat.map(p => `<li><span class="nb">${p[4]}</span><span class="nm"><a href="${p[5].url}" target="_blank" rel="noopener">${p[0]}</a> ${foodIcons(p[5])} <small>${p[5].type}</small></span><span class="p">${p[5].price}${p[5].near ? `<br>${p[5].near}` : ''}</span></li>`).join('');
+  // Supermercados de la ciudad: los ubicados van al mapa con 🛒; los demás, con botón de búsqueda
+  const mk = cl.mk ? MARKETS[cl.mk].list.map(m => `<li><span class="nb mk">🛒</span><span class="nm">${m.n}${m.asia ? ' <small>asiático</small>' : ''}${m.note ? `<small class="mn">${m.note}</small>` : ''}</span><span class="p"><a href="${marketURL(m, cl.mk)}" target="_blank" rel="noopener">${marketBtn(m).replace(' en Google Maps', '')} ↗</a></span></li>`).join('') : '';
+  return `<div class="mini food"><div class="minihd"><b>🍽️ Dónde comer este día</b><span>${eat.length ? `${plural(eat.length, ' opción', ' opciones')} de almuerzo y cena` : 'Supermercados'}</span></div>
    <div class="lmini" data-cl="${CLS.push(cl) - 1}">${sketchSVG(cl)}</div>
-   <ol class="legend2">${li}</ol>
-   <a class="gm" href="${gmaps(cl)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`;
+   ${li ? `<ol class="legend2">${li}</ol>` : ''}
+   ${eat.length > 1 ? `<a class="gm" href="${gmaps({...cl, s:eat})}" target="_blank" rel="noopener">Abrir en Google Maps</a>` : ''}
+   ${mk ? `<details class="mkts"><summary>🛒 Supermercados · 超市</summary><ol class="legend2">${mk}</ol></details>` : ''}</div>`;
 }
 
 // HTML con el mapa del recorrido del día i (sin el aviso de salida del día siguiente) y, si hay, el de restaurantes
-export const dayMaps = (i, food = []) => (DSTOPS[i] || []).filter(cl => !cl.dep).map(miniMap).join('')
-  + (food.length ? miniMap({c:'Dónde comer', food:true, s:food.map(f => [f.name, f.ll[0], f.ll[1], undefined, f.letter, f])}) : '');
+export function dayMaps(i, food = [], mkCity = null){
+  const mks = mkCity && MARKETS[mkCity] ? MARKETS[mkCity].list.filter(m => m.ll).map(m => [m.n, m.ll[0], m.ll[1], undefined, '🛒', {mkt:true}]) : [];
+  const s = [...food.map(f => [f.name, f.ll[0], f.ll[1], undefined, f.letter, f]), ...mks];
+  return (DSTOPS[i] || []).filter(cl => !cl.dep).map(miniMap).join('')
+    + (s.length ? miniMap({c:'Dónde comer', food:true, mk:MARKETS[mkCity] ? mkCity : null, s}) : '');
+}

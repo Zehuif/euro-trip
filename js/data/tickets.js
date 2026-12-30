@@ -3,7 +3,6 @@
 export const TICKETS = [
  ['Palacio Real',[['Entradas','https://www.patrimonionacional.es']]],
  ['Museo del Prado',[['Entradas','https://www.museodelprado.es']]],
- ['Museo Reina Sofía',[['Entradas','https://www.museoreinasofia.es']]],
  ['Barrio Gótico y Catedral',[['Catedral','https://catedralbcn.org']]],
  ['Sagrada Familia',[['Entradas','https://sagradafamilia.org']]],
  ['Casa Batlló o La Pedrera',[['Casa Batlló','https://www.casabatllo.es'],['La Pedrera','https://www.lapedrera.com']]],
@@ -50,7 +49,7 @@ export const TICKETS = [
  ['Museo Arqueológico Nacional',[['Entradas','https://www.hh.gr/en/']]],
  ['Castillo de San Jorge',[['Entradas','https://castelodesaojorge.pt']]]
 ];
-export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración)/;
+export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración|Café y descanso)/;
 const FLY = ['Google Flights','https://www.google.com/travel/flights'];
 const EXPRES = ['Bus Exprés Aeropuerto (EMT)','https://www.emtmadrid.es'];
 export const BUY = {

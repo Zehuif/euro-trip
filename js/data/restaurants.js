@@ -15,7 +15,7 @@ export const EAT = {
   ['Bodega de la Ardosa','Bar de tapas','€','Taberna con más de un siglo, conocida por una de las mejores tortillas de Madrid.','Tortilla de patatas y salmorejo','Calle de Colón 13',40.4245,-3.7020,'Malasaña, cerca de Gran Vía',''],
   ['Chocolatería San Ginés','Chocolatería','€','Chocolatería abierta desde 1894, casi todo el día. Clásica para el desayuno o la merienda.','Chocolate con churros o porras','Pasadizo de San Ginés 5',40.4170,-3.7069,'Puerta del Sol',''],
   ['Casa Revuelta','Bar de tapas','€','Bar antiguo junto a la Plaza Mayor, dedicado casi solo al bacalao rebozado. Abre al mediodía.','Tajada de bacalao rebozado y callos','Calle de Latoneros 3',40.4142,-3.7083,'Plaza Mayor',''],
-  ['Malacatín','Cocina madrileña','€€','Taberna familiar de La Latina, una de las más conocidas por el cocido madrileño. Reservar.','Cocido madrileño completo','Calle de la Ruda 5',40.4110,-3.7075,'La Latina, cerca de El Rastro'],'v?'],
+  ['Malacatín','Cocina madrileña','€€','Taberna familiar de La Latina, una de las más conocidas por el cocido madrileño. Reservar.','Cocido madrileño completo','Calle de la Ruda 5',40.4110,-3.7075,'La Latina, cerca de El Rastro','v?']],
  barcelona:[
   ['Cal Pep','Tapas y pescados','€€€','Barra siempre llena en el Born, con cocina a la vista y producto del mar. Llegar antes de que abra.','Lo que recomiende el día: tortilla, almejas, fritura','Plaça de les Olles 8',41.3838,2.1833,'Santa María del Mar',''],
   ['El Xampanyet','Bar de cava','€€','Bodega tradicional de azulejos, ruidosa y alegre, junto al Museo Picasso.','Cava de la casa con anchoas','Carrer de Montcada 22',41.3846,2.1813,'El Born',''],
@@ -28,7 +28,7 @@ export const EAT = {
   ['Granja La Pallaresa','Chocolatería','€','Granja clásica del Barrio Gótico para chocolate espeso, ensaimadas y churros.','Suizo (chocolate con nata) y churros','Carrer de Petritxol 11',41.3832,2.1735,'Barrio Gótico',''],
   ['Ciutat Comtal','Tapas','€€','Bar de tapas grande y de servicio rápido, sin reservas y en pleno Eixample.','Montadito de solomillo y patatas bravas','Rambla de Catalunya 18',41.3887,2.1673,'Eixample, cerca del alojamiento',''],
   ['Can Culleretes','Cocina catalana','€€','El restaurante más antiguo de Barcelona (1786), con cocina catalana de toda la vida.','Canelones y crema catalana','Carrer d\'en Quintana 5',41.3815,2.1745,'Barrio Gótico','a v?'],
-  ['Els Quatre Gats','Cocina catalana','€€','Café modernista donde se reunían Picasso y otros artistas, hoy restaurante de cocina catalana.','Escalivada y pan con tomate','Carrer de Montsió 3',41.3856,2.1740,'Barrio Gótico'],'v?'],
+  ['Els Quatre Gats','Cocina catalana','€€','Café modernista donde se reunían Picasso y otros artistas, hoy restaurante de cocina catalana.','Escalivada y pan con tomate','Carrer de Montsió 3',41.3856,2.1740,'Barrio Gótico','v?']],
  paris:[
   ['Breizh Café','Crepería','€€','Crepas bretonas de trigo sarraceno, con ingredientes de muy buena calidad, en el corazón del Marais.','Galette completa y una crepe de caramelo con mantequilla salada','109 Rue Vieille du Temple',48.8608,2.3626,'Le Marais',''],
   ['L\'As du Fallafel','Comida al paso','€','El falafel más famoso de París, en la calle judía del Marais. La fila avanza rápido.','Falafel especial en pan pita','34 Rue des Rosiers',48.8573,2.3590,'Le Marais',''],
@@ -40,25 +40,25 @@ export const EAT = {
   ['Du Pain et des Idées','Panadería','€','Panadería con fachada antigua, una de las más celebradas de París. Cierra fines de semana.','Pain des amis y escargot de pistacho','34 Rue Yves Toudic',48.8705,2.3630,'Canal Saint-Martin',''],
   ['Bouillon Pigalle','Cocina francesa','€','Versión moderna del bouillon parisino: platos franceses clásicos a precios muy bajos.','Poireaux vinaigrette y bœuf bourguignon','22 Boulevard de Clichy',48.8823,2.3381,'Montmartre','v?'],
   ['Au Pied de Cochon','Brasserie','€€','Brasserie clásica de Les Halles, abierta casi todo el día, famosa por su sopa gratinada.','Sopa de cebolla gratinada','6 Rue Coquillière',48.8635,2.3445,'Les Halles, cerca del Louvre','v?'],
-  ['Le Procope','Cocina francesa','€€€','Considerado el café más antiguo de París (1686), hoy restaurante de cocina francesa tradicional.','Coq au vin','13 Rue de l\'Ancienne Comédie',48.8530,2.3389,'Saint-Germain'],'v?'],
+  ['Le Procope','Cocina francesa','€€€','Considerado el café más antiguo de París (1686), hoy restaurante de cocina francesa tradicional.','Coq au vin','13 Rue de l\'Ancienne Comédie',48.8530,2.3389,'Saint-Germain','v?']],
  zurich:[
   ['Zeughauskeller','Cocina suiza','€€','Antigua armería del siglo XV convertida en cervecería, con mesas largas y porciones generosas.','Salchicha de Zúrich y Zürcher Geschnetzeltes','In Gassen 14',47.3709,8.5394,'Cerca de la estación Zürich HB','a? v?'],
   ['Confiserie Sprüngli','Pastelería','€€','Pastelería tradicional de Paradeplatz, buena parada para un café antes o después de Lindt.','Luxemburgerli (mini macarons)','Bahnhofstrasse 21',47.3698,8.5391,'Paradeplatz',''],
   ['Hiltl','Vegetariano','€€','Considerado el restaurante vegetariano más antiguo del mundo, con buffet que se paga por peso.','Buffet al peso','Sihlstrasse 28',47.3730,8.5370,'Bahnhofstrasse','a v'],
-  ['Swiss Chuchi','Cocina suiza','€€','Restaurante del casco antiguo dedicado a la fondue y la raclette, en ambiente rústico.','Fondue de queso','Rosengasse 10',47.3730,8.5440,'Niederdorf, casco antiguo'],'v?'],
+  ['Swiss Chuchi','Cocina suiza','€€','Restaurante del casco antiguo dedicado a la fondue y la raclette, en ambiente rústico.','Fondue de queso','Rosengasse 10',47.3730,8.5440,'Niederdorf, casco antiguo','v?']],
  lucerna:[
   ['Wirtshaus Galliker','Cocina suiza','€€','Taberna familiar con platos caseros lucerneses, muy querida por los locales.','Chügelipastete (vol-au-vent de Lucerna)','Schützenstrasse 1',47.0497,8.3018,'Casco antiguo','a? v?'],
   ['Old Swiss House','Cocina tradicional','€€€','Casa con entramado de madera frente al Monumento del León, conocida por preparar el schnitzel en la mesa.','Wiener Schnitzel','Löwenplatz 4',47.0574,8.3099,'Monumento del León','v?'],
   ['Rathaus Brauerei','Cervecería','€€','Cervecería artesanal bajo las arcadas del antiguo ayuntamiento, junto al río.','Cerveza de la casa con rösti','Unter der Egg 2',47.0518,8.3045,'Puente de la Capilla','v?'],
   ['Confiserie Bachmann','Pastelería','€','Confitería tradicional de Lucerna, buena para un café caliente después del Rigi o el Titlis.','Pastel de Lucerna y chocolate caliente','Schwanenplatz 7',47.0525,8.3085,'Puente de la Capilla',''],
-  ['Restaurant Pfistern','Cocina suiza','€€','Antigua casa gremial junto al río, con terraza y platos suizos clásicos.','Rösti y fondue','Kornmarkt 4',47.0518,8.3040,'Casco antiguo'],'v?'],
+  ['Restaurant Pfistern','Cocina suiza','€€','Antigua casa gremial junto al río, con terraza y platos suizos clásicos.','Rösti y fondue','Kornmarkt 4',47.0518,8.3040,'Casco antiguo','v?']],
  milan:[
   ['Luini','Comida al paso','€','Local diminuto junto al Duomo, famoso desde 1949 por sus panzerotti fritos.','Panzerotto de tomate y mozzarella','Via Santa Radegonda 16',45.4655,9.1915,'Duomo',''],
   ['Trattoria Milanese','Cocina milanesa','€€€','Trattoria clásica con los platos típicos de la ciudad, en una calle tranquila del centro.','Risotto alla milanese y cotoletta','Via Santa Marta 11',45.4625,9.1810,'Entre el Duomo y la Última Cena','a* v?'],
   ['Spontini','Pizzería','€','Pizza al trozo de masa alta, muy esponjosa. Rápido y barato, cerca del alojamiento.','Trozo de margarita','Corso Buenos Aires 60',45.4790,9.2105,'Porta Venezia',''],
   ['Antica Trattoria della Pesa','Cocina milanesa','€€€','Trattoria de 1880 con salones de madera, especializada en los platos clásicos lombardos.','Ossobuco con risotto alla milanese','Viale Pasubio 10',45.4830,9.1870,'Porta Garibaldi','a v?'],
   ['Pasticceria Marchesi','Pastelería','€€','Pastelería histórica de 1824 con mostrador de mármol, muy cerca de la Última Cena.','Panettone y un cappuccino','Via Santa Maria alla Porta 11a',45.4650,9.1810,'La Última Cena',''],
-  ['Ratanà','Cocina milanesa','€€€','Cocina lombarda actualizada en un antiguo edificio ferroviario, conocida por su risotto.','Risotto alla milanese','Via Gaetano de Castillia 28',45.4840,9.1960,'Porta Nuova'],'a* v?'],
+  ['Ratanà','Cocina milanesa','€€€','Cocina lombarda actualizada en un antiguo edificio ferroviario, conocida por su risotto.','Risotto alla milanese','Via Gaetano de Castillia 28',45.4840,9.1960,'Porta Nuova','a* v?']],
  venecia:[
   ['Cantina Do Mori','Bacaro','€','Uno de los bacari más antiguos de Venecia, junto a Rialto. Se come de pie con una copa de vino.','Cicchetti y tramezzini','Calle dei Do Mori, San Polo 429',45.4385,12.3348,'Puente de Rialto',''],
   ['All\'Arco','Bacaro','€','Pequeño bar de cicchetti preparados al momento, muy cerca del mercado de Rialto. Solo de día.','Cicchetti con baccalà mantecato','Calle dell\'Arco, San Polo 436',45.4387,12.3345,'Mercado de Rialto',''],
@@ -67,7 +67,7 @@ export const EAT = {
   ['Dal Moro\'s','Pasta para llevar','€','Pasta fresca servida en vasos de cartón, para comer caminando. Rápido y barato.','Pasta con ragù o carbonara','Calle de la Casseleria, Castello 5324',45.4366,12.3398,'Entre Rialto y San Marcos',''],
   ['Pasticceria Tonolo','Pastelería','€','Pastelería tradicional del barrio de Dorsoduro, famosa por sus frittelle en temporada de Carnaval.','Frittelle y un espresso','Calle San Pantalon, Dorsoduro 3764',45.4355,12.3255,'Dorsoduro',''],
   ['Antiche Carampane','Cocina veneciana','€€€','Trattoria escondida en San Polo, dedicada a pescados y recetas venecianas. Reservar.','Sarde in saor y fritto misto','Rio Terà delle Carampane, San Polo 1911',45.4380,12.3310,'San Polo','v?'],
-  ['Al Mercà','Bacaro','€','Puesto de cicchetti y vino al paso en la plaza del mercado de Rialto.','Mini panini y un spritz','Campo Cesare Battisti, San Polo 213',45.4390,12.3350,'Mercado de Rialto'],''],
+  ['Al Mercà','Bacaro','€','Puesto de cicchetti y vino al paso en la plaza del mercado de Rialto.','Mini panini y un spritz','Campo Cesare Battisti, San Polo 213',45.4390,12.3350,'Mercado de Rialto','']],
  florencia:[
   ['All\'Antico Vinaio','Comida al paso','€','Las schiacciate (pan toscano relleno) más famosas de Florencia. Hay fila, pero avanza.','Schiacciata con finocchiona y pecorino','Via dei Neri 65',43.7685,11.2567,'Uffizi y Palazzo Vecchio',''],
   ['Trattoria Mario','Trattoria','€€','Trattoria familiar con mesas compartidas, abierta solo a mediodía y cerrada los domingos. Solo efectivo.','Ribollita y bistecca alla fiorentina','Via Rosina 2r',43.7765,11.2540,'Mercado Central','v'],
@@ -78,7 +78,7 @@ export const EAT = {
   ['Osteria Vini e Vecchi Sapori','Osteria','€€','Osteria diminuta a pasos del Palazzo Vecchio, con menú escrito a mano. Reservar.','Pasta casera del día','Via dei Magazzini 3r',43.7700,11.2560,'Palazzo Vecchio','v?'],
   ['Gelateria dei Neri','Heladería','€','Heladería artesanal muy popular entre los florentinos, cerca de Santa Croce.','Gelato de ricota con higos','Via dei Neri 9r',43.7680,11.2585,'Santa Croce',''],
   ['Da Nerbone','Puesto de mercado','€','Puesto histórico en la planta baja del Mercado Central, desde 1872. Solo a mediodía.','Panino de lampredotto o bollito','Mercato Centrale, planta baja',43.7765,11.2530,'Mercado Central',''],
-  ['I Due Fratellini','Comida al paso','€','Ventanita de 1875 con paninis y copas de vino, para comer de pie en la calle.','Panino de salame toscano','Via dei Cimatori 38r',43.7705,11.2550,'Piazza della Signoria'],''],
+  ['I Due Fratellini','Comida al paso','€','Ventanita de 1875 con paninis y copas de vino, para comer de pie en la calle.','Panino de salame toscano','Via dei Cimatori 38r',43.7705,11.2550,'Piazza della Signoria','']],
  roma:[
   ['La Taverna dei Fori Imperiali','Trattoria','€€','Trattoria familiar en Monti, a pasos del Coliseo y del alojamiento. Reservar.','Cacio e pepe y carbonara','Via della Madonna dei Monti 9',41.8935,12.4895,'Monti y Coliseo','v?'],
   ['Roscioli Salumeria','Cocina romana','€€€','Charcutería y restaurante con algunos de los mejores platos clásicos de Roma. Reservar.','Carbonara y burrata','Via dei Giubbonari 21',41.8945,12.4730,'Campo de\' Fiori','v?'],
@@ -90,7 +90,7 @@ export const EAT = {
   ['Supplizio','Comida al paso','€','Local dedicado al supplì, la croqueta romana de arroz. Ideal para un bocado rápido.','Supplì clásico','Via dei Banchi Vecchi 143',41.8985,12.4690,'Plaza Navona','a*'],
   ['Tazza d\'Oro','Café','€','Tostaduría histórica junto al Panteón, con café fuerte de barra.','Granita di caffè con panna','Via degli Orfani 84',41.8994,12.4775,'Panteón',''],
   ['Da Felice a Testaccio','Cocina romana','€€','Trattoria clásica de Testaccio, famosa por mezclar la cacio e pepe en la mesa. Reservar.','Tonnarelli cacio e pepe','Via Mastro Giorgio 29',41.8800,12.4760,'Testaccio','v?'],
-  ['Nonna Betta','Cocina judeorromana','€€','Restaurante del antiguo gueto judío, con recetas tradicionales judeorromanas.','Carciofi alla giudia','Via del Portico d\'Ottavia 16',41.8925,12.4775,'Gueto judío'],'v?'],
+  ['Nonna Betta','Cocina judeorromana','€€','Restaurante del antiguo gueto judío, con recetas tradicionales judeorromanas.','Carciofi alla giudia','Via del Portico d\'Ottavia 16',41.8925,12.4775,'Gueto judío','v?']],
  atenas:[
   ['O Thanasis','Souvlaki','€','Clásico de Monastiraki desde los años 60, famoso por su kebab de carne picada.','Kebab en pan pita','Mitropoleos 69',37.9762,23.7255,'Monastiraki',''],
   ['Kostas','Souvlaki','€','Puesto pequeño y familiar con souvlaki sencillo y muy bueno. Abre de día.','Souvlaki de cerdo con salsa de tomate','Plateia Agias Irinis 2',37.9770,23.7300,'Entre Syntagma y Monastiraki',''],
@@ -100,7 +100,7 @@ export const EAT = {
   ['Bairaktaris','Taberna','€€','Taberna histórica en la plaza de Monastiraki, cómoda para el grupo.','Souvlaki y ensalada griega','Plateia Monastirakiou 2',37.9765,23.7255,'Monastiraki','a? v?'],
   ['Ariston','Panadería','€','Panadería de 1910 dedicada a las pitas saladas griegas, a pasos de Syntagma.','Spanakopita (pita de espinaca)','Voulis 10',37.9760,23.7330,'Plaza Syntagma','v'],
   ['Karamanlidika tou Fani','Meze','€€','Charcutería y meze de tradición griega de Asia Menor, junto al mercado central.','Tabla de embutidos y quesos griegos','Sokratous 1',37.9798,23.7272,'Mercado central',''],
-  ['Klimataria','Taberna','€€','Taberna tradicional con música griega en vivo algunas noches.','Kleftiko y meze variados','Plateia Theatrou 2',37.9800,23.7240,'Psyrri'],'a v?'],
+  ['Klimataria','Taberna','€€','Taberna tradicional con música griega en vivo algunas noches.','Kleftiko y meze variados','Plateia Theatrou 2',37.9800,23.7240,'Psyrri','a v?']],
  lisboa:[
   ['Pastéis de Belém','Pastelería','€','La pastelería original de los pastéis de nata, desde 1837. Coman adentro: la fila para llevar es más larga.','Pastel de Belém con canela','Rua de Belém 84-92',38.6975,-9.2032,'Jerónimos y Torre de Belém',''],
   ['Manteigaria','Pastelería','€','Pastéis de nata recién horneados en Chiado, para quienes quieren comparar con los de Belém.','Pastel de nata tibio','Rua do Loreto 2',38.7105,-9.1440,'Chiado',''],
@@ -112,7 +112,7 @@ export const EAT = {
   ['Taberna da Rua das Flores','Tasca','€€','Taberna pequeña con cocina portuguesa de autor. No reserva para la cena: llegar temprano.','Petiscos del día','Rua das Flores 103',38.7095,-9.1433,'Chiado','a? v?'],
   ['Café A Brasileira','Café histórico','€','Café de 1905 en Chiado, con estatua de Fernando Pessoa en la terraza.','Bica (espresso lisboeta)','Rua Garrett 120',38.7107,-9.1424,'Chiado',''],
   ['Casa da Índia','Tasca','€','Tasca popular de Bairro Alto con parrilla a la vista y precios bajos.','Frango piri-piri y sardinas asadas','Rua do Loreto 49',38.7110,-9.1450,'Bairro Alto','a v?'],
-  ['Cervejaria Trindade','Cervecería','€€','Antigua cervecería en un convento, con salones de azulejos del siglo XIX.','Bitoque y almejas a Bulhão Pato','Rua Nova da Trindade 20C',38.7120,-9.1420,'Chiado'],'a v?'],
+  ['Cervejaria Trindade','Cervecería','€€','Antigua cervecería en un convento, con salones de azulejos del siglo XIX.','Bitoque y almejas a Bulhão Pato','Rua Nova da Trindade 20C',38.7120,-9.1420,'Chiado','a v?']],
 };
 // [plato, palabra clave para buscar en las tarjetas, descripción]
 export const DISHES = {

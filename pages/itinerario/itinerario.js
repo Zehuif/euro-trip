@@ -11,6 +11,7 @@ import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
 import { departHTML, moveHTML, itemsHTML } from '../../components/day-card/day-card.js';
 import { mealPlan } from '../../js/features/meal-options.js';
+import { KEY } from '../comer/comer.js';
 import { refresh as refreshProgress } from '../../js/features/progress.js';
 import { todayIndex } from '../../js/lib/dates.js';
 import { go } from '../../js/core/router.js';
@@ -36,7 +37,7 @@ function dayHTML(d, i, pic){
       ${moveHTML(d.move)}
       ${itemsHTML(d, i)}
       ${departHTML(i)}
-      <div class="minis">${dayMaps(i, mealPlan(d, i).food)}</div>
+      <div class="minis">${dayMaps(i, mealPlan(d, i).food, KEY[d.city])}</div>
       <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona</span></div>
       <p class="tip">${d.tip}</p>
       <button type="button" class="tomap" data-i="${i}">Ver ruta en el mapa</button>

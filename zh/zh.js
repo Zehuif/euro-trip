@@ -6,12 +6,20 @@ import { CH } from './data/ch.js';
 import { IT } from './data/it.js';
 import { GR } from './data/gr.js';
 import { PT } from './data/pt.js';
+import { MARKETS, marketURL } from '../js/data/markets.js';
 import { speak, stop, togglePause, onChange, canSpeak, hasVoice, getPref, setPref } from './speak.js';
 
 const COUNTRIES = {es:ES, fr:FR, ch:CH, it:IT, gr:GR, pt:PT};   // 有详细内容的国家（zh/data/<id>.js）
 // 每个国家（或城市）给当地人看的语言：lang 声音、langZh 中文名、want “我要这个”
 const langOf = (c, city) => ({lang:city?.lang || c.lang || 'es-ES', langZh:city?.langZh || c.langZh || '西班牙语', want:city?.want || c.want || 'Quiero esto, por favor.'});
 const $ = id => document.getElementById(id);
+
+/* ---------- 超市和购物（数据和西班牙语网站共用：js/data/markets.js） ---------- */
+const SHOP_CITIES = {es:[['madrid', '马德里'], ['barcelona', '巴塞罗那']], fr:[['paris', '巴黎']], ch:[['zurich', '苏黎世'], ['lucerna', '卢塞恩'], ['chur', '库尔']],
+  it:[['milan', '米兰'], ['venecia', '威尼斯'], ['florencia', '佛罗伦萨'], ['roma', '罗马']], gr:[['atenas', '雅典']], pt:[['lisboa', '里斯本']]};
+const shopHTML = id => (SHOP_CITIES[id] || []).map(([k, zh]) => { const m = MARKETS[k]; return `<div class="shop"><h3>${zh}</h3><ul>${m.list.map(x =>
+    `<li><b>${esc(x.zh || x.n)}</b>${x.asia ? ' <span class="tag">亚洲超市</span>' : ''}<a class="lnk" href="${marketURL(x, k)}" target="_blank" rel="noopener">📍 ${x.ll || x.q && !/^(Coop|Migros)$/.test(x.q) ? '在谷歌地图看' : '在谷歌地图找最近的'}</a></li>`).join('')}</ul>
+    ${m.shop.zh ? `<p><b>🛍️ 购物：</b>${m.shop.zh}</p>` : ''}</div>`; }).join('');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const main = $('main');
 
@@ -112,11 +120,14 @@ function country(id){
   main.innerHTML = `<section class="hero"><small>${r.flag} ${c.dates}</small><h1>${c.zh}</h1><p class="py">${c.py} · ${c.es}</p><p data-read>${c.intro}</p>
       <div class="acts">${sayBtn('intro-' + id, '🔊 听这个国家的介绍')}</div>
       <div class="pair" data-block="intro-${id}"><div class="link cl"><h4 data-read>与智利</h4><p data-read>${c.cl}</p></div><div class="link gz"><h4 data-read>与广州 · 中国</h4><p data-read>${c.gz}</p></div></div></section>
-    <nav class="jump"><a href="#${id}/places">🏛 景点</a><a href="#${id}/food">🍽 美食</a><a href="#${id}/must">⭐ 必做</a><a href="#${id}/stay">🏨 住哪里</a></nav>
+    <nav class="jump"><a href="#${id}/places">🏛 景点</a><a href="#${id}/food">🍽 美食</a><a href="#${id}/shop">🛒 超市购物</a><a href="#${id}/must">⭐ 必做</a><a href="#${id}/stay">🏨 住哪里</a></nav>
     <div id="${id}-places">${c.cities.map(ci => `<section class="city"><h2 class="sec">${ci.zh} <small>${ci.py} · ${ci.es} · ${ci.dates}</small></h2><p class="cint">${ci.intro}</p>
       ${c.places.filter(p => p.city === ci.id).map(p => placeHTML(c, p)).join('')}</section>`).join('')}</div>
     <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示${langOf(c).langZh}菜名和“我要这个”。</p>
     <div class="dishes">${c.food.map(f => foodHTML(c, f)).join('')}</div>
+    <h2 class="sec" id="${id}-shop">🛒 超市 · 🛍️ 购物</h2>
+    <p class="cint">米饭和蔬菜：在超市买菠菜、西兰花或现成沙拉和水果带回酒店；想吃米饭，去中餐馆，或买亚洲超市的熟食。西班牙语网站的餐厅旁边有图标：🍚 有米饭 · 🍚★ 招牌米饭 · 🥬 有绿叶蔬菜（“verificar”表示还要确认）。</p>
+    <div class="shops">${shopHTML(id)}</div>
     <h2 class="sec" id="${id}-must">必做清单</h2>
     <ol class="must" data-block="must-${id}">${c.must.map(([zh, es]) => `<li><b data-read>${zh}</b><small>${esc(es)}</small></li>`).join('')}</ol>
     <div class="acts center">${sayBtn('must-' + id, '🔊 听必做清单')}</div>

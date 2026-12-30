@@ -26,3 +26,8 @@
 .mini.food .lmini{height:220px}
 @media (max-width:560px){.mini.food .lmini{height:200px}}
 .legend2 .nm small{color:var(--muted)}
+.mini.food .nb.mk{background:transparent;font-size:.95rem}
+.mini.food .mn{display:block;color:var(--muted)}
+.mini.food .fi small{display:inline;font-size:.7rem;color:var(--muted)}
+.mini .mkts{margin:6px 12px 10px;font-size:.9rem}
+.mini .mkts summary{cursor:pointer;font-weight:700;padding:4px 0}

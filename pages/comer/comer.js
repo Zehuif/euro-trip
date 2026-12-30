@@ -99,6 +99,7 @@ const TAG = {
 const ICON = {rice:{star:['🍚★', 'El arroz es la especialidad'], yes:['🍚', 'Tiene platos de arroz'], maybe:['🍚', 'Arroz a veces o por confirmar']},
   veg:{yes:['🥬', 'Tiene verduras de hoja verde'], maybe:['🥬', 'Verduras de hoja típicas de esa cocina, por confirmar']}};
 export const foodIcons = p => ['rice', 'veg'].map(t => { const k = t === 'rice' ? p.rk : p.veg, x = ICON[t][k]; return x ? `<span class="fi${k === 'maybe' ? ' q' : ''}" title="${x[1]}">${x[0]}${k === 'maybe' ? '<small>(verificar)</small>' : ''}</span>` : ''; }).join('');
+export const foodIconsText = p => [p.rk === 'star' ? '🍚★' : p.rk === 'yes' ? '🍚' : p.rk === 'maybe' ? '🍚?' : '', p.veg === 'yes' ? '🥬' : p.veg === 'maybe' ? '🥬?' : ''].filter(Boolean).join(' ');
 export const hasRice = p => p.rk === 'yes' || p.rk === 'star';
 const tag = (type, k) => `<span class="mb ${TAG[type][k][0]}">${TAG[type][k][1]}</span>`;
 // El detalle entre paréntesis o tras la coma («Sí, L–V (verificar)» → «L–V (verificar)»)
@@ -137,7 +138,7 @@ function renderMarkets(k){
   const box = $('cMarkets'), mk = MARKETS[k];
   box.hidden = !mk; if(!mk) return;
   box.innerHTML = `<h3>Supermercados 🛒 · 超市 <small>${FOOD_NAMES[k]}</small></h3>
-    <p class="sub">Para la comida de los trenes, fruta y verduras para el hotel, y arroz o comida asiática. ${RICE_VEG_TIP.replace(/^Arroz y verduras: /, '')}</p>
+    <p class="sub">Para la comida de los trenes, fruta y verduras para el hotel, y arroz o comida asiática. ${RICE_VEG_TIP.replace(/^Arroz y verduras: c/, 'C')}</p>
     <ul>${mk.list.map(m => marketLi([k, m])).join('')}</ul>${mk.shop.es ? `<p class="shopl">🛍️ <b>Compras:</b> ${esc(mk.shop.es)}</p>` : ''}`;
 }
 

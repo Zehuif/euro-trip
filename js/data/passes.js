@@ -14,7 +14,7 @@ export const PASSES = [
   opts:[['Tarjeta', 32.8]],
   items:[
    {n:'Museo del Prado', p:15, day:'11 ene', on:false, note:'En el itinerario entran gratis de 18 a 20 h.'},
-   {n:'Museo Reina Sofía', p:12, day:'11 ene (opcional)', on:false, note:'Gratis lun y mié a sáb de 19 a 21 h.'},
+   {n:'Museo Reina Sofía', p:12, day:'', note:'No está en el itinerario.'},
    {n:'Museo Thyssen-Bornemisza', p:13, day:''}],
   no:'Transporte ni el Palacio Real.',
   rec:'No conviene: el Prado lo ven en el horario gratuito. Solo vale la pena si quieren los tres museos en horario pagado. Para moverse, el pase de 10 viajes (€7,30) basta.'},
