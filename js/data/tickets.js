@@ -47,7 +47,7 @@ export const TICKETS = [
  ['Ágora Antigua',[['Entradas','https://www.hh.gr/en/']]],
  ['Castillo de San Jorge',[['Entradas','https://castelodesaojorge.pt']]]
 ];
-export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración|Café y descanso|Check-out|Bus urbano)/;
+export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración|Café y descanso|Check-out|Bus urbano|Se une al grupo|Desde aquí|Lungotevere hasta)/;
 const FLY = ['Google Flights','https://www.google.com/travel/flights'];
 const EXPRES = ['Bus Exprés Aeropuerto (EMT)','https://www.emtmadrid.es'];
 export const BUY = {

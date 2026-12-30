@@ -9,9 +9,9 @@ import { iso, dayDate } from '../../js/lib/dates.js';
 import { mealsLink } from '../comer/comer.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
-import { departHTML, moveHTML, itemsHTML, extraHTML } from '../../components/day-card/day-card.js';
+import { departHTML, moveHTML, itemsHTML, extraHTML, cuiHTML } from '../../components/day-card/day-card.js';
 import { DSTOPS_B } from '../../js/data/day-stops.js';
-import { getPlan, setPlan } from '../../js/features/progress.js';
+import { getPlan, setPlan, setCuiOpen } from '../../js/features/progress.js';
 import { mealPlan } from '../../js/features/meal-options.js';
 import { KEY } from '../comer/comer.js';
 import { refresh as refreshProgress } from '../../js/features/progress.js';
@@ -51,6 +51,7 @@ function dayHTML(d, i, pic){
       ${moveHTML(d.move)}
       ${d.planB ? plansHTML(d, i) : `${itemsHTML(d, i)}
       ${departHTML(i)}
+      ${cuiHTML(d, i)}
       <div class="minis">${dayMaps(i, mealPlan(d, i).food, KEY[d.city])}</div>`}
       <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona${d.planB ? ' (Plan A)' : ''}</span></div>
       ${d.planB ? '' : `<p class="tip">${d.tip}</p>`}
@@ -116,5 +117,10 @@ export function initItinerario(){
     card.querySelectorAll('.plan').forEach(p => { p.hidden = p.dataset.plan !== k; });
     setPlan(box.dataset.day, k); initMinis(card); refreshProgress(card);
   });
+  // Ruta paralela de Cui: recordar abierto/cerrado; su mapa se activa al abrir
+  el.addEventListener('toggle', e => {
+    const box = e.target; if(!box.matches || !box.matches('details.cui')) return;
+    setCuiOpen(box.open); if(box.open) initMinis(box);
+  }, true);
   const t = $('goToday'); if(t) t.addEventListener('click', () => { document.querySelector('.filters button[data-f="all"]')?.click(); go('#d' + todayIndex()); });
 }

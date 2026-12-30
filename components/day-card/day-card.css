@@ -98,3 +98,14 @@ ul.items .go b{font-weight:700}
 .plans button[aria-selected="true"]{background:var(--c);color:var(--surface)}
 .plannote{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
 .planextra{margin:8px 0 0;font-size:.9rem;font-weight:700}
+
+/* Ruta paralela de Cui: plegada y en morado (color propio, no usado en otra parte) */
+details.cui{--c:var(--cui);margin:12px 0 0;border-left:4px solid var(--cui);background:var(--cui-soft);border-radius:0 10px 10px 0;padding:8px 12px}
+details.cui > summary{cursor:pointer;font-weight:700;color:var(--cui)}
+details.cui .cuinote{margin:6px 0 0;font-size:.86rem;color:var(--muted)}
+details.cui ul.items > li{border-bottom-color:color-mix(in srgb,var(--cui) 25%,transparent)}
+details.cui ul.items > li.c{background:color-mix(in srgb,var(--cui) 12%,transparent)}
+details.cui .anum{background:var(--cui)}
+details.cui .minis{margin-top:8px}
+.cuigm{display:inline-block;margin:8px 0 4px;padding:7px 12px;border-radius:8px;background:var(--cui);color:var(--surface);font-weight:600;text-decoration:none}
+.badge.cuij{background:var(--cui-soft);color:var(--cui);border:1px solid var(--cui)}

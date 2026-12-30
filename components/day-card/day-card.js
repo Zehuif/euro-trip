@@ -1,17 +1,18 @@
 // Piezas HTML de un día del itinerario, compartidas por la página Itinerario y la tarjeta «Hoy» de la portada.
 import { TICKETS, NOMAP, BUY } from '../../js/data/tickets.js';
 import { DAYS } from '../../js/data/days.js';
-import { DSTOPS, stopNumbers } from '../../js/data/day-stops.js';
+import { DSTOPS, DSTOPS_CUI, stopNumbers } from '../../js/data/day-stops.js';
 import { TRANSIT } from '../../js/data/transit.js';
 import { FOODCITY } from '../../js/data/restaurants.js';
 import { ext, escapeAttr } from '../../js/lib/dom.js';
-import { hav, gmaps } from '../../js/lib/geo.js';
+import { hav, gmaps, routeURL } from '../../js/lib/geo.js';
 import { fmtD } from '../../js/lib/format.js';
 import { iso, dayDate } from '../../js/lib/dates.js';
 import { mealPlan } from '../../js/features/meal-options.js';
 import { foodIcons, hasRice, KEY } from '../../pages/comer/comer.js';
 import { MARKETS, TRAIN_MARKET, marketURL, marketBtn } from '../../js/data/markets.js';
-import { TZ, itemKey, stateClass, controlsHTML } from '../../js/features/progress.js';
+import { TZ, itemKey, stateClass, controlsHTML, cuiOpen } from '../../js/features/progress.js';
+import { dayMaps } from '../mini-map/mini-map.js';
 
 // Nombre del lugar: botón que abre la información de Wikipedia, más enlaces oficiales de entradas si los hay
 export function placeHTML(name, city){
@@ -88,11 +89,25 @@ function trainMarketHTML(day){
 
 // «Recorrido del día»: una sola lista en orden de hora. Cada actividad: hora, número en el mapa, nombre, marca, detalle,
 // cómo llegar desde la anterior, opciones de restaurante, precio, y las casillas para marcarla o anotar.
+// Una actividad del recorrido (k: clave para «✓ Hecho» y notas; num: número en el mapa; opts: opciones de restaurante)
+const itemHTML = (it, k, num, d, opts = '') =>
+  `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${num ? `<span class="anum" title="Número en el mapa">${num}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}${it.cui ? '<span class="badge cuij">👤 Cui se une</span>' : ''}`
+  + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.shop ? `<small class="shop">🛍️ ${it.shop}</small>` : ''}${it.go ? `<small class="go">${goHTML(it.go)}</small>` : ''}${opts}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
+
 export function itemsHTML(d, i, pl = ''){
   const day = iso(dayDate(d)), nums = stopNumbers(d), plan = mealPlan(d, i, pl);
-  return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5>${trainMarketHTML(day)}<ul class="items">${d.items.map((it, j) => {
-    const k = itemKey(day, it);
-    return `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${nums[j] ? `<span class="anum" title="Número en el mapa">${nums[j]}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}`
-      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.shop ? `<small class="shop">🛍️ ${it.shop}</small>` : ''}${it.go ? `<small class="go">${goHTML(it.go)}</small>` : ''}${optsHTML(plan.per[j], d)}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
-  }).join('')}</ul>${planoHTML(d)}<div class="dsum"></div></div>`;
+  return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5>${trainMarketHTML(day)}<ul class="items">${d.items.map((it, j) =>
+    itemHTML(it, itemKey(day, it), nums[j], d, optsHTML(plan.per[j], d))).join('')}</ul>${planoHTML(d)}<div class="dsum"></div></div>`;
+}
+
+// «👤 Ruta paralela de Cui»: plegada (cerrada por defecto, se recuerda), en morado; sus ítems no suman al costo
+// y sus marcas de «✓ Hecho» se guardan aparte (claves «cui:…»). Su mapa solo se dibuja al abrir el bloque.
+export function cuiHTML(d, i, withMap = true){
+  const c = d.cui; if(!c) return '';
+  const day = iso(dayDate(d)), nums = stopNumbers(c);
+  return `<details class="cui"${cuiOpen() ? ' open' : ''}><summary>👤 Ruta paralela de Cui (ver)</summary>
+    <div class="rec cuirec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><p class="cuinote">Recorrido de Cui por su cuenta; no suma al costo del día del grupo.</p><ul class="items">${c.items.map((it, j) =>
+      itemHTML(it, 'cui:' + itemKey(day, it), nums[j], d)).join('')}</ul><div class="dsum"></div></div>
+    ${withMap ? `<div class="minis">${dayMaps(i, [], null, DSTOPS_CUI[i])}</div>` : ''}
+    <a class="cuigm" href="${routeURL(c.route, c.city)}" target="_blank" rel="noopener">Ver ruta de Cui en Google Maps ↗</a></details>`;
 }

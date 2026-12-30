@@ -5,7 +5,17 @@ import { readJSON, writeJSON } from '../lib/storage.js';
 
 const KEY = 'eurotrip2027-notas';
 let S = readJSON(KEY, {});            // {clave de actividad: {done, skip, note}}
-const save = () => writeJSON(KEY, S);
+// Ruta paralela de Cui: sus marcas van aparte (claves «cui:…»), para no mezclarse con lo hecho por el grupo
+const CKEY = 'eurotrip2027-cui';
+let C = {}; try { C = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; } catch(e){ C = {}; }
+const isCui = k => k.startsWith('cui:');
+const st = k => (isCui(k) ? C : S)[k] || {};
+const save = k => { if(k && isCui(k)){ try { localStorage.setItem(CKEY, JSON.stringify(C)); } catch(e){} } else writeJSON(KEY, S); };
+
+// Bloque «Ruta paralela de Cui» abierto o cerrado (cerrado por defecto)
+const OKEY = 'eurotrip2027-cui-open';
+export function cuiOpen(){ try { return localStorage.getItem(OKEY) === '1'; } catch(e){ return false; } }
+export function setCuiOpen(v){ try { localStorage.setItem(OKEY, v ? '1' : '0'); } catch(e){} }
 
 export const TZ = {ES:'Europe/Madrid', FR:'Europe/Paris', CH:'Europe/Zurich', IT:'Europe/Rome', GR:'Europe/Athens', PT:'Europe/Lisbon'};
 export const itemKey = (isoDay, it) => `${isoDay} ${it.h || ''} ${it.n}`;
@@ -14,7 +24,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const toMin = h => { const m = /(\d{1,2}):(\d{2})/.exec(h || ''); return m ? +m[1] * 60 + +m[2] : null; };
 
 // Clases de una actividad según lo marcado
-export const stateClass = k => { const s = S[k] || {}; return (s.done ? ' hecho' : '') + (s.skip ? ' saltada' : ''); };
+export const stateClass = k => { const s = st(k); return (s.done ? ' hecho' : '') + (s.skip ? ' saltada' : ''); };
 
 // Plan elegido en los días con dos versiones (A por defecto), guardado aparte de lo marcado
 const PKEY = 'eurotrip2027-plan';
@@ -23,7 +33,7 @@ export function setPlan(day, k){ try { const o = JSON.parse(localStorage.getItem
 
 // Casilla «✓ Hecho», «Saltar» y «📝 Nota» de una actividad
 export function controlsHTML(k){
-  const s = S[k] || {};
+  const s = st(k);
   return `<span class="actl"><span class="nowtag" aria-live="polite"></span>
     <label class="hecho-chk"><input type="checkbox" data-pg="done"${s.done ? ' checked' : ''}> ✓ Hecho</label>
     <button type="button" data-pg="skip" aria-pressed="${!!s.skip}">${s.skip ? 'Saltada · deshacer' : 'Saltar'}</button>
@@ -35,9 +45,9 @@ export function controlsHTML(k){
 // Resumen del día: «X de Y actividades hechas» y las notas
 function summary(rec){
   const lis = [...rec.querySelectorAll('li[data-k]')];
-  const done = lis.filter(li => (S[li.dataset.k] || {}).done).length;
-  const skip = lis.filter(li => (S[li.dataset.k] || {}).skip).length;
-  const notes = lis.map(li => [li, (S[li.dataset.k] || {}).note]).filter(([, n]) => n);
+  const done = lis.filter(li => st(li.dataset.k).done).length;
+  const skip = lis.filter(li => st(li.dataset.k).skip).length;
+  const notes = lis.map(li => [li, st(li.dataset.k).note]).filter(([, n]) => n);
   const el = rec.querySelector('.dsum'); if(!el) return;
   el.innerHTML = `<b>${done} de ${lis.length} actividades hechas</b>${skip ? ` · ${skip} saltada${skip > 1 ? 's' : ''}` : ''}`
     + (notes.length ? `<ul>${notes.map(([li, n]) => `<li><b>${esc(li.dataset.h || '')} ${esc(li.dataset.n)}:</b> ${esc(n)}</li>`).join('')}</ul>` : '');
@@ -76,10 +86,10 @@ export function tick(root = document){
 export function refresh(root = document){ root.querySelectorAll('.rec[data-day]').forEach(summary); tick(root); }
 
 function update(li, patch){
-  const k = li.dataset.k, s = {...(S[k] || {}), ...patch};
+  const k = li.dataset.k, s = {...st(k), ...patch}, T = isCui(k) ? C : S;
   Object.keys(s).forEach(x => { if(!s[x]) delete s[x]; });
-  if(Object.keys(s).length) S[k] = s; else delete S[k];
-  save();
+  if(Object.keys(s).length) T[k] = s; else delete T[k];
+  save(k);
   li.classList.toggle('hecho', !!s.done); li.classList.toggle('saltada', !!s.skip);
   const sk = li.querySelector('[data-pg="skip"]'); if(sk){ sk.setAttribute('aria-pressed', !!s.skip); sk.textContent = s.skip ? 'Saltada · deshacer' : 'Saltar'; }
   const nb = li.querySelector('[data-pg="note"]'); if(nb) nb.textContent = '📝 Nota' + (s.note ? ' ✓' : '');
@@ -89,12 +99,12 @@ function update(li, patch){
 export function initProgress(){
   document.addEventListener('change', e => {
     const c = e.target.closest('[data-pg="done"]'); if(!c) return;
-    const li = c.closest('li[data-k]'); update(li, {done:c.checked, skip:c.checked ? false : (S[li.dataset.k] || {}).skip});
+    const li = c.closest('li[data-k]'); update(li, {done:c.checked, skip:c.checked ? false : st(li.dataset.k).skip});
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pg]'); if(!b || b.dataset.pg === 'done') return;
     const li = b.closest('li[data-k]');
-    if(b.dataset.pg === 'skip'){ const skip = !(S[li.dataset.k] || {}).skip; update(li, {skip, done:skip ? false : (S[li.dataset.k] || {}).done}); const c = li.querySelector('[data-pg="done"]'); if(c && skip) c.checked = false; }
+    if(b.dataset.pg === 'skip'){ const skip = !st(li.dataset.k).skip; update(li, {skip, done:skip ? false : st(li.dataset.k).done}); const c = li.querySelector('[data-pg="done"]'); if(c && skip) c.checked = false; }
     if(b.dataset.pg === 'note'){ const box = li.querySelector('.anote'), open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open); if(open) box.querySelector('textarea').focus(); }
   });
   let t = null;
@@ -140,7 +150,7 @@ export function importNotes(){
 // Vuelve a dibujar las casillas y notas con lo guardado (después de importar)
 function refreshAll(){
   document.querySelectorAll('li[data-k]').forEach(li => {
-    const s = S[li.dataset.k] || {};
+    const s = st(li.dataset.k);
     li.classList.toggle('hecho', !!s.done); li.classList.toggle('saltada', !!s.skip);
     const c = li.querySelector('[data-pg="done"]'); if(c) c.checked = !!s.done;
     const ta = li.querySelector('.anote textarea'); if(ta) ta.value = s.note || '';

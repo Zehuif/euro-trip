@@ -7,6 +7,8 @@ import { IT } from './data/it.js';
 import { GR } from './data/gr.js';
 import { PT } from './data/pt.js';
 import { MARKETS, marketURL } from '../js/data/markets.js';
+import { DAYS } from '../js/data/days.js';
+import { routeURL } from '../js/lib/geo.js';
 import { speak, stop, togglePause, onChange, canSpeak, hasVoice, getPref, setPref } from './speak.js';
 
 const COUNTRIES = {es:ES, fr:FR, ch:CH, it:IT, gr:GR, pt:PT};   // 有详细内容的国家（zh/data/<id>.js）
@@ -22,6 +24,14 @@ const shopHTML = id => (SHOP_CITIES[id] || []).map(([k, zh]) => { const m = MARK
     ${m.shop.zh ? `<p><b>🛍️ 购物：</b>${m.shop.zh}</p>` : ''}</div>`; }).join('');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const main = $('main');
+
+/* ---------- Cui 的单独路线：紫色、默认收起，记住打开/收起（和西班牙语网站同一个设置） ---------- */
+const CUI_OPEN = 'eurotrip2027-cui-open';
+const cuiOpen = () => { try { return localStorage.getItem(CUI_OPEN) === '1'; } catch(e){ return false; } };
+const cuiHTML = ci => (ci.cui || []).map(x => { const d = DAYS.find(y => y.n === x.n && y.m === x.m), c = d && d.cui;
+  return `<details class="cui"${cuiOpen() ? ' open' : ''}><summary>👤 Cui 的单独路线（点击展开）· ${x.t}</summary><ul>${x.items.map(([h, t]) => `<li><b>${h}</b> ${t}</li>`).join('')}</ul>
+    ${c ? `<a class="lnk cuigm" href="${routeURL(c.route, c.city)}" target="_blank" rel="noopener">📍 在谷歌地图看 Cui 的路线</a>` : ''}</details>`; }).join('');
+document.addEventListener('toggle', e => { if(e.target.matches && e.target.matches('details.cui')) try { localStorage.setItem(CUI_OPEN, e.target.open ? '1' : '0'); } catch(er){} }, true);
 
 /* ---------- 今天 ---------- */
 const pad = n => String(n).padStart(2, '0');
@@ -121,7 +131,7 @@ function country(id){
       <div class="acts">${sayBtn('intro-' + id, '🔊 听这个国家的介绍')}</div>
       <div class="pair" data-block="intro-${id}"><div class="link cl"><h4 data-read>与智利</h4><p data-read>${c.cl}</p></div><div class="link gz"><h4 data-read>与广州 · 中国</h4><p data-read>${c.gz}</p></div></div></section>
     <nav class="jump"><a href="#${id}/places">🏛 景点</a><a href="#${id}/food">🍽 美食</a><a href="#${id}/shop">🛒 超市购物</a><a href="#${id}/must">⭐ 必做</a><a href="#${id}/stay">🏨 住哪里</a></nav>
-    <div id="${id}-places">${c.cities.map(ci => `<section class="city"><h2 class="sec">${ci.zh} <small>${ci.py} · ${ci.es} · ${ci.dates}</small></h2><p class="cint">${ci.intro}</p>
+    <div id="${id}-places">${c.cities.map(ci => `<section class="city"><h2 class="sec">${ci.zh} <small>${ci.py} · ${ci.es} · ${ci.dates}</small></h2><p class="cint">${ci.intro}</p>${cuiHTML(ci)}
       ${c.places.filter(p => p.city === ci.id).map(p => placeHTML(c, p)).join('')}</section>`).join('')}</div>
     <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示${langOf(c).langZh}菜名和“我要这个”。</p>
     <div class="dishes">${c.food.map(f => foodHTML(c, f)).join('')}</div>

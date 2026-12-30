@@ -176,3 +176,10 @@ dd{margin:2px 0 0}
 .shop li .lnk{margin-left:auto;font-size:.9rem}
 .shop .tag{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--rule)}
 .shop p{margin:8px 0 0}
+
+/* Cui 的单独路线：紫色，默认收起 */
+details.cui{margin:0 0 12px;border-left:4px solid #7c3aed;background:#f5f3ff;border-radius:0 10px 10px 0;padding:8px 12px}
+details.cui > summary{cursor:pointer;font-weight:700;color:#7c3aed}
+details.cui ul{margin:8px 0 4px;padding-left:18px}
+details.cui li{margin:3px 0}
+details.cui .cuigm{color:#7c3aed}

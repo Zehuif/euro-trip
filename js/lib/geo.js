@@ -50,3 +50,7 @@ export function bboxOf(pts){
   const pa = Math.max((n - s) * .25, .002), po = Math.max((e - w) * .25, .003);
   return [s - pa, w - po, n + pa, e + po];
 }
+
+// Google Maps con una ruta por nombres de lugares, a pie (ruta paralela de Cui)
+export const routeURL = (r, city) => { const q = x => encodeURIComponent(`${x}, ${city}`);
+  return `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${q(r[0])}&destination=${q(r[r.length - 1])}${r.length > 2 ? '&waypoints=' + r.slice(1, -1).map(q).join('%7C') : ''}`; };

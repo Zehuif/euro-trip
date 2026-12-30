@@ -1,6 +1,9 @@
 // Qué artículo de Wikipedia corresponde a cada lugar, y qué fotos buscar para cada ciudad.
 
 export const WIKI = {
+ 'Conciergerie':'Conciergerie','Musée de l\'Orangerie':'Museo de la Orangerie','Museo de Cluny':'Museo de Cluny','Hôtel de la Marine':'Hôtel de la Marine','Petit Palais':'Petit Palais','Puente Alejandro III':'Puente de Alejandro III','Los Inválidos':'Los Inválidos','Museo Rodin':'Museo Rodin',
+ 'Puente de Sant\'Angelo':'Puente de Sant\'Angelo','Via dei Coronari':'Via dei Coronari','Piazza Navona':'Plaza Navona','Campo de\' Fiori':'Campo de\' Fiori','Ponte Sisto':'Ponte Sisto','Piazza Trilussa':'Trastevere','Santa Maria in Trastevere':'Basílica de Santa María en Trastevere',
+ 'Boca de la Verdad':'Boca de la Verdad','Aventino':'Aventino','Cerradura de los Caballeros de Malta':'Villa del Priorato de Malta','Isla Tiberina':'Isla Tiberina','Largo di Torre Argentina':'Largo di Torre Argentina',
  'Piazza Gae Aulenti':'Piazza Gae Aulenti','Corso Como':'Corso Como','Porcellino':'Fontana del Porcellino','Basílica de Santa Croce':'Basílica de la Santa Cruz (Florencia)','Plaka y Anafiotika':'Plaka','Calle Ermou':'Calle Ermou','Catedral Primada de Toledo':'Catedral de Toledo','Iglesia de Santo Tomé':'Iglesia de Santo Tomé (Toledo)','Sinagoga de Santa María la Blanca':'Sinagoga de Santa María la Blanca','Puente de San Martín':'Puente de San Martín (Toledo)','Mirador del Valle':'Toledo',
  'Puerta del Sol y Plaza Mayor':'Puerta del Sol','Chocolate con churros en San Ginés':'Chocolatería San Ginés','Chocolatería San Ginés':'Chocolatería San Ginés',
  'Parque del Retiro':'Parque del Retiro','Jardín vertical del CaixaForum Madrid':'CaixaForum Madrid','Real Jardín Botánico':'Real Jardín Botánico de Madrid','Cuesta de Moyano':'Cuesta de Moyano','Palacio de Cristal':'Palacio de Cristal del Retiro','Puerta de Alcalá':'Puerta de Alcalá','Cibeles':'Fuente de Cibeles',
