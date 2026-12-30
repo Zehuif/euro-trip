@@ -16,7 +16,7 @@ export const ES = {
      intro:'地中海边的港口城市，加泰罗尼亚地区的首府。这里的人除了西班牙语，还说加泰罗尼亚语，路牌常常两种语言都有。高迪的建筑让整座城市像童话一样。',
      stay:{zh:'住在扩展区的酒店', es:'Hotel One Shot Aragó, Barcelona'}},
     {id:'madrid2', zh:'回到马德里', py:'Huídào Mǎdélǐ', es:'Madrid', dates:'2月8日 – 10日',
-     intro:'从里斯本飞回马德里，最后两天购物、买手信，2月10日从这里飞回智利。',
+     intro:'从里斯本飞回马德里，最后两天购物、买手信，2月10日从这里飞回智利。 2月9日有两个方案：方案A·马德里购物（默认）；方案B·托莱多一日游（可选，坐Avant火车33分钟），到时候看体力再决定。',
      stay:{zh:'住在太阳门的酒店', es:'Hotel Moderno, Puerta del Sol, Madrid'}}
   ],
 

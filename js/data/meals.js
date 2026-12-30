@@ -126,7 +126,7 @@ export const MEALS = [
  ["Venecia", "Trattoria Da Primo", "Burano (ver Maps)", "Risotto di gò (pescado de laguna)", "€25–35", "No", "Sí ★", "Mar 26 ene Almuerzo", "verificar"],
  ["Venecia", "Trattoria Cea", "Cannaregio 5422/a, Campiello del Pestrin, Venezia", "Pescado sencillo", "€20–25", "Sí, menú de mediodía (verificar)", "Consultar", "Mar 26 ene Almuerzo", "verificar"],
  ["Venecia", "Dal Moro's", "Calle de la Casseleria, Castello 5324, Venezia", "Pasta al ragù o carbonara para llevar", "€8–12", "No", "No", "Mar 26 ene Cena", ""],
- ["Florencia", "Mercato Centrale (piso superior)", "Piazza del Mercato Centrale, Firenze", "Pasta fresca, lampredotto, pizza", "€12–20", "No", "Sí, en algún puesto", "Mié 27 ene Cena; Jue 28 ene Almuerzo; Vie 29 ene Cena", "verificar"],
+ ["Florencia", "Mercato Centrale (piso superior)", "Piazza del Mercato Centrale, Firenze", "Pasta fresca, lampredotto, pizza", "€12–20", "No", "Sí, en algún puesto", "Mié 27 ene Cena; Jue 28 ene Almuerzo; Vie 29 ene Cena; Jue 28 ene Cena", "verificar"],
  ["Florencia", "Trattoria Zà-Zà", "Piazza del Mercato Centrale 26r, Firenze", "Pappa al pomodoro, tagliata", "€25–35", "No", "No", "Mié 27 ene Cena; Jue 28 ene Cena; Vie 29 ene Cena", "verificar"],
  ["Florencia", "Osteria Vini e Vecchi Sapori", "Via dei Magazzini 3r, Firenze", "Pasta casera del día", "€25–30", "No", "No", "Mié 27 ene Cena; Jue 28 ene Cena", "verificar"],
  ["Florencia", "Trattoria Mario", "Via Rosina 2r, Firenze", "Ribollita; jueves: menú de carne", "€15–20", "Precios fijos bajos", "No", "Jue 28 ene Almuerzo", "Sí"],
@@ -184,5 +184,13 @@ export const MEALS = [
  ["Lisboa", "Taberna Sal Grosso", "Calçada do Forte 22, Lisboa", "Petiscos", "€20–25", "No", "Consultar", "Dom 7 feb Cena", "verificar"],
  ["Madrid", "La Paella Real", "Calle de Arrieta 2, Madrid", "Paellas y arroces", "€20–28", "Consultar", "Sí ★", "Lun 8 feb Almuerzo", ""],
  ["Madrid", "Paellitas Tradición – Mercado de San Antón ★ PARA CUI", "Mercado de San Antón, Calle de Augusto Figueroa 24, Madrid", "Paella individual valenciana, croqueta ibérica", "€14–20", "Sí, menú con paella individual (~€14, confirmar)", "Sí ★", "Mar 9 feb Almuerzo", ""],
- ["Madrid", "Paellitas Tradición – Santa Engracia ★ PARA CUI", "Calle de Santa Engracia 43, Madrid", "Paella individual", "€14–20", "Sí (confirmar)", "Sí ★", "Mar 9 feb Almuerzo", ""]
+ ["Madrid", "Paellitas Tradición – Santa Engracia ★ PARA CUI", "Calle de Santa Engracia 43, Madrid", "Paella individual", "€14–20", "Sí (confirmar)", "Sí ★", "Mar 9 feb Almuerzo", ""],
+ ["Milán", "Ratanà", "Via Gaetano de Castillia 28, Milano", "Risotto alla milanese", "€35–50 (verificar)", "No", "Sí ★", "Sáb 23 ene Cena", "verificar"],
+ ["Milán", "Antica Trattoria della Pesa", "Viale Pasubio 10, Milano", "Ossobuco con risotto alla milanese", "€35–50 (verificar)", "No", "Sí", "Sáb 23 ene Cena", "verificar"],
+ ["Venecia", "Cantina Do Mori", "Calle dei Do Mori, San Polo 429, Venezia", "Cicchetti y tramezzini", "€15–25 (verificar)", "No", "No", "Lun 25 ene Cena", ""],
+ ["Venecia", "Al Mercà", "Campo Cesare Battisti, San Polo 213, Venezia", "Mini panini, cicchetti y un spritz", "€15–25 (verificar)", "No", "No", "Lun 25 ene Cena", ""],
+ ["Florencia", "Trattoria Sostanza", "Via del Porcellana 25r, Firenze", "Pollo al burro y tortino de alcachofas", "€35–50 (verificar)", "No", "No", "Jue 28 ene Cena", "verificar"],
+ ["Toledo", "Bar Ludeña (verificar)", "Casco antiguo, Toledo (verificar)", "Carcamusas", "€15–20 (verificar)", "Consultar", "Consultar", "Mar 9 feb Almuerzo", ""],
+ ["Toledo", "La Abadía (verificar)", "Casco antiguo, Toledo (verificar)", "Cocina toledana, menú del día", "€15–20 (verificar)", "Consultar", "Consultar", "Mar 9 feb Almuerzo", "verificar"],
+ ["Toledo", "Alfileritos 24 (verificar)", "Calle Alfileritos 24, Toledo (verificar)", "Cocina toledana", "€20–30 (verificar)", "Consultar", "Consultar", "Mar 9 feb Almuerzo", "verificar"]
 ];

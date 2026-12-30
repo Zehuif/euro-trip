@@ -112,8 +112,8 @@ export const PASSES = [
   opts:[['3 días', 20]],
   items:[
    {n:'Metro del aeropuerto al llegar', p:9, day:'2 feb', note:'La vuelta del viernes 5 (vuelo de las 20:00) cae fuera de las 72 horas del pase: se paga aparte igual.'},
-   {n:'Viajes en la ciudad (Licabeto, bus a la terminal KTEL y Museo Arqueológico)', p:1.2, q:5, day:'2–5 feb', note:'Boleto suelto de 90 min.'}],
-  no:'Entradas. La entrada combinada de €30 a los sitios arqueológicos se eliminó en abril de 2025, y el nuevo Athens Sites Pass (€100, 7 días) no conviene: los sitios del plan suman ~€70 (Acrópolis €30, Ágora Antigua €20 y Templo de Zeus €20). Compren cada entrada suelta en el sitio oficial (hh.gr; la Acrópolis ya está comprada).',
+   {n:'Viajes en la ciudad (Licabeto y bus a la terminal KTEL)', p:1.2, q:3, day:'2–5 feb', note:'Boleto suelto de 90 min.'}],
+  no:'Entradas. La entrada combinada de €30 a los sitios arqueológicos se eliminó en abril de 2025, y el nuevo Athens Sites Pass (€100, 7 días) no conviene: el plan ya solo incluye la Acrópolis (€30, comprada) y el Ágora Antigua (€20), más el Museo de la Acrópolis (€20, aparte de los sitios). El Templo de Zeus se ve por fuera. El resto se compra allá, en la boletería.',
   rec:'No conviene ningún pase en Atenas. El de transporte de 3 días con aeropuerto (€20) vencería antes del vuelo del viernes a las 20:00: mejor boletos sueltos (90 min, €1,20) y caminar, porque desde Monastiraki casi todo queda a pie. Para el aeropuerto, el boleto de metro de ida y vuelta (€16).'},
 
  {id:'lisboa', city:'Lisboa', when:'6 y 7 feb', st:3, ppl:4, cur:'€',

@@ -84,3 +84,17 @@ ul.items .fi{font-size:.85rem;white-space:nowrap}
 ul.items .fi small{display:inline;font-size:.7rem;color:var(--muted)}
 .trainmk{margin:6px 0 0;padding:7px 10px;border-radius:8px;background:var(--bg);font-size:.88rem}
 ul.items .go b{font-weight:700}
+/* Recuadros aparte (alternativa en evaluación, opcional) y pestañas Plan A / Plan B */
+.xbox{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--rule);font-size:.92rem}
+.xbox > b{display:block;margin-bottom:4px}
+.xbox p{margin:0}
+.xbox.alt{background:var(--s3-soft);border-color:transparent}
+.xbox ul{list-style:none;margin:4px 0 0;padding:0}
+.xbox li{padding:4px 0}
+.xbox .p{color:var(--muted);font-size:.88rem}
+.xbox .nt{display:block;margin-top:2px;color:var(--muted);font-size:.86rem}
+.plans{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.plans button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--c);background:var(--surface);color:var(--c);cursor:pointer}
+.plans button[aria-selected="true"]{background:var(--c);color:var(--surface)}
+.plannote{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+.planextra{margin:8px 0 0;font-size:.9rem;font-weight:700}

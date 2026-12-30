@@ -90,7 +90,6 @@ Todas las fotos vienen de Wikimedia Commons (licencias libres CC BY / CC BY-SA /
 - `gr/acropolis.jpg` — [The_Parthenon_in_Athens.jpg](https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg)
 - `gr/agora.jpg` — [Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens,_Greece.jpg](https://commons.wikimedia.org/wiki/File:Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens%2C_Greece.jpg)
 - `gr/arachova.jpg` — [GR-arachova.jpg](https://commons.wikimedia.org/wiki/File:GR-arachova.jpg)
-- `gr/archmuseum.jpg` — [Archäologisches_Nationalmuseum_Athen.jpg](https://commons.wikimedia.org/wiki/File:Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg)
 - `gr/avgolemono.jpg` — [Avgolemono - Sarah Stierch.jpg](https://commons.wikimedia.org/wiki/File:Avgolemono_-_Sarah_Stierch.jpg)
 - `gr/coffee.jpg` — [Türk_Kahvesi_-_Bakir_Cezve.jpg](https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kahvesi_-_Bakir_Cezve.jpg)
 - `gr/delphi.jpg` — [Delphi,_Greece_-_panoramio.jpg](https://commons.wikimedia.org/wiki/File:Delphi%2C_Greece_-_panoramio.jpg)

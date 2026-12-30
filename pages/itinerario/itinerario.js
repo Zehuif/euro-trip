@@ -9,7 +9,9 @@ import { iso, dayDate } from '../../js/lib/dates.js';
 import { mealsLink } from '../comer/comer.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { fetchCityPhotos } from '../../js/services/wikipedia.js';
-import { departHTML, moveHTML, itemsHTML } from '../../components/day-card/day-card.js';
+import { departHTML, moveHTML, itemsHTML, extraHTML } from '../../components/day-card/day-card.js';
+import { DSTOPS_B } from '../../js/data/day-stops.js';
+import { getPlan, setPlan } from '../../js/features/progress.js';
 import { mealPlan } from '../../js/features/meal-options.js';
 import { KEY } from '../comer/comer.js';
 import { refresh as refreshProgress } from '../../js/features/progress.js';
@@ -28,6 +30,18 @@ const eatLinks = (city, key) => {
   return `${meals}<a class="eat" href="#comer" data-city="${fc}">Dónde comer en ${FOOD_NAMES[fc]} →</a><a class="eat" href="#tips" data-tip="${fc}">Tips de ${FOOD_NAMES[fc]} →</a>`;
 };
 
+// Día con dos versiones (Plan A y Plan B): pestañas arriba; cada plan con su recorrido, mapa y consejo.
+// El presupuesto cuenta solo el Plan A (d.cost); el elegido queda guardado en este dispositivo.
+function plansHTML(d, i){
+  const day = iso(dayDate(d)), b = d.planB, cur = getPlan(day), dB = {...d, items:b.items};
+  const pane = (k, html) => `<div class="plan" data-plan="${k}"${cur === k ? '' : ' hidden'}>${html}</div>`;
+  return `<div class="plans" role="tablist" aria-label="Elegir plan del día" data-day="${day}">
+      <button type="button" role="tab" data-plan="A" aria-selected="${cur === 'A'}">${b.a}</button><button type="button" role="tab" data-plan="B" aria-selected="${cur === 'B'}">${b.b}</button></div>
+    <p class="plannote">${b.note}</p>
+    ${pane('A', `${itemsHTML(d, i)}${departHTML(i)}<div class="minis">${dayMaps(i, mealPlan(d, i).food, KEY[d.city])}</div><p class="tip">${d.tip}</p>`)}
+    ${pane('B', `${itemsHTML(dB, i, 'B')}<div class="minis">${dayMaps(i, mealPlan(dB, i, 'B').food, KEY[d.city], DSTOPS_B[i])}</div><p class="planextra">${b.extra}</p><p class="tip">${b.tip}</p>`)}`;
+}
+
 function dayHTML(d, i, pic){
   const s = ST[d.st], id = 'd' + i;
   return `<article class="day${done[id] ? ' done' : ''}" data-st="${d.st}" id="${id}" style="--c:${s.c};--soft:${s.soft}">${pic}
@@ -35,11 +49,12 @@ function dayHTML(d, i, pic){
     <div class="body">
       <div class="title"><h4>${d.city}</h4><span class="flag"><span class="wx" data-wx="${i}"></span> ${CN[d.cc]}</span></div>
       ${moveHTML(d.move)}
-      ${itemsHTML(d, i)}
+      ${d.planB ? plansHTML(d, i) : `${itemsHTML(d, i)}
       ${departHTML(i)}
-      <div class="minis">${dayMaps(i, mealPlan(d, i).food, KEY[d.city])}</div>
-      <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona</span></div>
-      <p class="tip">${d.tip}</p>
+      <div class="minis">${dayMaps(i, mealPlan(d, i).food, KEY[d.city])}</div>`}
+      <div class="meta"><span>Dormir en <b>${d.sleep}</b></span>${eatLinks(d.city, iso(dayDate(d)))}<span>Traslados y entradas: <b>~${eur(d.cost)}</b> por persona${d.planB ? ' (Plan A)' : ''}</span></div>
+      ${d.planB ? '' : `<p class="tip">${d.tip}</p>`}
+      ${extraHTML(d)}
       <button type="button" class="tomap" data-i="${i}">Ver ruta en el mapa</button>
       <label class="check"><input type="checkbox" data-id="${id}" ${done[id] ? 'checked' : ''}> Reservas de este día listas</label>
     </div></article>`;
@@ -93,5 +108,13 @@ export function initItinerario(){
     $(id).classList.toggle('done', e.target.checked);
   });
   el.addEventListener('click', e => { const b = e.target.closest('.tomap'); if(b) showDay(+b.dataset.i, true); });
+  // Pestañas Plan A / Plan B: muestra uno, guarda la elección y activa sus mapas
+  el.addEventListener('click', e => {
+    const t = e.target.closest('.plans button'); if(!t) return;
+    const box = t.closest('.plans'), card = box.closest('.body'), k = t.dataset.plan;
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === t));
+    card.querySelectorAll('.plan').forEach(p => { p.hidden = p.dataset.plan !== k; });
+    setPlan(box.dataset.day, k); initMinis(card); refreshProgress(card);
+  });
   const t = $('goToday'); if(t) t.addEventListener('click', () => { document.querySelector('.filters button[data-f="all"]')?.click(); go('#d' + todayIndex()); });
 }

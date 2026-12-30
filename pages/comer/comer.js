@@ -16,10 +16,10 @@ const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const slug = t => norm(t).replace(/[^a-z0-9]/g, '');
 
 // Pestañas en el orden del viaje. Ciudad de meals.js y del itinerario → pestaña.
-const TABS = ['madrid', 'barcelona', 'paris', 'zurich', 'lucerna', 'chur', 'tirano', 'milan', 'venecia', 'florencia', 'pisa', 'roma', 'atenas', 'delfos', 'lisboa'];
+const TABS = ['madrid', 'barcelona', 'paris', 'zurich', 'lucerna', 'chur', 'tirano', 'milan', 'venecia', 'florencia', 'pisa', 'roma', 'atenas', 'delfos', 'lisboa', 'toledo'];
 export const KEY = {'Madrid':'madrid', 'Madrid: regreso a Chile':'madrid', 'Barcelona':'barcelona', 'París':'paris', 'Zúrich':'zurich', 'Zúrich y Lucerna':'zurich',
   'Lucerna':'lucerna', 'Chur':'chur', 'Tirano':'tirano', 'Milán':'milan', 'Venecia':'venecia', 'Florencia':'florencia', 'Pisa / Lucca':'pisa', 'Pisa y Lucca':'pisa',
-  'Roma':'roma', 'Atenas':'atenas', 'Delfos':'delfos', 'Lisboa':'lisboa'};
+  'Roma':'roma', 'Atenas':'atenas', 'Delfos':'delfos', 'Lisboa':'lisboa', 'Toledo':'toledo'};
 const CAFE = /Pastelería|Heladería|Salón de té|Café|Postres|Panadería|Chocolatería|al paso|al trozo|Puesto|Souvlaki|Mercado|Barra/i;
 
 const MONTH = {ene:0, feb:1};

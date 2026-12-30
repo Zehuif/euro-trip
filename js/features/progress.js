@@ -16,6 +16,11 @@ const toMin = h => { const m = /(\d{1,2}):(\d{2})/.exec(h || ''); return m ? +m[
 // Clases de una actividad según lo marcado
 export const stateClass = k => { const s = S[k] || {}; return (s.done ? ' hecho' : '') + (s.skip ? ' saltada' : ''); };
 
+// Plan elegido en los días con dos versiones (A por defecto), guardado aparte de lo marcado
+const PKEY = 'eurotrip2027-plan';
+export function getPlan(day){ try { return (JSON.parse(localStorage.getItem(PKEY) || '{}')[day]) || 'A'; } catch(e){ return 'A'; } }
+export function setPlan(day, k){ try { const o = JSON.parse(localStorage.getItem(PKEY) || '{}'); o[day] = k; localStorage.setItem(PKEY, JSON.stringify(o)); } catch(e){} }
+
 // Casilla «✓ Hecho», «Saltar» y «📝 Nota» de una actividad
 export function controlsHTML(k){
   const s = S[k] || {};

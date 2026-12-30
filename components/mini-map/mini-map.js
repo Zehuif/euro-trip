@@ -103,9 +103,9 @@ function foodMap(cl){
 }
 
 // HTML con el mapa del recorrido del día i (sin el aviso de salida del día siguiente) y, si hay, el de restaurantes
-export function dayMaps(i, food = [], mkCity = null){
+export function dayMaps(i, food = [], mkCity = null, cls = DSTOPS[i]){
   const mks = mkCity && MARKETS[mkCity] ? MARKETS[mkCity].list.filter(m => m.ll).map(m => [m.n, m.ll[0], m.ll[1], undefined, '🛒', {mkt:true}]) : [];
   const s = [...food.map(f => [f.name, f.ll[0], f.ll[1], undefined, f.letter, f]), ...mks];
-  return (DSTOPS[i] || []).filter(cl => !cl.dep).map(miniMap).join('')
+  return (cls || []).filter(cl => !cl.dep).map(miniMap).join('')
     + (s.length ? miniMap({c:'Dónde comer', food:true, mk:MARKETS[mkCity] ? mkCity : null, s}) : '');
 }

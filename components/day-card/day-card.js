@@ -67,6 +67,13 @@ function goHTML(go){
   }).join(' ');
 }
 
+// Recuadros aparte, fuera del recorrido y del mapa: una alternativa en evaluación (d.alt) o una actividad opcional (d.opt)
+export function extraHTML(d){
+  const box = (x, cls) => x ? `<div class="xbox ${cls}"><b>${x.t}</b>${x.d ? `<p>${x.d}</p>` : ''}${x.items ? `<ul>${x.items.map(it =>
+    `<li><b class="hr">${it.h}</b> ${placeHTML(it.n, d.city)} <span class="p">${it.p}</span>${it.d ? `<small class="nt">${it.d}</small>` : ''}</li>`).join('')}</ul>` : ''}</div>` : '';
+  return box(d.alt, 'alt') + box(d.opt, 'opt');
+}
+
 // Opciones de restaurante dentro de un almuerzo o cena
 // (🍚 arroz, 🥬 verduras de hoja; si ninguna tiene arroz, una línea que lleva a los supermercados de la ciudad)
 const optsHTML = (opts, d) => opts && opts.length ? `<ul class="opts">${opts.map(o =>
@@ -81,8 +88,8 @@ function trainMarketHTML(day){
 
 // «Recorrido del día»: una sola lista en orden de hora. Cada actividad: hora, número en el mapa, nombre, marca, detalle,
 // cómo llegar desde la anterior, opciones de restaurante, precio, y las casillas para marcarla o anotar.
-export function itemsHTML(d, i){
-  const day = iso(dayDate(d)), nums = stopNumbers(d), plan = mealPlan(d, i);
+export function itemsHTML(d, i, pl = ''){
+  const day = iso(dayDate(d)), nums = stopNumbers(d), plan = mealPlan(d, i, pl);
   return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5>${trainMarketHTML(day)}<ul class="items">${d.items.map((it, j) => {
     const k = itemKey(day, it);
     return `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${nums[j] ? `<span class="anum" title="Número en el mapa">${nums[j]}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}`

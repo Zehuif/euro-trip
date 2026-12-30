@@ -31,6 +31,8 @@ function clusters(d, i){
 }
 
 export const DSTOPS = DAYS.map(clusters);
+// Plan B de un día (por ejemplo, Toledo el 9 feb): sus propios grupos de paradas, sin el de salida
+export const DSTOPS_B = DAYS.map(d => d.planB ? clusters({...d, items:d.planB.items}, -1) : null);
 
 // Número de cada actividad en el mapa del día (null si no tiene ubicación)
 export const stopNumbers = d => { let n = 0; return d.items.map(it => it.at ? ++n : null); };

@@ -44,12 +44,10 @@ export const TICKETS = [
  ['Museo de la Acrópolis',[['Entradas','https://etickets.theacropolismuseum.gr']]],
  ['Tranvía 28',[['Carris','https://www.carris.pt']]],
  ['Santuario y museo de Delfos',[['Entradas','https://www.hh.gr/en/']]],
- ['Templo de Zeus Olímpico',[['Entradas','https://www.hh.gr/en/']]],
  ['Ágora Antigua',[['Entradas','https://www.hh.gr/en/']]],
- ['Museo Arqueológico Nacional',[['Entradas','https://www.hh.gr/en/']]],
  ['Castillo de San Jorge',[['Entradas','https://castelodesaojorge.pt']]]
 ];
-export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración|Café y descanso)/;
+export const NOMAP = /^(Llegada|Mañana|Tarde|Cena|Almuerzo|Desayuno|Reserva de asiento|Pase de|Paseo en góndola|Alternativa|Pizza|Barco|Viaducto circular|Salida|Caminata|Vuelta|Traslado|Bajada|Metro|Tren|TGV|RER|Taxi|Fila|Descanso|Vaporetto|Comprar|Maletas|Retiro de maletas|Check-in|Cremallera|Atardecer|Demostración|Café y descanso|Check-out|Bus urbano)/;
 const FLY = ['Google Flights','https://www.google.com/travel/flights'];
 const EXPRES = ['Bus Exprés Aeropuerto (EMT)','https://www.emtmadrid.es'];
 export const BUY = {
@@ -81,14 +79,14 @@ export const SITES = {
  'Casa Batlló':['casabatllo.es o lapedrera.com','1 a 2 meses antes'],
  'Palacio Ducal':['palazzoducale.visitmuve.it','1 a 2 semanas antes'],
  'Galería de la Academia':['galleriaaccademiafirenze.it','Comprada'],
- 'Galería Uffizi':['uffizi.it','1 a 2 semanas antes (hora 13:30)'],
+ 'Galería Uffizi':['uffizi.it','Opcional, solo si alguien quiere ir (jue 28, 13:30)'],
  'Coliseo':['ticketing.colosseo.it','La venta abre 30 días antes (~1 de enero)'],
  'Museos Vaticanos':['museivaticani.va','Comprada'],
  'Galería Borghese':['galleriaborghese.beniculturali.it','1 mes antes'],
  'Acrópolis':['hh.gr','Comprada'],
- 'Museo de la Acrópolis':['etickets.theacropolismuseum.gr','1 a 2 semanas antes'],
- 'Templo de Zeus Olímpico':['hh.gr','1 a 2 semanas antes'],
+ 'Museo de la Acrópolis':['etickets.theacropolismuseum.gr','Se compra allá (boletería)'],
+ 'Templo de Zeus Olímpico':['hh.gr','Solo por fuera'],
  'Monasterio de los Jerónimos':['museusemonumentos.pt','Comprada'],
- 'Castillo de San Jorge':['castelodesaojorge.pt','1 a 2 semanas antes'],
+ 'Castillo de San Jorge':['castelodesaojorge.pt','Se compra allá (boletería)'],
 };
 export const siteFor = name => { const k = Object.keys(SITES).find(k => name.startsWith(k)); return k ? SITES[k] : ['sitio oficial','con anticipación']; };
