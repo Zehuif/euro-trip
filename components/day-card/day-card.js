@@ -46,6 +46,27 @@ export const planoHTML = d => { const k = transitKey(d.city); return k ? `<a cla
 
 const BADGE = {o:'<span class="badge o">★ Reservar</span>', c:'<span class="badge c">✓ Comprado</span>', r:'<span class="badge r">★ Por reservar</span>'};
 
+// «Cómo llegar»: el transporte público va en negrita cuando es la opción recomendada (la primera o la única de cada frase).
+// No se destaca si va primero el taxi o la caminata, ni cuando es el plan B («Si están cansados: 🚇 …», «Por su cuenta: …»).
+const PUBLIC = /🚇|🚌|🚆|🚋|⛴|🚡|🚠/u;
+const ALT = /(?:,|;)? o (?=🚇|🚌|🚆|🚋|⛴|🚡|🚠|🚕|🚶|🚐)/u;
+function goHTML(go){
+  // Frases: se corta en «. » o «; » fuera de paréntesis (y no en iniciales como «D. Roosevelt»)
+  const parts = []; let cur = '', depth = 0;
+  for(let i = 0; i < go.length; i++){
+    const ch = go[i]; cur += ch; depth += ch === '(' ? 1 : ch === ')' ? -1 : 0;
+    if(!depth && (ch === '.' || ch === ';') && go[i + 1] === ' ' && !/(^|\s)\p{Lu}\.$/u.test(cur)){ parts.push(cur); cur = ''; i++; }
+  }
+  if(cur) parts.push(cur);
+  return parts.map(c => {
+    const m = c.match(/^((?:Vuelta|Ida): )?(.*)$/u), pre = m[1] || '', body = m[2];
+    if(/^(Si |Para volver|Por su cuenta|Con el tour)/u.test(body)) return c;
+    const k = body.search(ALT), first = k < 0 ? body : body.slice(0, k), rest = k < 0 ? '' : body.slice(k);
+    const lead = first.match(/^[^\p{L}\d~(]*/u)[0];   // ícono inicial
+    return PUBLIC.test(first) && (PUBLIC.test(lead) || /^🚶[^+]*\+/u.test(first)) ? `${pre}<b>${first.replace(/;$/, '')}</b>${first.endsWith(';') ? ';' : ''}${rest}` : c;
+  }).join(' ');
+}
+
 // Opciones de restaurante dentro de un almuerzo o cena
 // (🍚 arroz, 🥬 verduras de hoja; si ninguna tiene arroz, una línea que lleva a los supermercados de la ciudad)
 const optsHTML = (opts, d) => opts && opts.length ? `<ul class="opts">${opts.map(o =>
@@ -65,6 +86,6 @@ export function itemsHTML(d, i){
   return `<div class="rec" data-day="${day}" data-tz="${TZ[d.cc] || 'Europe/Madrid'}"><h5 class="rech">Recorrido del día</h5>${trainMarketHTML(day)}<ul class="items">${d.items.map((it, j) => {
     const k = itemKey(day, it);
     return `<li class="${it.mk || ''}${stateClass(k)}" data-k="${escapeAttr(k)}" data-h="${it.h || ''}" data-n="${escapeAttr(it.n)}"><span>${it.h ? `<b class="hr">${it.h}</b>` : ''}${nums[j] ? `<span class="anum" title="Número en el mapa">${nums[j]}</span>` : ''}${placeHTML(it.n, d.city)}${BADGE[it.mk] || ''}`
-      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.shop ? `<small class="shop">🛍️ ${it.shop}</small>` : ''}${it.go ? `<small class="go">${it.go}</small>` : ''}${optsHTML(plan.per[j], d)}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
+      + `${it.d ? `<small class="nt">${it.d}</small>` : ''}${it.shop ? `<small class="shop">🛍️ ${it.shop}</small>` : ''}${it.go ? `<small class="go">${goHTML(it.go)}</small>` : ''}${optsHTML(plan.per[j], d)}</span><span class="p">${it.p === '—' ? '' : it.p}</span><div class="actw">${controlsHTML(k)}</div></li>`;
   }).join('')}</ul>${planoHTML(d)}<div class="dsum"></div></div>`;
 }
