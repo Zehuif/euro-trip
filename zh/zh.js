@@ -9,6 +9,7 @@ import { PT } from './data/pt.js';
 import { MARKETS, marketURL } from '../js/data/markets.js';
 import { DAYS } from '../js/data/days.js';
 import { routeURL } from '../js/lib/geo.js';
+import { isTried, setTried, countTried } from '../js/features/tried.js';
 import { speak, stop, togglePause, onChange, canSpeak, hasVoice, getPref, setPref } from './speak.js';
 
 const COUNTRIES = {es:ES, fr:FR, ch:CH, it:IT, gr:GR, pt:PT};   // 有详细内容的国家（zh/data/<id>.js）
@@ -119,7 +120,10 @@ function placeHTML(c, p){
         <div class="acts"><a class="lnk" href="${claudeURL(p.ask)}" target="_blank" rel="noopener">🤖 问 AI</a><button type="button" class="lnk" data-copy="${esc(p.ask)}">📋 复制问题</button><a class="lnk" href="${baikeURL(p.baike)}" target="_blank" rel="noopener">📚 百度百科</a></div></div>
     </div></details>`;
 }
-const foodHTML = (c, f) => { const L = langOf(c, f), loc = f.loc || f.es; return `<article class="dish"><img src="${f.img}" alt="" width="480" height="360" loading="lazy" decoding="async"><div class="dt" data-block="food-${c.id}-${f.id}">
+// 吃过就打勾：存在这个浏览器里（和西班牙语网站的 Comer 同一个地方，键名前面加 zh:）
+const triedKey = (c, f) => `zh:${c.id}:${f.id}`;
+const triedLine = c => `必尝美食，吃过就打勾 · 已尝 <b>${countTried(c.food.map(f => triedKey(c, f)))}</b> / ${c.food.length}`;
+const foodHTML = (c, f) => { const L = langOf(c, f), loc = f.loc || f.es, t = isTried(triedKey(c, f)); return `<article class="dish${t ? ' done' : ''}">${f.img ? `<img src="${f.img}" alt="" width="480" height="360" loading="lazy" decoding="async">` : `<div class="noimg" aria-hidden="true">${f.emo || '🍽'}</div>`}<label class="tried"><input type="checkbox" data-tried="${c.id}:${f.id}" ${t ? 'checked' : ''}> 吃过了 ✓</label><div class="dt" data-block="food-${c.id}-${f.id}">
     <b data-read>${f.zh}</b><span class="py">${f.py}</span><span class="es">${esc(loc)}</span>${f.loc && f.loc !== f.es ? `<span class="sp">${esc(f.es)}</span>` : ''}
     <p data-read>${f.d}</p><p class="gzs" data-read>${f.gz}</p><p class="tip"><b>小贴士：</b><span data-read>${f.tip}</span></p><p class="where">📍 ${esc(f.where)}</p>
     <div class="acts">${sayBtn(`food-${c.id}-${f.id}`, '🔊')}${showBtn(loc + '\n\n' + L.want, L.lang, '🗣 给服务员看')}</div></div></article>`; };
@@ -133,7 +137,7 @@ function country(id){
     <nav class="jump"><a href="#${id}/places">🏛 景点</a><a href="#${id}/food">🍽 美食</a><a href="#${id}/shop">🛒 超市购物</a><a href="#${id}/must">⭐ 必做</a><a href="#${id}/stay">🏨 住哪里</a></nav>
     <div id="${id}-places">${c.cities.map(ci => `<section class="city"><h2 class="sec">${ci.zh} <small>${ci.py} · ${ci.es} · ${ci.dates}</small></h2><p class="cint">${ci.intro}</p>${cuiHTML(ci)}
       ${c.places.filter(p => p.city === ci.id).map(p => placeHTML(c, p)).join('')}</section>`).join('')}</div>
-    <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示${langOf(c).langZh}菜名和“我要这个”。</p>
+    <h2 class="sec" id="${id}-food">${c.zh}美食</h2><p class="cint">点“给服务员看”，会用大字显示${langOf(c).langZh}菜名和“我要这个”。</p><p class="triedc" id="triedc">${triedLine(c)}</p>
     <div class="dishes">${c.food.map(f => foodHTML(c, f)).join('')}</div>
     <h2 class="sec" id="${id}-shop">🛒 超市 · 🛍️ 购物</h2>
     <p class="cint">米饭和蔬菜：在超市买菠菜、西兰花或现成沙拉和水果带回酒店；想吃米饭，去中餐馆，或买亚洲超市的熟食。西班牙语网站的餐厅旁边有图标：🍚 有米饭 · 🍚★ 招牌米饭 · 🥬 有绿叶蔬菜（“verificar”表示还要确认）。</p>
@@ -214,6 +218,13 @@ document.addEventListener('click', e => {
   if(t.id === 'pStop') stop();
 });
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
+main.addEventListener('change', e => {
+  const b = e.target.closest('[data-tried]'); if(!b) return;
+  const [cid, fid] = b.dataset.tried.split(':'), c = COUNTRIES[cid];
+  setTried(`zh:${cid}:${fid}`, b.checked);
+  b.closest('.dish').classList.toggle('done', b.checked);
+  const n = $('triedc'); if(n && c) n.innerHTML = triedLine(c);
+});
 
 onChange(({playing, paused}) => {
   $('player').hidden = playing == null;

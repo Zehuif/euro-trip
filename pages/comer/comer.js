@@ -10,6 +10,7 @@ import { $, cssCol, reduceMotion, whenVisible } from '../../js/lib/dom.js';
 import { NOW, FIRST, LAST, iso, dayDate } from '../../js/lib/dates.js';
 import { newMap, pin } from '../../js/lib/leaflet-map.js';
 import { renderCityTabs, selectCityTab, cityColor } from '../../components/city-tabs/city-tabs.js';
+import { isTried, setTried, countTried } from '../../js/features/tried.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -48,7 +49,7 @@ export const PLACES = MEALS.map(([city, name, addr, order, price, menu, rice, w,
   const key = KEY[city], nm = name.replace(/\s*★ PARA CUI/, ''), g = guideOf(key, nm);
   const ll = g ? [g[6], g[7]] : MEAL_COORDS[nm] || null;
   return {kind:'meal', key, name:nm, cui:/PARA CUI/.test(name), addr, order, price, menu, rice, when:when(w), type:g ? g[1] : '', desc:g ? g[3] : '',
-    mk:menuKind(menu), rk:riceKind(rice), veg:vegKind(veg), max:priceMax(price), ll, text:norm([nm, addr, order].join(' '))};
+    mk:menuKind(menu), rk:riceKind(rice), veg:vegKind(veg), max:priceMax(price), ll, text:norm([nm, addr, order, /^No\b/.test(rice) ? '' : rice].join(' '))};
 });
 for(const key of Object.keys(EAT)) for(const r of EAT[key]){
   if(PLACES.some(p => p.key === key && sameName(p.name, r[0]))) continue;
@@ -177,13 +178,23 @@ function renderFilters(){
 }
 const clear = () => { Object.keys(F).forEach(k => { F[k] = ''; }); state.dish = null; renderFilters(); };
 
-// Platos típicos de la ciudad: tocar uno busca los lugares que lo sirven
+// Platos típicos de la ciudad: tocar uno busca los lugares que lo sirven; la casilla lo marca como probado
+const dishKey = (k, x) => `${k}:${x[0]}`;
+const ALL_DISHES = Object.entries(DISHES).flatMap(([k, l]) => l.map(x => dishKey(k, x)));
+const servedIn = (k, x) => tabPlaces(k).filter(p => p.text.includes(norm(x[1]))).length;
+const DISH_NONE = {atenas:'Se encuentra en la mayoría de las tabernas.', lisboa:'Se encuentra en la mayoría de las tascas.'};
+function renderTried(){ $('cTried').innerHTML = `Platos probados: <b>${countTried(ALL_DISHES)}</b> de ${ALL_DISHES.length}`; }
 function renderDish(){
+  renderTried();
   const k = state.city, dl = DISHES[k] || [], cd = $('cDish'), d = state.dish != null ? dl[state.dish] : null;
   cd.hidden = !dl.length;
   if(!dl.length) return;
-  cd.innerHTML = `<summary>Qué probar en ${FOOD_NAMES[k]}</summary><div class="chips2">${dl.map((x, j) => `<button type="button" data-d="${j}" aria-pressed="${j === state.dish}" title="${esc(x[2])}">${esc(x[0])}</button>`).join('')}</div>
-    <p>${d ? `<b>${esc(d[0])}:</b> ${esc(d[2])} En la lista quedan los lugares donde lo sirven.` : 'Toquen un plato para ver qué es y dónde comerlo.'}</p>`;
+  const n = countTried(dl.map(x => dishKey(k, x)));
+  cd.innerHTML = `<summary><span>Qué probar en ${FOOD_NAMES[k]} <small class="dcount">· ${n} de ${dl.length} ${dl.length === 1 ? 'probado' : 'probados'}</small></span></summary><div class="chips2">${dl.map((x, j) => {
+    const t = isTried(dishKey(k, x));
+    return `<span class="dch${t ? ' done' : ''}"><input type="checkbox" class="dtry" data-try="${j}" ${t ? 'checked' : ''} aria-label="Probado: ${esc(x[0])}" title="Marcar como probado"><button type="button" data-d="${j}" aria-pressed="${j === state.dish}" title="${esc(x[2])}">${t ? '✓ ' : ''}${esc(x[0])}</button></span>`;
+  }).join('')}</div>
+    <p>${d ? `<b>${esc(d[0])}:</b> ${esc(d[2])} ${servedIn(k, d) ? 'En la lista quedan los lugares donde lo sirven.' : DISH_NONE[k] || 'Se encuentra en la mayoría de los restaurantes típicos.'}` : 'Toquen un plato para ver qué es y dónde comerlo. La casilla ☐ lo marca como probado.'}</p>`;
 }
 
 /* ---------- Mapa ---------- */
@@ -279,11 +290,17 @@ export function initComer(){
     if(a){ open = a.dataset.all === '1' ? new Set([...SLOTS, ...Object.keys(EXTRA)]) : new Set(); renderList(); drawMap(); return; }
     const d = e.target.closest('#cDish button');
     if(d){
-      const j = +d.dataset.d; state.dish = state.dish === j ? null : j;
-      F.q = state.dish == null ? '' : DISHES[state.city][j][1]; renderFilters(); refresh(); return;
+      const j = +d.dataset.d, x = DISHES[state.city][j]; state.dish = state.dish === j ? null : j;
+      F.q = state.dish == null || !servedIn(state.city, x) ? '' : x[1]; renderFilters(); refresh(); return;
     }
     const li = e.target.closest('.mr'); if(li && !e.target.closest('a')) selectPlace(+li.dataset.p);
   });
+  $('cDish').addEventListener('change', e => {
+    const c = e.target.closest('.dtry'); if(!c) return;
+    setTried(dishKey(state.city, DISHES[state.city][+c.dataset.try]), c.checked); renderDish();
+    $('cDish').querySelector(`.dtry[data-try="${c.dataset.try}"]`)?.focus();
+  });
+  document.addEventListener('probados', renderDish);   // después de importar en «Más»
   $('mList').addEventListener('keydown', e => { const li = e.target.closest('.mr'); if(li && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); selectPlace(+li.dataset.p); } });
   // Recuerda lo que cada uno abre o cierra («toggle» no burbujea)
   $('mList').addEventListener('toggle', e => { const s = e.target.dataset?.slot; if(!s) return; if(!filtering()) open[e.target.open ? 'add' : 'delete'](s); if(map) stylePins(); }, true);

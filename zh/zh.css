@@ -120,6 +120,13 @@ dd{margin:2px 0 0}
 .dt .tip b{color:var(--ok)}
 .dt .where{color:var(--muted);font-size:.88rem}
 .dt .acts{margin-top:auto;padding-top:8px}
+.dish .noimg{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;background:var(--rule)}
+.dish .tried{display:flex;align-items:center;gap:8px;padding:10px 14px 0;font-size:1rem;font-weight:600;cursor:pointer}
+.dish .tried input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
+.dish.done .dt > b{text-decoration:line-through;color:var(--muted)}
+.dish.done .tried{color:var(--ok)}
+.triedc{font-size:1.05rem;font-weight:600}
+.triedc b{color:var(--ok)}
 
 /* 必做、住宿 */
 .must{counter-reset:m;list-style:none;padding:0;margin:0;display:grid;gap:8px}

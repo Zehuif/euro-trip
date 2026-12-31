@@ -202,7 +202,7 @@ export const FR = {
     {id:'steak', zh:'牛排配薯条', py:'niúpái pèi shǔtiáo', es:'Filete con patatas fritas', loc:'Steak frites', img:'img/fr/steak.webp',
      d:'法国小酒馆最常见的一道菜：一块煎牛排，配一大盘薯条。',
      gz:'法国人的牛排一般只煎到半生熟，带血。想要全熟要说“bien cuit”（比安 桂）。',
-     tip:'点菜时说“bien cuit”就是全熟；“à point”是七分熟。', where:'传统小酒馆'},
+     tip:'点菜时说“bien cuit”就是全熟；“à point”是七分熟。', where:'传统小酒馆；Le Relais de l’Entrecôte 只有这一道菜，配秘制酱汁'},
     {id:'croque', zh:'法式火腿奶酪三明治', py:'fǎshì huǒtuǐ nǎilào sānmíngzhì', es:'Croque-monsieur', loc:'Croque-monsieur', img:'img/fr/croque.webp',
      d:'两片面包夹火腿和奶酪，上面再铺奶酪和白酱烤热；加一个煎蛋就叫“croque-madame”。',
      gz:'是法国人的“快餐”，咖啡馆都有，饿了简单吃一顿很方便。',

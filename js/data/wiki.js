@@ -1,6 +1,7 @@
 // Qué artículo de Wikipedia corresponde a cada lugar, y qué fotos buscar para cada ciudad.
 
 export const WIKI = {
+ 'Lindenhof':'Lindenhof Zúrich','Castello Sforzesco':'Castillo Sforzesco','Parque Sempione':'Parque Sempione','San Miniato al Monte':'Basílica de San Miniato al Monte','Plaza de España y la Escalinata':'Escalinata de Trinità dei Monti',
  'Conciergerie':'Conciergerie','Musée de l\'Orangerie':'Museo de la Orangerie','Museo de Cluny':'Museo de Cluny','Hôtel de la Marine':'Hôtel de la Marine','Petit Palais':'Petit Palais','Puente Alejandro III':'Puente de Alejandro III','Los Inválidos':'Los Inválidos','Museo Rodin':'Museo Rodin',
  'Puente de Sant\'Angelo':'Puente de Sant\'Angelo','Via dei Coronari':'Via dei Coronari','Piazza Navona':'Plaza Navona','Campo de\' Fiori':'Campo de\' Fiori','Ponte Sisto':'Ponte Sisto','Piazza Trilussa':'Trastevere','Santa Maria in Trastevere':'Basílica de Santa María en Trastevere',
  'Boca de la Verdad':'Boca de la Verdad','Aventino':'Aventino','Cerradura de los Caballeros de Malta':'Villa del Priorato de Malta','Isla Tiberina':'Isla Tiberina','Largo di Torre Argentina':'Largo di Torre Argentina',

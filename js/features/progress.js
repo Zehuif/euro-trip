@@ -2,6 +2,7 @@
 // Todo queda en este navegador (localStorage), por persona y por dispositivo; se puede exportar e importar como .json.
 // Para probar otra fecha y hora: ?hoy=2027-01-20&hora=10:30 en la URL.
 import { readJSON, writeJSON } from '../lib/storage.js';
+import { allTried, mergeTried } from './tried.js';
 
 const KEY = 'eurotrip2027-notas';
 let S = readJSON(KEY, {});            // {clave de actividad: {done, skip, note}}
@@ -118,7 +119,7 @@ export function initProgress(){
 
 // Exportar e importar las notas (hoja «Más»)
 export function exportNotes(){
-  const data = JSON.stringify({app:'Europa en familia 2027', version:1, exportado:new Date().toISOString(), notas:S}, null, 1);
+  const data = JSON.stringify({app:'Europa en familia 2027', version:1, exportado:new Date().toISOString(), notas:S, probados:allTried()}, null, 1);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
   a.download = `notas-viaje-${new Date().toISOString().slice(0, 10)}.json`;
@@ -140,8 +141,9 @@ export function importNotes(){
         const cur = S[k] || {}, note = [cur.note, v.note].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ');
         S[k] = {...cur, ...(v.done ? {done:true} : {}), ...(v.skip ? {skip:true} : {}), ...(note ? {note} : {})}; n++;
       }
-      save(); refreshAll();
-      alert(`Listo: se importaron ${n} actividades con marcas o notas.`);
+      const t = mergeTried(j.probados);
+      save(); refreshAll(); document.dispatchEvent(new Event('probados'));
+      alert(`Listo: se importaron ${n} actividades con marcas o notas${t ? ` y ${t} ${t === 1 ? 'plato probado' : 'platos probados'}` : ''}.`);
     } catch(e){ alert('No se pudo leer el archivo. Elijan un .json exportado desde esta guía.'); }
   });
   inp.click();
