@@ -5,7 +5,7 @@ import { NOW, iso } from '../../js/lib/dates.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { TRIP_START } from '../../js/data/travelers.js';
 import { CUR, CUR_NAME, CUR_SYM, CATS, catOf, fmt, toCents, centsInput, splitEq, sharesOf, debtShares, needsUsd, toEUR, debts, totals, scaleParts } from './cuentas.js';
-import { S, save, uid, put, remove, touchCfg, reset, onLocalChange, all, expenses, pays, people, groups, person, pname, groupOf, gname, membersOf, presentOn, migrateTo } from './guardado.js';
+import { S, save, uid, put, remove, touchCfg, reset, onLocalChange, all, expenses, pays, people, groups, person, pname, groupOf, gname, membersOf, presentOn, migrateTo, renamePays } from './guardado.js';
 import { shrink, putPhoto, dropPhoto } from './fotos.js';
 import { sync, queueSync, onSync, connected, connect, disconnect, pendingCount, busy, encodeLink, loadPhoto } from './sincro.js';
 
@@ -455,12 +455,14 @@ export function initGastos(){
   }, true);
 
   onLocalChange(queueSync);
-  // «Hasta» de la Familia Fu en teléfonos con datos de antes: se aplica ya en este teléfono, y se comparte
+  // «Hasta» de la Familia Fu y nombres corregidos, en teléfonos con datos de antes: se aplica ya en este teléfono, y se comparte
   // después de una sincronización correcta, para no pisar una configuración más nueva de la planilla
   const shareMigration = () => { if(S.toPending && connected() && !busy && S.last && !S.err){ delete S.toPending; touchCfg(); } };
   if(migrateTo()){ if(connected()) { S.toPending = 1; save(); } else touchCfg(); }
+  renamePays();
   onSync(news => {
-    if(migrateTo()){ S.toPending = 1; save(); }   // llegó de la planilla una configuración sin la fecha
+    if(migrateTo()){ S.toPending = 1; save(); }   // llegó de la planilla una configuración sin la fecha o con el nombre mal escrito
+    if(!busy) renamePays();
     shareMigration();
     renderMe();
     // Con novedades se actualiza la pantalla, salvo donde se está escribiendo

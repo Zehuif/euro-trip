@@ -15,11 +15,23 @@ const seed = () => ({
 export let S = {...seed(), ...readJSON(KEY, {})};
 export const save = () => writeJSON(KEY, S);
 // Teléfonos con datos de antes: la Familia Fu vuelve a China el 2 de febrero (no se toca una fecha puesta a mano)
+// y nombres mal escritos en «Ajustes» se corrigen (el nombre correcto es Chunghen)
+const RENAME = {chunheng:'Chunghen'};
+const fixName = n => RENAME[String(n || '').trim().toLowerCase()];
 export function migrateTo(){
-  if(S.cfg.toSet) return false;
-  const P = Object.fromEntries(PEOPLE.map(([name, , , to]) => [name.toLowerCase(), to]));
-  S.cfg.people.forEach(p => { if(!p.to && P[p.id]) p.to = P[p.id]; });
-  S.cfg.toSet = 1; return true;
+  let changed = false;
+  if(!S.cfg.toSet){
+    const P = Object.fromEntries(PEOPLE.map(([name, , , to]) => [name.toLowerCase(), to]));
+    S.cfg.people.forEach(p => { if(!p.to && P[p.id]) p.to = P[p.id]; });
+    S.cfg.toSet = 1; changed = true;
+  }
+  S.cfg.people.forEach(p => { const n = fixName(p.name); if(n){ p.name = n; changed = true; } });
+  return changed;
+}
+// Los pagos guardan el nombre como texto: los ya registrados con el nombre mal escrito también se corrigen
+export function renamePays(){
+  Object.values(S.items).filter(i => i.kind === 'pay' && !i.del && (fixName(i.fromName) || fixName(i.toName)))
+    .forEach(i => put({...i, fromName:fixName(i.fromName) || i.fromName, toName:fixName(i.toName) || i.toName}));
 }
 export function reset(){ const {me, sheet} = S; S = {...seed(), me, sheet}; save(); }
 // Si la guía está abierta en otra pestaña, usa lo último que se guardó
