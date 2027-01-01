@@ -9,11 +9,18 @@ export const uid = () => Date.now().toString(36) + Math.random().toString(36).sl
 const seed = () => ({
   me:null, items:{}, queue:[], photoQueue:[], sheet:null, seq:0, last:0, err:'',
   cfg:{at:0, groups:GROUPS.map(([id, name]) => ({id, name})),
-    people:PEOPLE.map(([name, g, from]) => ({id:name.toLowerCase(), name, g, from:from || '', to:''})),
+    people:PEOPLE.map(([name, g, from, to]) => ({id:name.toLowerCase(), name, g, from:from || '', to:to || ''})),
     writers:[...WRITERS], rates:{...EUR_PER}}
 });
 export let S = {...seed(), ...readJSON(KEY, {})};
 export const save = () => writeJSON(KEY, S);
+// Teléfonos con datos de antes: la Familia Fu vuelve a China el 2 de febrero (no se toca una fecha puesta a mano)
+export function migrateTo(){
+  if(S.cfg.toSet) return false;
+  const P = Object.fromEntries(PEOPLE.map(([name, , , to]) => [name.toLowerCase(), to]));
+  S.cfg.people.forEach(p => { if(!p.to && P[p.id]) p.to = P[p.id]; });
+  S.cfg.toSet = 1; return true;
+}
 export function reset(){ const {me, sheet} = S; S = {...seed(), me, sheet}; save(); }
 // Si la guía está abierta en otra pestaña, usa lo último que se guardó
 addEventListener('storage', e => { if(e.key === KEY) S = {...seed(), ...readJSON(KEY, {})}; });

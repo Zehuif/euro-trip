@@ -4,8 +4,8 @@ import { $, openDialog } from '../../js/lib/dom.js';
 import { NOW, iso } from '../../js/lib/dates.js';
 import { readJSON, writeJSON } from '../../js/lib/storage.js';
 import { TRIP_START } from '../../js/data/travelers.js';
-import { CUR, CUR_NAME, CUR_SYM, CATS, catOf, fmt, toCents, centsInput, splitEq, sharesOf, debtShares, needsUsd, toEUR, debts, totals } from './cuentas.js';
-import { S, save, uid, put, remove, touchCfg, reset, onLocalChange, all, expenses, pays, people, groups, person, pname, groupOf, gname, membersOf, presentOn } from './guardado.js';
+import { CUR, CUR_NAME, CUR_SYM, CATS, catOf, fmt, toCents, centsInput, splitEq, sharesOf, debtShares, needsUsd, toEUR, debts, totals, scaleParts } from './cuentas.js';
+import { S, save, uid, put, remove, touchCfg, reset, onLocalChange, all, expenses, pays, people, groups, person, pname, groupOf, gname, membersOf, presentOn, migrateTo } from './guardado.js';
 import { shrink, putPhoto, dropPhoto } from './fotos.js';
 import { sync, queueSync, onSync, connected, connect, disconnect, pendingCount, busy, encodeLink, loadPhoto } from './sincro.js';
 
@@ -283,17 +283,29 @@ function renderBal(){
     <div class="g-strip">${[['', 'Todos'], ...keys.map(k => [k, ename(k)])].map(([k, n]) => `<button type="button" class="g-chip" data-sel="${esc(k)}" ${pressed(sel === k)}>${esc(n)}</button>`).join('')}</div>
     <div class="g-card"><h3>Quién le debe a quién</h3>
       ${ex.some(needsUsd) ? `<p class="g-warn">Montos en US$ aproximados: falta el cobro de la tarjeta en ${ex.filter(needsUsd).map(i => `<b>${esc(i.place)}</b>`).join(', ')}.</p>` : ''}${shown.length ? shown.map((d, n) => `<details class="g-debt"><summary><span><b>${esc(ename(d.from))}</b> le debe a <b>${esc(ename(d.to))}</b></span><b class="g-num">${fmt(d.amt, d.cur)}</b></summary>
-        <div class="g-sum">${detail(d)}</div><button type="button" class="g-btn sec" data-pay="${n}">Ya se pagó</button></details>`).join('') + '<p class="g-hint">Toquen una línea para ver de qué gastos sale y marcarla como pagada. Cada moneda va aparte.</p><button type="button" class="g-btn sec wide" data-do="wa">Enviar por WhatsApp</button>'
+        <div class="g-sum">${detail(d)}</div><div class="g-payacts"><button type="button" class="g-btn sec" data-pay="${n}">Ya se pagó</button><button type="button" class="g-link" data-part="${n}">Pagó una parte</button></div></details>`).join('') + '<p class="g-hint">Toquen una línea para ver de qué gastos sale y marcarla como pagada. Cada moneda va aparte.</p><button type="button" class="g-btn sec wide" data-do="wa">Enviar por WhatsApp</button>'
       : `<p class="g-empty">${ex.length ? 'Están al día: nadie debe nada.' : 'Todavía no hay gastos.'}</p>`}</div>
     ${sel ? `<div class="g-card"><h3>Cuenta de ${esc(ename(sel))}</h3>${mine.length ? `<div class="g-sum">${mine.map(([i, m]) => { const sh = sharesOf(i); return `<div><span>${esc(i.place)} <small>${dayLabel(i.date)}</small></span><b>${fmt(m.reduce((a, p) => a + sh[p], 0), i.cur)}</b></div>`; }).join('')}
       <div class="g-tot"><b>Total en euros aprox.</b><b>${fmt(T[sel]?.used)}</b></div></div>` : '<p class="g-empty">Sin gastos.</p>'}</div>`
     : `<div class="g-card"><h3>Gasto total: ${fmt(total)} <small>en euros aprox.</small></h3><div class="g-grid"><small></small><small>Gastó</small><small>Pagó</small>${keys.map(k => `<button type="button" class="g-link" data-sel="${esc(k)}">${esc(ename(k))}</button><b>${fmt(T[k]?.used)}</b><span>${fmt(T[k]?.paid)}</span>`).join('')}</div></div>
       ${total ? `<div class="g-card"><h3>Por categoría</h3>${CATS.map(([id, n, ic]) => { const v = ex.filter(i => i.cat === id).reduce((a, i) => a + toEUR(i), 0); return v ? `<div class="g-bar"><span>${ic} ${n}</span><b>${fmt(v)}</b><i style="width:${v / mx * 100}%"></i></div>` : ''; }).join('')}</div>` : ''}`}
-    ${pays().length ? `<div class="g-card"><h3>Pagos registrados</h3>${pays().map(p => `<div class="g-pay"><span><b>${esc(p.fromName)}</b> le pagó a <b>${esc(p.toName)}</b><small>${dayLabel(p.date)} · registró ${esc(pname(p.by))}</small></span><b class="g-num">${fmt(p.amt, p.cur)}</b><button type="button" class="g-link" data-unpay="${esc(p.id)}">Deshacer</button></div>`).join('')}</div>` : ''}`;
+    ${pays().length ? `<div class="g-card"><h3>Pagos registrados</h3>${pays().map(p => `<div class="g-pay"><span>${p.partial ? `<b>${esc(p.fromName)}</b> le pagó ${fmt(p.amt, p.cur)} a <b>${esc(p.toName)}</b> (parte de ${fmt(p.total, p.cur)})` : `<b>${esc(p.fromName)}</b> le pagó a <b>${esc(p.toName)}</b>`}<small>${dayLabel(p.date)} · registró ${esc(pname(p.by))}</small></span><b class="g-num">${fmt(p.amt, p.cur)}</b><button type="button" class="g-link" data-unpay="${esc(p.id)}">Deshacer</button></div>`).join('')}</div>` : ''}`;
 }
 function markPaid(d){
   if(!confirm(`¿Registrar que ${ename(d.from)} ya le pagó ${fmt(d.amt, d.cur)} a ${ename(d.to)}?`)) return;
   put({id:uid(), kind:'pay', date:today(), cur:d.cur, amt:d.amt, parts:d.parts, fromName:ename(d.from), toName:ename(d.to), by:S.me, created:Date.now()});
+  toast('Pago registrado'); renderBal();
+}
+// Pago de una parte: el monto va en la moneda de la deuda y descuenta en proporción de cada gasto que la forma
+function markPart(d){
+  const v = prompt(`Pagó una parte · Deuda: ${fmt(d.amt, d.cur)}\n¿Cuánto le pagó ${ename(d.from)} a ${ename(d.to)}? (en ${CUR_NAME[d.cur]})`, '');
+  if(v == null || !v.trim()) return;
+  const c = toCents(v);
+  if(!Number.isFinite(c) || c <= 0) return toast('Escriban un monto válido, por ejemplo 50 o 50,25');
+  if(c > d.amt) return toast('El pago es mayor que la deuda');
+  if(c === d.amt) return markPaid(d);
+  if(!confirm(`¿Registrar que ${ename(d.from)} le pagó ${fmt(c, d.cur)} de ${fmt(d.amt, d.cur)} a ${ename(d.to)}?`)) return;
+  put({id:uid(), kind:'pay', date:today(), cur:d.cur, amt:c, parts:scaleParts(d.parts, c), partial:true, total:d.amt, fromName:ename(d.from), toName:ename(d.to), by:S.me, created:Date.now()});
   toast('Pago registrado'); renderBal();
 }
 const balanceText = () => `Cuentas del viaje al ${dayLabel(today())}${sel ? ` · ${ename(sel)}` : ''}:\n` + shown.map(d => `• ${ename(d.from)} le debe ${fmt(d.amt, d.cur)} a ${ename(d.to)}`).join('\n');
@@ -382,6 +394,7 @@ const TAP = {
   bal:v => { mode = v; sel = ''; renderBal(); },
   sel:v => { sel = v; renderBal(); },
   pay:v => markPaid(shown[v]),
+  part:v => markPart(shown[v]),
   unpay:v => { if(confirm('¿Deshacer este pago? La deuda vuelve a aparecer.')){ remove(v); renderBal(); } },
   delp:v => {
     if(all().some(i => i.kind === 'pay' ? i.parts.some(x => x.includes(v)) : involves(i, v) || i.by === v)) return toast(`${pname(v)} tiene gastos anotados y no se puede quitar`);
@@ -442,7 +455,13 @@ export function initGastos(){
   }, true);
 
   onLocalChange(queueSync);
+  // «Hasta» de la Familia Fu en teléfonos con datos de antes: se aplica ya en este teléfono, y se comparte
+  // después de una sincronización correcta, para no pisar una configuración más nueva de la planilla
+  const shareMigration = () => { if(S.toPending && connected() && !busy && S.last && !S.err){ delete S.toPending; touchCfg(); } };
+  if(migrateTo()){ if(connected()) { S.toPending = 1; save(); } else touchCfg(); }
   onSync(news => {
+    if(migrateTo()){ S.toPending = 1; save(); }   // llegó de la planilla una configuración sin la fecha
+    shareMigration();
     renderMe();
     // Con novedades se actualiza la pantalla, salvo donde se está escribiendo
     const typing = root.contains(document.activeElement) && /^(INPUT|SELECT)$/.test(document.activeElement.tagName);

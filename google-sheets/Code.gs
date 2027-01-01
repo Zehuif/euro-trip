@@ -147,8 +147,8 @@ function escribirHojas_(D){
         [i.paid ? 'Ya saldado' : '', i.ed ? txt_(nombre(i.ed.by)) : '', txt_(i.note), (i.photos || []).map(k => F[k] ? F[k].url : 'pendiente de subir').join('\n')]))),
     [1], [[6, 1], [8, 1], [10, 1], [12, 1], [15, Math.max(P.length, 1)]]);
 
-  pintar_('Pagos', [['Fecha', 'De', 'A', 'Monto', 'Moneda', 'Registró']]
-    .concat(pagos.map(i => [fecha_(i.date), txt_(i.fromName), txt_(i.toName), i.amt / 100, i.cur, txt_(nombre(i.by))])), [1], [[4, 1]]);
+  pintar_('Pagos', [['Fecha', 'De', 'A', 'Monto', 'Moneda', 'Registró', 'Pago parcial de']]
+    .concat(pagos.map(i => [fecha_(i.date), txt_(i.fromName), txt_(i.toName), i.amt / 100, i.cur, txt_(nombre(i.by)), i.partial ? i.total / 100 : ''])), [1], [[4, 1], [7, 1]]);
 
   // Saldo por persona y moneda: lo que pagó por todos, menos su parte, más lo que ya transfirió
   const B = {}, b = (id, cur) => (B[cur] = B[cur] || {})[id] = (B[cur] || {})[id] || {pago:0, parte:0, transf:0};

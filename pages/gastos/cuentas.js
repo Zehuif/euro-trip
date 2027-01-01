@@ -37,6 +37,18 @@ export function splitProp(total, w){
   return Object.fromEntries(parts.map(p => [p[0], p[1]]));
 }
 
+// Pago de una parte de una deuda: reparte «paid» entre sus partes [de, a, monto con signo] en proporción a cada una,
+// con los centavos como splitProp; las partes en contra conservan su signo y la suma neta es justo «paid»
+export function scaleParts(parts, paid){
+  const net = parts.reduce((a, p) => a + p[2], 0);
+  if(!net) return parts.map(p => [p[0], p[1], 0]);
+  const raw = parts.map(p => paid * p[2] / net), out = raw.map(Math.trunc);
+  let rem = paid - out.reduce((a, b) => a + b, 0);
+  const order = raw.map((x, i) => [i, Math.abs(x - out[i])]).sort((a, b) => b[1] - a[1]);
+  for(const [i] of order){ if(!rem) break; const s = Math.sign(rem); out[i] += s; rem -= s; }
+  return parts.map((p, i) => [p[0], p[1], out[i]]).filter(p => p[2]);
+}
+
 // Lo que le toca a cada persona, en la moneda de la cuenta.
 // mode: 'eq' = igual por persona · 'fam' = igual por grupo (y dentro de cada grupo, entre los que participan) · 'each' = cada uno lo suyo
 // 'each': shares = consumo de cada uno; extra = lo que falta para el total (servicio, propina, platos compartidos)
