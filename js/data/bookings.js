@@ -33,6 +33,7 @@ export const BOOKINGS = [
  {st:2, date:'29 ene', what:'Tren Lucca → Florencia, 18:31 a 19:52', amt:65, cur:'USD', ppl:7, paid:true, by:'Cui'},
  {st:2, date:'30 ene', what:'Tren Florencia → Roma, 9:28 a 11:04', amt:136, cur:'USD', ppl:7, paid:true, by:'Zehui F.'},
  {st:2, date:'28 ene', what:'Galería de la Academia, Florencia', amt:202, cur:'USD', ppl:7, paid:true, by:'Cui'},
+ {st:2, date:'31 ene', what:'Coliseo, Foro Romano y Palatino (24h), entrada de las 8:30', amt:126, cur:'EUR', ppl:7, paid:true, by:'Cui'},
  {st:2, date:'1 feb', what:'Museos Vaticanos y Capilla Sixtina, entrada de las 12:00', amt:182.12, cur:'USD', ppl:6, paid:true, by:'Cui'},
  {st:3, date:'2 feb', what:'Vuelo Aegean A3651 Roma Fiumicino (T1) → Atenas, 10:35 a 13:35, tarifa Flex', amt:406.01, cur:'USD', ppl:4, paid:true, by:'Cui'},
  {st:3, date:'4 feb', what:'Acrópolis de Atenas, entrada de las 8:00', amt:120, cur:'EUR', ppl:4, paid:true, by:'Cui'},

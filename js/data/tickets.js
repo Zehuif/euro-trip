@@ -80,7 +80,7 @@ export const SITES = {
  'Palacio Ducal':['palazzoducale.visitmuve.it','1 a 2 semanas antes'],
  'Galería de la Academia':['galleriaaccademiafirenze.it','Comprada'],
  'Galería Uffizi':['uffizi.it','Opcional, solo si alguien quiere ir (jue 28, 13:30)'],
- 'Coliseo':['ticketing.colosseo.it','La venta abre 30 días antes (~1 de enero)'],
+ 'Coliseo':['ticketing.colosseo.it','Comprada'],
  'Museos Vaticanos':['museivaticani.va','Comprada'],
  'Galería Borghese':['galleriaborghese.beniculturali.it','1 mes antes'],
  'Acrópolis':['hh.gr','Comprada'],
